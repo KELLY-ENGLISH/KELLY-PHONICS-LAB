@@ -2935,6 +2935,132 @@ const ART=(()=>{
   Object.assign(P,{
     snakeDanceCover:()=>picC("#F2D49A",g("translate(-40 -30) scale(.6)",snakeW(spiral(250,240,80),1,"wow",true)+snakeW([[180,120],[240,90],[300,150],[360,100]],2,"wow")))
   });
+  /* ===== Clifford 1 : 0428 Wet Pets · 0414 Clifford Is Tops (오리지널 캐릭터로 그림) ===== */
+  const cfHead=(o)=>{ const {mood="happy",c,st,ear,snout,ball,fluffy,bow,wet}=o;
+    const eye = mood==="joy" ? `<path d="M-2 -22 q12 -14 24 0" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+      : `<circle cx="10" cy="-20" r="15" fill="#fff" stroke="${O}" stroke-width="3.5"/><circle cx="${mood==="worried"?8:15}" cy="${mood==="up"?-26:-18}" r="7.5" fill="${O}"/><circle cx="${mood==="worried"?5:12}" cy="${mood==="up"?-29:-21}" r="2.5" fill="#fff"/>`;
+    const brow = mood==="worried" ? `<path d="M-6 -44 L24 -36" stroke="${O}" stroke-width="5" stroke-linecap="round"/>` : "";
+    const mouthS = ball ? "" : (mood==="worried" ? `<path d="M74 42 q16 -8 30 2" stroke="${O}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+      : `<path d="M62 36 q22 18 48 0" stroke="${O}" stroke-width="4.5" fill="none" stroke-linecap="round"/>${mood==="happy"||mood==="joy"?`<path d="M80 44 q4 24 18 18 q8 -4 4 -20" fill="#FF7A8F" stroke="${O}" stroke-width="3"/>`:""}`);
+    return `${fluffy?[[-50,-50],[-20,-66],[14,-66]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="22" fill="${c}" stroke="${st}" stroke-width="3"/>`).join(""):""}
+      <ellipse cx="0" cy="0" rx="70" ry="62" fill="${c}" stroke="${st}" stroke-width="4.5"/>
+      <ellipse cx="64" cy="18" rx="50" ry="36" fill="${snout}" stroke="${st}" stroke-width="4"/>
+      <ellipse cx="106" cy="4" rx="18" ry="13" fill="#2B2530"/><ellipse cx="101" cy="0" rx="5" ry="3" fill="#fff" opacity=".7"/>
+      ${eye}${brow}${mouthS}
+      ${ball?g("translate(92 40)",cfBall(0,0,30)):""}
+      <path d="M-38 -44 q-46 6 -44 74 q4 34 34 24 q16 -48 26 -88Z" fill="${ear}" stroke="${st}" stroke-width="4" stroke-linejoin="round"/>
+      ${bow?`<path d="M-20 -64 l-30 -16 l0 32Z M-20 -64 l30 -16 l0 32Z" fill="${bow}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="-20" cy="-64" r="8" fill="${bow}" stroke="${O}" stroke-width="3"/>`:""}
+      ${wet?`<path d="M-30 -30 q6 14 0 26 M30 -50 q6 12 0 22" stroke="#7FD0FF" stroke-width="5" fill="none" stroke-linecap="round"/>`:""}`; };
+  const cfBall=(x,y,r=30)=>g(`translate(${x} ${y})`,`<circle r="${r}" fill="#fff" stroke="${O}" stroke-width="3.5"/><path d="M0 0 L0 ${-r} A${r} ${r} 0 0 1 ${r*.87} ${r*.5}Z" fill="#4DA3FF"/><path d="M0 0 L${r*.87} ${r*.5} A${r} ${r} 0 0 1 ${-r*.87} ${r*.5}Z" fill="#FFD43B"/><circle r="${r}" fill="none" stroke="${O}" stroke-width="3.5"/><circle r="${r*.2}" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="${-r*.4}" cy="${-r*.45}" rx="${r*.18}" ry="${r*.1}" fill="#fff" opacity=".8" transform="rotate(-30 ${-r*.4} ${-r*.45})"/>`);
+  /* 큰 개 (옆모습, 오른쪽을 봄) : 발끝(0,0) */
+  function cfDog(o={}){
+    const {x=400,y=440,s=1,flip=false,pose="stand",mood="happy",c="#EE9A45",st="#9A5418",ear="#C26A22",snout="#FDE3C4",fluffy=false,bow=null,ball=false,wet=false,collar="#2F7FD6",top="",shake=false}=o;
+    const leg=(lx,ly,len,rot)=>`<g transform="rotate(${rot} ${lx} ${ly})"><rect x="${lx-17}" y="${ly}" width="34" height="${len}" rx="16" fill="${c}" stroke="${st}" stroke-width="4"/><ellipse cx="${lx+6}" cy="${ly+len-2}" rx="22" ry="12" fill="${snout}" stroke="${st}" stroke-width="3.5"/>${fluffy?`<circle cx="${lx}" cy="${ly+len-18}" r="20" fill="${c}" stroke="${st}" stroke-width="3"/>`:""}</g>`;
+    const H=(hx,hy,rot=0)=>g(`translate(${hx} ${hy}) rotate(${rot})`,cfHead({mood,c,st,ear,snout,ball,fluffy,bow,wet}));
+    const col=(cx,cy,r)=>`<path d="M${cx-14} ${cy-30} L${cx+16} ${cy+28}" stroke="${collar}" stroke-width="20" stroke-linecap="round" transform="rotate(${r} ${cx} ${cy})"/><circle cx="${cx+14}" cy="${cy+34}" r="9" fill="#FFD43B" stroke="${O}" stroke-width="2.5"/>`;
+    const tail=(d)=>`<path d="${d}" stroke="${st}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/>${fluffy?"":""}`;
+    let b="";
+    if(pose==="stand"||pose==="run"||pose==="shake"){
+      const R=pose==="run";
+      b=`${tail(R?"M-140 -180 q-70 -6 -120 -60":"M-140 -190 q-60 -30 -46 -120")}
+        ${leg(-105,-130,130,R?34:0)}${leg(95,-130,130,R?-34:0)}
+        <ellipse cx="0" cy="-165" rx="155" ry="72" fill="${c}" stroke="${st}" stroke-width="4.5"/>
+        <ellipse cx="10" cy="-130" rx="110" ry="30" fill="${snout}" opacity=".7"/>
+        <ellipse cx="-40" cy="-200" rx="58" ry="28" fill="${ear}" opacity=".55"/>
+        ${leg(-65,-130,130,R?-26:0)}${leg(130,-130,130,R?28:0)}
+        <path d="M95 -210 Q140 -240 150 -280 L190 -230 Q160 -170 120 -150Z" fill="${c}" stroke="${st}" stroke-width="4" stroke-linejoin="round"/>
+        ${col(140,-215,-20)}${top}${H(175,-275)}`;
+    } else if(pose==="sit"){
+      b=`${tail("M-90 -20 q-70 10 -130 -10")}
+        <ellipse cx="-10" cy="-150" rx="90" ry="120" fill="${c}" stroke="${st}" stroke-width="4.5" transform="rotate(-18 -10 -150)"/>
+        <ellipse cx="-50" cy="-60" rx="90" ry="62" fill="${c}" stroke="${st}" stroke-width="4.5"/><ellipse cx="0" cy="-10" rx="40" ry="14" fill="${snout}" stroke="${st}" stroke-width="3.5"/>
+        <ellipse cx="20" cy="-140" rx="40" ry="70" fill="${snout}" opacity=".7"/>
+        ${leg(40,-150,150,0)}${leg(80,-150,150,0)}
+        ${col(30,-245,-10)}${top}${H(60,-300)}`;
+    } else if(pose==="beg"){
+      b=`${tail("M-80 -20 q-60 10 -110 -20")}
+        <ellipse cx="-20" cy="-55" rx="95" ry="55" fill="${c}" stroke="${st}" stroke-width="4.5"/><ellipse cx="50" cy="-8" rx="42" ry="14" fill="${snout}" stroke="${st}" stroke-width="3.5"/><ellipse cx="-70" cy="-8" rx="36" ry="13" fill="${snout}" stroke="${st}" stroke-width="3.5"/>
+        <ellipse cx="0" cy="-190" rx="72" ry="125" fill="${c}" stroke="${st}" stroke-width="4.5"/>
+        <ellipse cx="22" cy="-180" rx="36" ry="88" fill="${snout}" opacity=".7"/>
+        ${leg(40,-250,80,-110)}${leg(20,-215,80,-100)}
+        ${col(0,-290,-6)}${top}${H(20,-360)}`;
+    } else if(pose==="lie"){
+      b=`${tail("M-160 -60 q-60 30 -120 20")}
+        <ellipse cx="-10" cy="-80" rx="170" ry="70" fill="${c}" stroke="${st}" stroke-width="4.5"/>
+        <ellipse cx="-50" cy="-115" rx="60" ry="28" fill="${ear}" opacity=".55"/>
+        <ellipse cx="-110" cy="-40" rx="70" ry="38" fill="${c}" stroke="${st}" stroke-width="4"/>
+        <rect x="90" y="-48" width="170" height="40" rx="20" fill="${c}" stroke="${st}" stroke-width="4"/><ellipse cx="258" cy="-28" rx="26" ry="18" fill="${snout}" stroke="${st}" stroke-width="3.5"/>
+        ${top}${col(140,-130,-60)}${H(190,-150,4)}`;
+    }
+    const sh = shake ? `<g stroke="${O}" stroke-width="4" fill="none" stroke-linecap="round"><path d="M-200 -260 q-14 20 0 40"/><path d="M-226 -250 q-14 20 0 40"/><path d="M280 -300 q14 20 0 40"/><path d="M306 -290 q14 20 0 40"/></g>${[[-230,-180],[-170,-300],[60,-330],[290,-220],[240,-120],[-250,-90],[0,-280],[180,-360]].map(([a,bb])=>drop(a,bb,1.6)).join("")}` : "";
+    const wt = wet ? `${[[-90,-120],[40,-110],[120,-140],[-140,-150]].map(([a,bb])=>`<path d="M${a} ${bb} q8 18 0 34" stroke="#7FD0FF" stroke-width="6" fill="none" stroke-linecap="round"/>`).join("")}${drop(-60,-40,1.3)}${drop(80,-30,1.3)}` : "";
+    return g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,b+wt+sh);
+  }
+  /* 사람 */
+  const cfGirl=(o={})=>kid({girl:true,hair:"#C0602A",shirt:"#3FB37A",pants:"#3B5BA8",...o});
+  const cfMe=(o={})=>kid({girl:true,hair:"#3B2A1A",shirt:"#FF8A3D",pants:"#7A4FD0",...o});
+  const cfMom=(o={})=>kid({girl:true,hair:"#7A4A22",shirt:"#D6409F",pants:"#2B3A67",...o});
+  const cfPop=(o={})=>{ const {x=100,y=190,s=1,flip=false,mood="happy"}=o;
+    return g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`${kid({...o,x:0,y:0,s:1,flip:false,hair:"#C9CED6",shirt:"#2F5FA8",pants:"#6B4A2E",mood})}
+      <g transform="translate(0 -146)"><circle cx="-15" cy="2" r="13" fill="none" stroke="${O}" stroke-width="3"/><circle cx="15" cy="2" r="13" fill="none" stroke="${O}" stroke-width="3"/><path d="M-2 2 h4" stroke="${O}" stroke-width="3"/>
+      <path d="M-16 14 q16 -8 32 0 q-16 8 -32 0Z" fill="#C9CED6" stroke="${O}" stroke-width="2.5"/></g>`); };
+  const bone=(x,y,s=1,r=0)=>g(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`<path d="M-22 -5 h44 a9 9 0 1 1 6 12 a9 9 0 1 1 -6 12 h-44 a9 9 0 1 1 -6 -12 a9 9 0 1 1 6 -12Z" transform="translate(0 -7)" fill="#FFE3A3" stroke="${O}" stroke-width="3"/>`);
+  /* 배경 */
+  const cfBeach=(inner,seaFront=false)=>scene(`<rect width="800" height="520" fill="#CFE8FF"/>${clouds()}<path d="M0 230 H800 V330 H0Z" fill="#5BB8E8"/>${[60,250,450,640].map(x=>`<path d="M${x} 262 q20 -10 40 0 t40 0" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>`).join("")}
+    <path d="M0 330 Q200 300 400 330 T800 324 V520 H0Z" fill="#F2D49A"/><path d="M0 330 Q200 300 400 330 T800 324" stroke="#fff" stroke-width="8" fill="none" opacity=".7"/>
+    ${[[90,470],[330,490],[700,470],[560,500]].map(([a,b])=>`<path d="M${a} ${b} q8 -10 16 0" stroke="#C9A060" stroke-width="3" fill="none"/>`).join("")}
+    <path d="M640 445 l8 -16 l8 16 l16 2 l-12 10 l4 16 l-16 -8 l-16 8 l4 -16 l-12 -10Z" fill="#FFB86B" stroke="#C2702A" stroke-width="2.5"/>${inner}`);
+  const cfSea=(inner)=>scene(`<rect width="800" height="520" fill="#CFE8FF"/>${clouds()}<path d="M0 170 H800 V520 H0Z" fill="#5BB8E8"/>${[...Array(7)].map((_,i)=>`<path d="M${i*120-20} ${200+i%3*90} q30 -14 60 0 t60 0" stroke="#fff" stroke-width="5" fill="none" opacity=".75"/>`).join("")}<path d="M0 470 Q200 440 400 470 T800 460 V520 H0Z" fill="#F2D49A"/>${inner}`);
+  const cfStreet=(inner)=>scene(`<rect width="800" height="520" fill="#D7EEFF"/>${clouds(.9)}${house(130,300,1.1,"#FFE3B3")}${house(420,300,1,"#D8E8FF")}${house(690,300,1.1,"#FFD6E0")}${tree(280,300,.8)}${tree(560,300,.75)}
+    <rect y="290" width="800" height="30" fill="#fff"/>${[...Array(27)].map((_,i)=>`<rect x="${i*30+4}" y="270" width="18" height="40" rx="6" fill="#fff" stroke="#C9CED6" stroke-width="2"/>`).join("")}
+    <rect y="310" width="800" height="50" fill="#E9E2D6"/><rect y="360" width="800" height="160" fill="#A7ADB6"/>${[...Array(6)].map((_,i)=>`<rect x="${i*150+30}" y="436" width="80" height="10" rx="5" fill="#fff"/>`).join("")}${inner}`);
+  const cfGrass=(inner)=>day(inner);
+  const cfShop=(inner)=>scene(`<rect width="800" height="520" fill="#D7EEFF"/>${clouds(.9)}
+    <rect x="80" y="110" width="430" height="300" fill="#FFE8EF" stroke="${O}" stroke-width="5"/><path d="M60 110 H530 L510 170 H80Z" fill="#E8333A" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${[0,1,2,3,4,5].map(i=>`<path d="M${100+i*80} 112 L${92+i*80} 168 L${132+i*80} 168 L${140+i*80} 112Z" fill="#fff"/>`).join("")}
+    <rect x="110" y="200" width="200" height="140" rx="10" fill="#BFE3F5" stroke="${O}" stroke-width="4"/>${g("translate(160 300) scale(.5)",`<path d="M-50 0 L-40 -70 L40 -70 L50 0Z" fill="#FFB0C8" stroke="${O}" stroke-width="5"/><path d="M-46 -70 Q0 -140 46 -70Z" fill="#fff" stroke="${O}" stroke-width="5"/><circle cx="0" cy="-118" r="12" fill="#E8333A" stroke="${O}" stroke-width="4"/>`)}${g("translate(260 300) scale(.5)",`<circle cx="0" cy="-40" r="40" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M-20 -50 h40 M-20 -30 h40" stroke="#E8333A" stroke-width="6"/>`)}
+    <rect x="360" y="220" width="110" height="190" rx="8" fill="#C98A4B" stroke="${O}" stroke-width="4"/><circle cx="450" cy="320" r="7" fill="#FFD43B" stroke="${O}" stroke-width="2"/>
+    <rect y="410" width="800" height="110" fill="#E9E2D6"/>${inner}`);
+  const cfHome=(inner)=>scene(`<rect width="800" height="520" fill="#D7EEFF"/>${clouds(.9)}${house(640,330,1.6,"#FFF1D0")}${tree(430,330,.9)}<path d="M0 330 H800 V520 H0Z" fill="#8FD16F"/><path d="M0 330 Q300 316 800 334" stroke="#6BB14E" stroke-width="5" fill="none"/>${flowers([[90,480,"#FF8FB1"],[300,500,"#fff"],[520,486,"#B197FC"],[740,500,"#FFD43B"]])}${inner}`);
+  const cfStar=(cx,cy,r,f="#FFC83D",st="#E89A00")=>{ let d=""; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.45:r; d+=`${i?"L":"M"}${(cx+rr*Math.cos(a)).toFixed(1)} ${(cy+rr*Math.sin(a)).toFixed(1)}`; } return `<path d="${d}Z" fill="${f}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`; };
+  const smoke=(x,y)=>[0,1,2].map(i=>`<circle cx="${x-i*26}" cy="${y-i*30}" r="${16+i*8}" fill="#AEB4BC" stroke="#7A828C" stroke-width="3" opacity="${.9-i*.2}"/>`).join("");
+  const MAC={c:"#8C96A8",st:"#4B5568",ear:"#4B5568",snout:"#DDE2EA",collar:"#9B6BFF"};
+  const CLEO={c:"#FFFDF7",st:"#9A8F80",ear:"#F3E9DA",snout:"#FFF3E2",fluffy:true,bow:"#FF6B9A",collar:"#FF6B9A"};
+  const BIG={s:1.05};
+  Object.assign(S,{
+    /* 0428 Wet Pets */
+    wp1:()=>cfBeach(`${cfGirl({x:300,y:470,s:.9,pose:"point"})}${bone(372,372,1,-20)}${cfDog({x:540,y:470,s:.42,pose:"beg",...MAC})}${cfDog({x:140,y:460,s:.34,pose:"sit",flip:true,...CLEO})}`),
+    wp2:()=>cfBeach(`${cfGirl({x:300,y:470,s:.9,pose:"point"})}${bone(372,372,1,-20)}${cfDog({x:540,y:470,s:.4,pose:"beg",...CLEO})}${cfDog({x:120,y:460,s:.36,pose:"sit",flip:true,...MAC})}`),
+    wp3:()=>cfBeach(`${cfDog({x:400,y:480,s:1,pose:"beg",mood:"joy"})}${cfGirl({x:640,y:490,s:.55,pose:"up"})}${bone(674,385,.7,20)}${cfDog({x:100,y:490,s:.22,pose:"sit",...MAC})}${cfDog({x:180,y:490,s:.2,pose:"sit",...CLEO})}`),
+    wp4:()=>cfBeach(`${cfBall(560,250+90,26)}<path d="M520 300 q20 -30 50 -20" stroke="${O}" stroke-width="3" fill="none" stroke-dasharray="6 8"/>${cfDog({x:400,y:470,s:.5,pose:"run",...MAC})}${cfGirl({x:150,y:470,s:.85,pose:"wave",flip:true})}`),
+    wp5:()=>cfBeach(`${cfBall(600,330,26)}${cfDog({x:430,y:470,s:.45,pose:"run",...CLEO})}${cfGirl({x:150,y:470,s:.85,pose:"wave",flip:true})}`),
+    wp6:()=>cfBeach(`${cfBall(560,300,28)}${cfDog({x:330,y:470,s:.85,pose:"run",mood:"up"})}${cfGirl({x:700,y:470,s:.55,pose:"point",flip:true})}`),
+    wp7:()=>cfSea(`${cfDog({x:400,y:560,s:1,pose:"stand",ball:true,wet:true,mood:"joy"})}<path d="M0 428 Q200 412 400 428 T800 424 V472 H0Z" fill="#5BB8E8" opacity=".92"/><path d="M120 420 q40 -20 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="6" fill="none"/>${cfGirl({x:120,y:500,s:.5,pose:"up"})}`),
+    wp8:()=>cfBeach(`${cfDog({x:450,y:470,s:.95,pose:"shake",wet:true,shake:true,mood:"joy"})}${cfGirl({x:130,y:480,s:.6,pose:"up"})}${drop(120,330,1.6)}${drop(160,300,1.4)}${cfDog({x:250,y:490,s:.24,pose:"sit",wet:true,mood:"worried",...MAC})}${cfDog({x:700,y:490,s:.22,pose:"sit",wet:true,mood:"worried",flip:true,...CLEO})}`),
+    wp9:()=>cfBeach(`${cfDog({x:420,y:480,s:1,pose:"sit",wet:true,mood:"joy"})}${cfGirl({x:640,y:490,s:.55,pose:"up"})}${cfDog({x:150,y:490,s:.26,pose:"sit",wet:true,mood:"joy",...MAC})}${cfDog({x:250,y:495,s:.24,pose:"sit",wet:true,mood:"joy",...CLEO})}${cfBall(330,470,24)}${[[120,300],[300,250],[720,300]].map(([a,b])=>heart(a,b,1.6)).join("")}`),
+    /* 0414 Clifford Is Tops */
+    ct1:()=>cfStreet(`${car(400,430,2.2,"#E8333A")}${cfPop({x:700,y:480,s:.85,pose:"point",flip:true})}${cfMe({x:100,y:480,s:.75,pose:"wave"})}`),
+    ct2:()=>cfStreet(`${car(400,430,2.2,"#E8333A")}${smoke(590,320)}${cfPop({x:700,y:480,s:.85,mood:"worried",pose:"up",flip:true})}${cfMe({x:100,y:480,s:.75,mood:"worried",pose:"hips"})}`),
+    ct3:()=>cfGrass(`${cfDog({x:470,y:470,s:.95,pose:"stand",mood:"up"})}${cfMe({x:130,y:480,s:.75,pose:"up"})}<g stroke="${O}" stroke-width="5" stroke-linecap="round"><path d="M200 300 l30 -10 M200 330 l34 0 M200 360 l30 10"/></g>`),
+    ct4:()=>cfStreet(`${car(640,440,1.3,"#E8333A")}${cfPop({x:740,y:490,s:.55,mood:"worried",flip:true})}${cfDog({x:300,y:470,s:.85,pose:"lie",mood:"happy"})}${cfMe({x:90,y:480,s:.7,pose:"point",flip:true})}`),
+    ct5:()=>cfStreet(`${cfDog({x:380,y:480,s:.95,pose:"lie",top:cfPop({x:-30,y:-120,s:1.05,pose:"up"})})}${cfMe({x:90,y:490,s:.7,pose:"up"})}${g("translate(270 140)",`<path d="M0 60 V0 M-14 14 L0 0 L14 14" stroke="#FF6B3D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}`),
+    ct6:()=>cfStreet(`${cfDog({x:390,y:470,s:.95,pose:"run",mood:"joy",top:cfPop({x:-20,y:-190,s:.8,pose:"sit"})})}${speed(110,300,4,110)}`),
+    ct7:()=>cfShop(`${cfDog({x:585,y:500,s:.68,pose:"stand",mood:"happy",top:cfPop({x:-30,y:-190,s:.9,pose:"wave"})})}${cfMom({x:330,y:500,s:.7,pose:"wave"})}`),
+    ct8:()=>cfHome(`${cfDog({x:360,y:480,s:.95,pose:"run",mood:"joy",top:cfPop({x:-70,y:-190,s:.75,pose:"sit"})+cfMom({x:40,y:-190,s:.75,pose:"sit"})})}${cfMe({x:700,y:480,s:.65,pose:"up"})}`),
+    ct9:()=>cfHome(`${cfDog({x:330,y:470,s:.9,pose:"lie",top:cfPop({x:-80,y:-118,s:.95,pose:"stand"})+cfMom({x:40,y:-118,s:.95,pose:"wave"})})}${cfMe({x:690,y:480,s:.7,pose:"point",flip:true})}`),
+    ct10:()=>cfHome(`${cfDog({x:400,y:480,s:1,pose:"sit",mood:"joy",top:cfMe({x:-75,y:-232,s:.72,pose:"up"})})}${cfPop({x:130,y:490,s:.6,pose:"up"})}${cfMom({x:680,y:490,s:.6,pose:"up"})}${[[90,200],[700,190],[400,70]].map(([a,b])=>cfStar(a,b,30)).join("")}`)
+  });
+  Object.assign(P,{
+    wetPetsCover:()=>picC("#9BD3FF",`${g("translate(84 192) scale(.38)",cfDog({x:0,y:0,s:1,pose:"sit",wet:true,mood:"joy",ball:true}))}${drop(40,60,1.2)}${drop(168,70,1)}`),
+    cliffordTopsCover:()=>picC("#C9F0B0",`${g("translate(84 194) scale(.34)",cfDog({x:0,y:0,s:1,pose:"sit",mood:"joy",top:cfMe({x:-75,y:-232,s:.8,pose:"up"})}))}`),
+    pets:()=>picC("#FFF3DC",`${g("translate(60 180) scale(.3)",cfDog({x:0,y:0,pose:"sit",...MAC}))}${g("translate(130 182) scale(.3)",cfDog({x:0,y:0,pose:"sit",...CLEO}))}`),
+    gets:()=>picC("#DDF3FF",`${g("translate(70 186) scale(.3)",cfDog({x:0,y:0,pose:"run",...MAC}))}${cfBall(160,120,18)}`),
+    ball:()=>picC("#FFF3BF",cfBall(100,104,62)),
+    best:()=>picC("#FFF0C2",`<path d="M70 70 h60 v30 q0 40 -30 46 q-30 -6 -30 -46Z" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M70 82 q-26 0 -22 24 q4 18 26 18 M130 82 q26 0 22 24 q-4 18 -26 18" stroke="${O}" stroke-width="5" fill="none"/><rect x="90" y="144" width="20" height="18" fill="#FFD43B" stroke="${O}" stroke-width="4"/><rect x="72" y="160" width="56" height="14" rx="4" fill="#C98A4B" stroke="${O}" stroke-width="4"/>${cfStar(100,96,14)}`),
+    all:()=>picC("#E8F7DE",`${[40,80,120,160].map((x,i)=>`<circle cx="${x}" cy="110" r="22" fill="${["#FF8FB1","#4DA3FF","#FFD43B","#3FB37A"][i]}" stroke="${O}" stroke-width="4"/>`).join("")}<path d="M28 150 Q100 180 172 150" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+    happy:()=>picC("#FFF3BF",`<circle cx="100" cy="100" r="62" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M72 88 q8 -12 16 0 M112 88 q8 -12 16 0" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M66 112 q34 40 68 0Z" fill="#fff" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`),
+    pop:()=>picC("#DDE7FF",g("translate(100 196) scale(.95)",cfPop({x:0,y:0,s:1,pose:"wave"}))),
+    tops:()=>picC("#FFE8CC",`${g("translate(100 150) scale(.9)",`<path d="M-50 0 L-60 -60 L-28 -30 L0 -76 L28 -30 L60 -60 L50 0Z" fill="#FFD43B" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`)}`)
+  });
   /*@@ART3 END@@*/
   const artFn = key => S[key] ? S[key]() : "";
   const CARDC=["#FFE3EC","#E3F3FF","#E6F7D8","#FFF4CC","#EDE6FF","#FFE8DC"];
@@ -4238,6 +4364,52 @@ const BOOK_SETS = {
         gloss: {the:"그", a:"한 개의", and:"그리고", on:"~위에", in:"~안에", to:"~에게, ~로", with:"~와 함께", his:"그의", is:"~이다"}
       }
     ]
+  },
+  "0414": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Clifford Is Tops", cover: "cliffordTopsCover", sound: "short-o", vowel: "o", soundName: "짧은 o 소리", alias: {"Mom": "mom"},
+        words: [
+          {en:"pop", ko:"할아버지 (아빠라는 뜻도 있어요)", p:true},
+          {en:"not", ko:"~않다", p:true},
+          {en:"stop", ko:"멈추다", p:true},
+          {en:"drop", ko:"엎드리다, 떨어뜨리다", p:true},
+          {en:"hop", ko:"깡충 뛰다", p:true},
+          {en:"on", ko:"~위에", p:true},
+          {en:"top", ko:"꼭대기, 맨 위", p:true},
+          {en:"tops", ko:"최고", p:true},
+          {en:"shop", ko:"가게", p:true},
+          {en:"Mom", ko:"엄마", p:true}
+        ],
+        blank: {"before": "Clifford is", "after": "!", "answer": "tops", "ko": "클리포드가 최고야!", "choices": ["tops", "stop", "drop"]},
+        story: [{en:"My pop had a red car.", ko:"우리 할아버지에게는 빨간 자동차가 있었어요.", art:"ct1"},{en:"The red car did not go. \u201cOh, no!\u201d said Pop.", ko:"빨간 자동차가 움직이지 않았어요. “이런!” 할아버지가 말했어요.", art:"ct2"},{en:"I said, \u201cStop, Clifford.\u201d", ko:"내가 말했어요. “멈춰, 클리포드.”", art:"ct3"},{en:"I said, \u201cDrop, Clifford. Help my pop.\u201d", ko:"내가 말했어요. “엎드려, 클리포드. 우리 할아버지를 도와줘.”", art:"ct4"},{en:"I said, \u201cHop on, Pop.\u201d My pop was up, up, up!", ko:"내가 말했어요. “올라타세요, 할아버지.” 할아버지가 위로, 위로, 위로 올라갔어요!", art:"ct5"},{en:"Clifford ran and ran. He ran with Pop on top.", ko:"클리포드는 달리고 또 달렸어요. 할아버지를 등에 태우고 달렸어요.", art:"ct6"},{en:"Pop got to the shop where Mom was.", ko:"할아버지는 엄마가 있는 가게에 도착했어요.", art:"ct7"},{en:"Clifford ran home to me with Mom and Pop.", ko:"클리포드는 엄마와 할아버지를 태우고 나에게 집으로 달려왔어요.", art:"ct8"},{en:"I said, \u201cDrop, Clifford. Come down, Mom. Come down, Pop.\u201d", ko:"내가 말했어요. “엎드려, 클리포드. 내려오세요, 엄마. 내려오세요, 할아버지.”", art:"ct9"},{en:"Clifford is tops!", ko:"클리포드가 최고야!", art:"ct10"}],
+        gloss: {"my": "나의, 우리", "pop": "할아버지", "had": "가지고 있었다", "a": "한 개의", "red": "빨간", "car": "자동차", "the": "그", "did": "(did not) ~하지 않았다", "not": "~않다", "go": "가다, 움직이다", "oh": "오", "no": "이런, 안 돼", "said": "말했다", "i": "나", "stop": "멈춰", "clifford": "클리포드 (큰 개 이름)", "drop": "엎드려", "help": "도와주다", "hop": "깡충 뛰다", "on": "~위에", "was": "~였다, ~에 있었다", "up": "위로", "ran": "달렸다", "and": "그리고", "he": "그는", "with": "~와 함께", "top": "맨 위", "got": "(got to) ~에 도착했다", "to": "~로, ~에게", "shop": "가게", "where": "~하는 곳", "mom": "엄마", "home": "집으로", "me": "나", "come": "오다", "down": "아래로", "is": "~이다", "tops": "최고"}
+      }
+    ]
+  },
+  "0428": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Wet Pets", cover: "wetPetsCover", sound: "short-e", vowel: "e", soundName: "짧은 e 소리",
+        words: [
+          {en:"wet", ko:"젖은", p:true},
+          {en:"pets", ko:"반려동물들", p:true},
+          {en:"get", ko:"가져오다", p:true},
+          {en:"gets", ko:"가져오다 (he, she와 함께)", p:true},
+          {en:"beg", ko:"(개가) 앞발 들고 조르다", p:true},
+          {en:"best", ko:"가장 잘", p:true},
+          {en:"ball", ko:"공", p:false},
+          {en:"can", ko:"~할 수 있다", p:false},
+          {en:"all", ko:"모두", p:false},
+          {en:"happy", ko:"행복한", p:false}
+        ],
+        blank: {"before": "Clifford gets", "after": ".", "answer": "wet", "ko": "클리포드가 젖어요.", "choices": ["wet", "pet", "beg"]},
+        story: [{en:"\u201cBeg, Mac.\u201d Mac can beg.", ko:"“맥, 졸라 봐.” 맥은 앞발 들고 조를 수 있어요.", art:"wp1"},{en:"\u201cBeg, Cleo.\u201d Cleo can beg.", ko:"“클레오, 졸라 봐.” 클레오도 조를 수 있어요.", art:"wp2"},{en:"\u201cBeg, Clifford.\u201d Clifford can beg best of all.", ko:"“클리포드, 졸라 봐.” 클리포드는 누구보다 제일 잘 졸라요.", art:"wp3"},{en:"\u201cGet the ball, Mac.\u201d Mac can get the ball.", ko:"“맥, 공 가져와.” 맥은 공을 가져올 수 있어요.", art:"wp4"},{en:"\u201cGet the ball, Cleo.\u201d Cleo can get the ball.", ko:"“클레오, 공 가져와.” 클레오도 공을 가져올 수 있어요.", art:"wp5"},{en:"\u201cGet the ball, Clifford.\u201d", ko:"“클리포드, 공 가져와.”", art:"wp6"},{en:"Clifford gets wet. He gets the ball.", ko:"클리포드가 물에 젖어요. 클리포드가 공을 가져와요.", art:"wp7"},{en:"Jetta and the pets get wet.", ko:"제타와 반려동물들이 젖어요.", art:"wp8"},{en:"All are wet and happy.", ko:"모두 젖었지만 행복해요.", art:"wp9"}],
+        gloss: {"beg": "(개가) 앞발 들고 조르다", "mac": "맥 (강아지 이름)", "cleo": "클레오 (강아지 이름)", "clifford": "클리포드 (큰 개 이름)", "jetta": "제타 (사람 이름)", "can": "~할 수 있다", "best": "가장 잘", "of": "~중에서", "all": "모두", "get": "가져오다", "gets": "가져오다 / (wet) 젖다", "the": "그", "ball": "공", "wet": "젖은", "he": "그는", "and": "그리고", "pets": "반려동물들", "are": "~이다", "happy": "행복한"}
+      }
+    ]
   }
 };
 
@@ -4618,7 +4790,7 @@ function openSet(id,bookIdx){
   const el=$(`<section><div class="booktabs" id="tabs"></div>
     <div class="zone"><div class="zone-head"><h2>${ICON("school")} 학원에서 해요</h2><span class="cnt" id="cc"></span></div><div class="missions" id="msC"></div></div>
     <div class="zone"><div class="zone-head"><h2>${ICON("home")} 숙제</h2><span class="cnt" id="hc"></span></div><div class="missions" id="msH"></div></div>
-    <div class="plan">${ICON("clock")}<div><b>90분 수업 순서</b> : 1권 ((선택) 소리 연습 → 단어 암기 → 풍선 → 스펠 학습 → TEST) → 2권 (같은 순서)<br>
+    <div class="plan">${ICON("clock")}<div><b>90분 수업 순서</b> : ${set.books.length>1?`1권 ((선택) 소리 연습 → 단어 암기 → 풍선 → 스펠 학습 → TEST) → 2권 (같은 순서)`:`(선택) 소리 연습 → 단어 암기 → 풍선 → 스펠 학습 → TEST`}<br>
       TEST는 ②③④를 끝내야 열려요 · 책 읽기는 자유롭게 · 문장 블록은 실력자 도전 코스 · 숙제는 집에서 해요</div></div></section>`);
   app.appendChild(el);
   const tabs=el.querySelector("#tabs");
@@ -5503,7 +5675,7 @@ function showStudent(cls,name){
    ========================================================= */
 function parseBooks(txt){ const out=[];
   String(txt||"").split(/[\s,]+/).filter(Boolean).forEach(t=>{ const m=t.match(/^(\d+)\s*[~\-]\s*(\d+)$/);
-    if(m){ let a=+m[1], b=+m[2]; if(b<a) [a,b]=[b,a]; for(let x=a;x<=b&&x-a<300;x++) out.push(String(x)); }
+    if(m){ let a=+m[1], b=+m[2], w=Math.max(m[1].length,m[2].length); if(b<a) [a,b]=[b,a]; for(let x=a;x<=b&&x-a<300;x++) out.push(String(x).padStart(w,"0")); }
     else if(/^\d+$/.test(t)) out.push(t); });
   return out; }
 function showClasses(sel){
