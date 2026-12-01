@@ -3065,6 +3065,363 @@ const ART=(()=>{
     said:()=>picC("#FFF0F6",`${g("translate(78 196) scale(.72)",cfMe({x:0,y:0,s:1,pose:"wave"}))}<path d="M112 30 h70 q10 0 10 10 v36 q0 10 -10 10 h-46 l-16 16 l2 -16 h-10 q-10 0 -10 -10 v-36 q0 -10 10 -10Z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M130 52 h44 M130 66 h30" stroke="#9AA4AE" stroke-width="5" stroke-linecap="round"/>`),
     tops:()=>picC("#FFE8CC",`${g("translate(100 150) scale(.9)",`<path d="M-50 0 L-60 -60 L-28 -30 L0 -76 L28 -30 L60 -60 L50 0Z" fill="#FFD43B" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`)}`)
   });
+  /* ===== Clifford 1 단어 그림 (0421·0422·0429·0417·0419) ===== */
+  const bub=(x,y,w,h,txt,fs=30)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M${x+20} ${y+h} l-6 18 l22 -18" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><text x="${x+w/2}" y="${y+h/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${O}" font-family="sans-serif">${txt}</text>`;
+  const qm=(x,y,s=1,c="#9B6BFF")=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${60*s}" font-weight="900" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="sans-serif">?</text>`;
+  const arrowR=(x1,y1,x2,y2,c="#E8333A")=>{ const a=Math.atan2(y2-y1,x2-x1); return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M${x2+Math.cos(a)*6} ${y2+Math.sin(a)*6} L${x2-Math.cos(a-0.5)*24} ${y2-Math.sin(a-0.5)*24} L${x2-Math.cos(a+0.5)*24} ${y2-Math.sin(a+0.5)*24}Z" fill="${c}"/>`; };
+  const kidAt=(x,y,s,o={})=>kid({x,y,s,...o});
+  const cakeB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-50" y="-40" width="100" height="44" rx="8" fill="#FFB0C8" stroke="${O}" stroke-width="4"/><path d="M-50 -24 q12 12 25 0 t25 0 t25 0 t25 0" stroke="#fff" stroke-width="6" fill="none"/>${[-30,-10,10,30].map(cx=>`<rect x="${cx-4}" y="-66" width="8" height="26" rx="3" fill="#4DA3FF" stroke="${O}" stroke-width="2.5"/><path d="M${cx} -80 q8 8 0 14 q-8 -6 0 -14Z" fill="#FFB020" stroke="#E8333A" stroke-width="2"/>`).join("")}<ellipse cx="0" cy="6" rx="62" ry="8" fill="#fff" stroke="${O}" stroke-width="3"/>`);
+  const swing=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-70 0 L-50 -110 L50 -110 L70 0" stroke="#C2702A" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M-20 -110 V-40 M20 -110 V-40" stroke="${O}" stroke-width="3"/><rect x="-28" y="-42" width="56" height="10" rx="4" fill="#E8333A" stroke="${O}" stroke-width="3"/>`);
+  Object.assign(P,{
+    hello:()=>picC("#FFF3BF",`${kidAt(80,196,.85,{pose:"wave",mood:"joy"})}${bub(108,30,82,48,"Hi!",30)}`),
+    I:()=>picC("#E7F5FF",`${kidAt(100,196,.95,{pose:"point",shirt:"#FFB020",mood:"happy"})}${arrowR(176,50,128,64)}`),
+    am:()=>picC("#E7F5FF",`${kidAt(100,196,.95,{pose:"hips",shirt:"#FFB020"})}<text x="146" y="58" text-anchor="middle" font-size="26" font-weight="900" fill="#1C7ED6" font-family="sans-serif">I am</text>`),
+    we:()=>picC("#F3F0FF",`${kidAt(50,190,.6,{shirt:"#FF8A3D"})}${kidAt(100,196,.66,{shirt:"#3FB37A",girl:true,hair:"#7A4A22"})}${kidAt(150,190,.6,{shirt:"#9B6BFF"})}`),
+    friend:()=>picC("#FFF0F6",`${kidAt(70,196,.8,{pose:"reach",shirt:"#3FB37A"})}${kidAt(130,196,.8,{pose:"reach",shirt:"#FF8A3D",girl:true,hair:"#C0602A"})}${heart(100,50,1.4)}`),
+    what:()=>picC("#2B2530",`${qm(100,140,2.2,"#fff")}`),
+    your:()=>picC("#E8F7DE",`${kidAt(90,196,.85,{pose:"point",shirt:"#4DA3FF"})}<rect x="140" y="104" width="42" height="34" rx="4" fill="#B197FC" stroke="${O}" stroke-width="3.5"/><path d="M161 104 v34" stroke="${O}" stroke-width="2.5"/>`),
+    name:()=>picC("#FFF3BF",`${kidAt(100,206,.95,{shirt:"#FFD43B",girl:true,hair:"#8B5A2B"})}<rect x="74" y="122" width="52" height="24" rx="4" fill="#fff" stroke="${O}" stroke-width="3"/><text x="100" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="${O}" font-family="sans-serif">SUE</text>`),
+    my:()=>picC("#E7F5FF",`${kidAt(100,196,.95,{pose:"hold",shirt:"#4DA3FF"})}<path d="M86 118 l14 10 l16 -6" stroke="#fff" stroke-width="0"/>${heart(100,132,.9)}`),
+    be:()=>picC("#FFF4E0",`<text x="100" y="128" text-anchor="middle" font-size="54" font-weight="900" fill="#FF6B3D" font-family="sans-serif">=</text><text x="100" y="178" text-anchor="middle" font-size="22" font-weight="800" fill="${O}" font-family="sans-serif">am · is · are</text>`),
+    who:()=>picC("#F3F0FF",`${[50,100,150].map((x,i)=>g(`translate(${x} 132) scale(.5)`,kidHead({mood:"happy",hair:["#3B2A1A","#C0602A","#7A4A22"][i],girl:i===1}))).join("")}${qm(60,80,.8,"#FF6B9A")}${qm(100,70,.9,"#4DA3FF")}${qm(140,80,.8,"#3FB37A")}`),
+    funny:()=>picC("#E8F7DE",`${g("translate(100 112) scale(1.3)",kidHead({mood:"joy",hair:"#E0B040"}))}<text x="36" y="70" font-size="20" font-weight="900" fill="#7A4A22" font-family="sans-serif">HA</text><text x="140" y="60" font-size="20" font-weight="900" fill="#7A4A22" font-family="sans-serif">HA</text>`),
+    mitt:()=>picC("#4DA3FF",[70,130].map((x,i)=>g(`translate(${x} 110) rotate(${i?14:-14})`,`<path d="M-24 40 V-20 Q-24 -46 0 -46 Q24 -46 24 -20 V40Z" fill="#6B6F78" stroke="${O}" stroke-width="4"/><path d="M${i?24:-24} 0 q${i?22:-22} -6 ${i?18:-18} -30 q${i?-10:10} -8 ${i?-18:18} 4" fill="#6B6F78" stroke="${O}" stroke-width="4"/><rect x="-28" y="34" width="56" height="20" rx="8" fill="#E9D8B8" stroke="${O}" stroke-width="3"/>`)).join("")),
+    it:()=>picC("#F1F3F5",`${kidAt(70,196,.85,{pose:"point",shirt:"#C9CED6"})}${cfBall(150,90,26)}`),
+    mat:()=>picC("#FFF4E0",`<path d="M30 130 L110 80 L178 118 L98 168Z" fill="#E8333A" stroke="#8A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M98 168 L98 178 L30 140 L30 130Z M98 168 L178 118 L178 128 L98 178Z" fill="#B22222" stroke="#8A1A1A" stroke-width="3" stroke-linejoin="round"/>`),
+    past:()=>picC("#F1F3F5",`${kidAt(60,190,.75,{pose:"run",shirt:"#FF6B9A",girl:true,hair:"#7A4A22"})}${kidAt(140,190,.75,{pose:"run",shirt:"#495057",flip:true})}${arrowR(100,40,40,40,"#FF6B3D")}${arrowR(100,62,160,62,"#4DA3FF")}`),
+    lap:()=>picC("#F3D9FA",`<rect x="60" y="120" width="80" height="12" rx="4" fill="#FFD43B" stroke="${O}" stroke-width="3"/><path d="M66 132 V186 M134 132 V186 M60 70 V120" stroke="#FFD43B" stroke-width="10" stroke-linecap="round"/>${kidAt(100,184,.75,{pose:"sit",shirt:"#4DA3FF",pants:"#C2702A"})}${arrowR(160,74,122,112)}`),
+    flap:()=>picC("#E7F5FF",g("translate(100 112)",`<ellipse cx="0" cy="14" rx="26" ry="34" fill="#E8A050" stroke="${O}" stroke-width="4"/><path d="M-20 0 Q-80 -50 -84 10 Q-56 0 -20 20Z M20 0 Q80 -50 84 10 Q56 0 20 20Z" fill="#F2B544" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-26" r="18" fill="#E8A050" stroke="${O}" stroke-width="4"/><path d="M14 -24 l14 4 l-14 4Z" fill="#FFB020" stroke="${O}" stroke-width="2.5"/><circle cx="6" cy="-30" r="3.5" fill="${O}"/><path d="M-96 -30 q8 -10 0 -20 M96 -30 q-8 -10 0 -20" stroke="${O}" stroke-width="3" fill="none"/>`)),
+    window:()=>picC("#D7EEFF",`<rect x="44" y="40" width="112" height="120" fill="#BFE3F5" stroke="#6B4A2E" stroke-width="8"/><path d="M100 40 V160 M44 100 H156" stroke="#6B4A2E" stroke-width="6"/>${tree(80,150,.4)}${cloudP(130,70,.4)}`),
+    where:()=>picC("#FFF4E0",`<path d="M36 60 L80 48 L120 60 L164 48 V150 L120 162 L80 150 L36 162Z" fill="#FFE3B3" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M80 48 V150 M120 60 V162 M36 100 H164" stroke="#E8A050" stroke-width="3"/>${qm(100,46,.9,"#E8333A")}`),
+    dock:()=>picC("#9BD3FF",`<path d="M0 120 H200 V200 H0Z" fill="#4DA3FF"/><path d="M70 196 L90 60 L110 60 L130 196Z" fill="#C98A4B" stroke="#6B4A2E" stroke-width="4" stroke-linejoin="round"/>${[80,100,120,140,160,180].map(y=>`<path d="M${100-(y-40)*.18} ${y} H${100+(y-40)*.18}" stroke="#6B4A2E" stroke-width="3"/>`).join("")}`),
+    park:()=>picC("#E8F7DE",`<path d="M0 150 H200 V200 H0Z" fill="#8FD16F"/>${tree(60,156,.6)}${swing(130,156,.8)}`),
+    birthday:()=>picC("#FFF0F6",`${cakeB(100,140,1.1)}${cfStar(40,50,14)}${cfStar(160,46,12)}`),
+    at:()=>picC("#E8F7DE",`${house(100,150,.8,"#FFF1D0")}${kidAt(150,190,.55,{pose:"wave",shirt:"#FF8A3D"})}`),
+    whose:()=>picC("#F1F3F5",`${kidAt(70,196,.8,{pose:"point",shirt:"#495057"})}${cfBall(150,130,24)}${qm(150,80,.9,"#E8333A")}`),
+    tot:()=>picC("#FFF4E0",`${kidAt(100,186,.6,{pose:"reach",shirt:"#B197FC",hair:"#E0B040"})}`),
+    "a lot":()=>picC("#FFF0F6",[[60,90],[100,80],[140,90],[50,130],[90,125],[130,128],[160,132],[75,160],[115,162],[150,165]].map(([x,y])=>`<path d="M${x} ${y-16} q14 0 14 14 q0 20 -14 24 q-14 -4 -14 -24 q0 -14 14 -14Z" fill="#E8333A" stroke="${O}" stroke-width="3"/><path d="M${x-8} ${y-18} l8 6 l8 -6" stroke="#2F9E44" stroke-width="4" fill="none"/>`).join("")),
+    pat:()=>picC("#E7F5FF",`${kidAt(70,196,.8,{shirt:"#868E96"})}${kidAt(130,196,.8,{pose:"reach",shirt:"#63E6BE",flip:true})}<path d="M86 70 q6 -10 12 0" stroke="#FF6B3D" stroke-width="4" fill="none"/>`),
+    balloon:()=>picC("#E7F5FF",[["#FF6B6B",70,80],["#FFD43B",110,70],["#9B6BFF",140,100],["#4DA3FF",80,120],["#51CF66",120,124]].map(([c,x,y])=>`<path d="M${x} ${y+28} q-4 30 ${x>100?-6:6} 60" stroke="${O}" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="24" ry="28" fill="${c}" stroke="${O}" stroke-width="3"/><ellipse cx="${x-8}" cy="${y-10}" rx="6" ry="9" fill="#fff" opacity=".6"/>`).join("")),
+    cap:()=>picC("#FFF4E0",`<path d="M40 120 Q40 50 104 50 Q164 50 164 120Z" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M102 50 V120 M70 58 Q80 90 76 120 M134 58 Q124 90 128 120" stroke="#E8A000" stroke-width="3" fill="none"/><path d="M40 120 Q20 140 40 150 Q110 150 164 120Z" fill="#E8333A" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><circle cx="102" cy="50" r="7" fill="#E8333A" stroke="${O}" stroke-width="3"/>`),
+    too:()=>picC("#E8F7DE",`${kidAt(70,196,.75,{pose:"up",shirt:"#FF8A3D"})}${kidAt(130,196,.75,{pose:"up",shirt:"#4DA3FF",girl:true,hair:"#7A4A22"})}<text x="100" y="56" text-anchor="middle" font-size="40" font-weight="900" fill="#2F9E44" font-family="sans-serif">+</text>`),
+    you:()=>picC("#F1F3F5",`${kidAt(70,196,.85,{pose:"point",shirt:"#868E96"})}${g("translate(158 120) scale(.55)",kidHead({mood:"happy",hair:"#C0602A",girl:true}))}`),
+    do:()=>picC("#FFF0F6",`<rect x="40" y="50" width="120" height="110" rx="10" fill="#fff" stroke="#9AA4AE" stroke-width="4"/>${[78,104,130].map((y,i)=>`<rect x="54" y="${y-10}" width="18" height="18" rx="3" fill="#fff" stroke="${O}" stroke-width="3"/>${i<2?`<path d="M57 ${y} l5 6 l10 -12" stroke="#E8333A" stroke-width="4" fill="none"/>`:""}<path d="M82 ${y} h60" stroke="#CED4DA" stroke-width="5" stroke-linecap="round"/>`).join("")}`),
+    catch:()=>picC("#FFF4E0",`<path d="M70 170 Q40 120 60 80 Q70 60 90 64 L100 40 Q112 36 116 50 L120 66 Q140 60 150 76 Q160 100 140 150 Q120 176 70 170Z" fill="#E8A050" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><circle cx="104" cy="96" r="22" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M90 84 q14 12 0 26 M118 84 q-14 12 0 26" stroke="#E8333A" stroke-width="3" fill="none"/>`),
+    have:()=>picC("#FFF3BF",`${kidAt(100,196,.95,{pose:"hold",shirt:"#3FB37A",girl:true,hair:"#7A4A22"})}<circle cx="100" cy="118" r="22" fill="#C98A4B" stroke="${O}" stroke-width="3.5"/><circle cx="84" cy="100" r="9" fill="#C98A4B" stroke="${O}" stroke-width="3"/><circle cx="116" cy="100" r="9" fill="#C98A4B" stroke="${O}" stroke-width="3"/>`),
+    go:()=>picC("#E8F7DE",`${kidAt(80,190,.75,{pose:"run",shirt:"#FF6B6B"})}${arrowR(130,110,180,110,"#2F9E44")}`),
+    good:()=>picC("#FFF3BF",hand({x:96,y:110,s:1.2,type:"thumb",sleeve:"#FFB020"})),
+    will:()=>picC("#F3F0FF",`${kidAt(70,196,.85,{shirt:"#B197FC",girl:true,hair:"#C0602A"})}<circle cx="150" cy="70" r="34" fill="#fff" stroke="${O}" stroke-width="3"/><circle cx="110" cy="104" r="6" fill="#fff" stroke="${O}" stroke-width="2"/><circle cx="122" cy="92" r="9" fill="#fff" stroke="${O}" stroke-width="2"/>${arrowR(132,70,166,70,"#9B6BFF")}`),
+    win:()=>picC("#FFF3BF",`<path d="M66 50 h68 v34 q0 40 -34 46 q-34 -6 -34 -46Z" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M66 62 q-26 0 -22 24 q4 18 26 18 M134 62 q26 0 22 24 q-4 18 -26 18" stroke="${O}" stroke-width="5" fill="none"/><rect x="88" y="128" width="24" height="20" fill="#FFD43B" stroke="${O}" stroke-width="4"/><rect x="68" y="146" width="64" height="16" rx="4" fill="#C98A4B" stroke="${O}" stroke-width="4"/>${cfStar(100,82,16)}`),
+    small:()=>picC("#FFF4E0",`<circle cx="130" cy="110" r="46" fill="#FF8A3D" stroke="${O}" stroke-width="4"/><circle cx="56" cy="140" r="16" fill="#FF8A3D" stroke="${O}" stroke-width="4"/>${arrowR(56,70,56,112)}`),
+    down:()=>picC("#F1F3F5",`<path d="M70 40 L130 40 L150 170 L50 170Z" fill="#CED4DA" stroke="#868E96" stroke-width="4"/>${arrowR(100,54,100,150)}`),
+    job:()=>picC("#E7F5FF",`${kidAt(56,190,.6,{shirt:"#1C3D8C",pants:"#1C3D8C",hair:"#3B2A1A"})}<rect x="40" y="58" width="32" height="12" rx="4" fill="#1C3D8C"/>${kidAt(100,194,.62,{shirt:"#fff",hair:"#7A4A22",girl:true})}<path d="M90 120 q10 10 20 0" stroke="#4DA3FF" stroke-width="3" fill="none"/>${kidAt(146,190,.6,{shirt:"#FFB020",pants:"#E8A000"})}<path d="M128 64 q18 -20 36 0Z" fill="#E8333A" stroke="${O}" stroke-width="3"/>`),
+    cab:()=>picC("#E9ECEF",`${car(100,140,.9,"#FFD43B")}<rect x="82" y="44" width="36" height="14" rx="3" fill="#2B2530"/><text x="100" y="55" text-anchor="middle" font-size="11" font-weight="900" fill="#FFD43B" font-family="sans-serif">TAXI</text>`),
+    tBoneCover:()=>picC("#FFE8CC",`${g("translate(70 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${g("translate(150 192) scale(.26)",cfDog({x:0,y:0,pose:"sit",mood:"happy",c:"#F2C14E",st:"#9A6A1E",ear:"#C98A2A",snout:"#FFF0C8",collar:"#E8333A"}))}`),
+    cliffordCanCover:()=>picC("#D7EEFF",`${g("translate(84 194) scale(.34)",cfDog({x:0,y:0,pose:"beg",mood:"joy"}))}`),
+    atBatCover:()=>picC("#E8F7DE",`${g("translate(78 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${cfBall(160,80,18)}<rect x="130" y="130" width="60" height="10" rx="5" fill="#C98A4B" stroke="${O}" stroke-width="3" transform="rotate(-40 160 135)"/>`),
+    winCover:()=>picC("#FFF3BF",`${g("translate(84 194) scale(.32)",cfDog({x:0,y:0,pose:"run",mood:"joy"}))}${cfStar(160,60,18)}`),
+    jetCover:()=>picC("#CFE8FF",`${g("translate(84 196) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"up"}))}${g("translate(150 60) rotate(-20) scale(.6)",`<path d="M-50 0 Q-50 -12 -30 -12 H40 Q60 -12 66 0 Q60 12 40 12 H-30 Q-50 12 -50 0Z" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M-6 -10 L20 -46 L32 -46 L18 -10Z M-6 10 L20 46 L32 46 L18 10Z M-44 -8 L-56 -30 L-46 -30 L-30 -10Z" fill="#E8333A" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>`)}`),
+    /* 표지 */
+    helloCover:()=>picC("#FFE8CC",`${g("translate(84 194) scale(.34)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${kidAt(160,196,.5,{pose:"wave",shirt:"#FF8A3D",girl:true,hair:"#3B2A1A"})}`),
+    seeDadCover:()=>picC("#D7EEFF",`${g("translate(84 194) scale(.34)",cfDog({x:0,y:0,pose:"sit",mood:"happy"}))}${g("translate(162 196) scale(.5)",cfPop({x:0,y:0,s:1,pose:"wave"}))}`),
+    whoHidCover:()=>picC("#F3F0FF",`${g("translate(90 194) scale(.34)",cfDog({x:0,y:0,pose:"sit",mood:"worried"}))}${qm(160,90,1.1,"#9B6BFF")}`),
+    friendsCover:()=>picC("#E8F7DE",`${g("translate(70 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${g("translate(150 192) scale(.26)",cfDog({x:0,y:0,pose:"sit",mood:"joy",...MAC}))}`),
+    birthdayCover:()=>picC("#FFF0F6",`${g("translate(78 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${cakeB(154,170,.55)}`)
+  });
+  /* ===== ORT Starter 단어 그림 (6127~6130) ===== */
+  const kidW=(x,y,s,o={})=>kid({x,y,s,...o});
+  const binW=(x,y,s=1,c="#5C6B7A",lidOpen=false)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-34 -70 L34 -70 L28 0 L-28 0Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-20 -56 V-12 M0 -56 V-12 M20 -56 V-12" stroke="#fff" stroke-width="3" opacity=".35"/>${lidOpen?`<g transform="rotate(-40 -38 -72)"><rect x="-40" y="-84" width="80" height="14" rx="5" fill="${c}" stroke="${O}" stroke-width="4"/></g>`:`<rect x="-40" y="-84" width="80" height="14" rx="5" fill="${c}" stroke="${O}" stroke-width="4"/>`}`);
+  const moonP=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F1E9C8" stroke="#B8AD85" stroke-width="4"/>${[[-.3,-.2,.18],[.25,.1,.14],[-.05,.35,.1],[.35,-.35,.08]].map(([a,b,c])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="${c*r}" fill="#D8CDA2"/>`).join("")}`;
+  const rodP=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-70 40 L70 -60" stroke="#8A5A22" stroke-width="7" stroke-linecap="round"/><path d="M70 -60 Q90 0 84 60" stroke="#868E96" stroke-width="2" fill="none"/><circle cx="-40" cy="18" r="16" fill="#495057" stroke="${O}" stroke-width="4"/><path d="M-40 18 l10 -6" stroke="#fff" stroke-width="3"/>`);
+  const eelP=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-70 -30 Q-20 -60 10 -20 T60 50" stroke="#3A2E5A" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-70 -30 Q-20 -60 10 -20 T60 50" stroke="#7A5BB8" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="-64" cy="-36" r="4" fill="#fff"/><circle cx="-63" cy="-36" r="2" fill="${O}"/>`);
+  Object.assign(P,{
+    "a bit":()=>picC("#FFF0F6",`${g("translate(100 108) scale(1.3)",kidHead({mood:"worried",hair:"#7A4A22",girl:true}))}<path d="M40 60 l14 10 M160 60 l-14 10" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`),
+    odd:()=>picC("#E8F7DE",`${tree(60,170,.6)}${tree(140,170,.6)}<g transform="rotate(25 140 120)">${tree(140,170,.6)}</g>${qm(100,60,.9,"#9B6BFF")}`),
+    pong:()=>picC("#E8F7DE",`${binW(76,170,1,"#4C8A3E")}${[0,1,2].map(i=>`<path d="M${60+i*16} 90 q8 -12 0 -24 q-8 -12 0 -24" stroke="#82C91E" stroke-width="5" fill="none"/>`).join("")}${g("translate(150 118) scale(.7)",kidHead({mood:"worried",hair:"#E0B040"}))}`),
+    load:()=>picC("#FFF4E0",[[60,150],[100,150],[140,150],[80,112],[120,112],[100,74]].map(([x,y])=>`<rect x="${x-20}" y="${y-18}" width="40" height="36" fill="#D9A066" stroke="${O}" stroke-width="3"/><path d="M${x-20} ${y-8} H${x+20}" stroke="#A0703A" stroke-width="3"/>`).join("")),
+    washing:()=>picC("#E7F5FF",`<rect x="44" y="40" width="112" height="130" rx="12" fill="#F1F3F5" stroke="${O}" stroke-width="4"/><circle cx="100" cy="112" r="40" fill="#BFE3F5" stroke="${O}" stroke-width="5"/><path d="M70 118 q12 -14 24 0 t24 0" stroke="#FF6B9A" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="64" cy="56" r="5" fill="#FF6B6B"/><circle cx="80" cy="56" r="5" fill="#51CF66"/>`),
+    upset:()=>picC("#F1F3F5",g("translate(100 110) scale(1.4)",kidHead({mood:"sad",hair:"#C0602A"}))),
+    king:()=>picC("#FFF3BF",`${g("translate(100 128) scale(1.2)",kidHead({mood:"happy",hair:"#B5772A"}))}<path d="M62 70 L66 36 L84 54 L100 30 L116 54 L134 36 L138 70Z" fill="#FFD43B" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M76 150 q24 28 48 0" fill="#B5772A" stroke="${O}" stroke-width="3"/>`),
+    put:()=>picC("#FFF4E0",`${kidW(70,196,.8,{pose:"hold",shirt:"#FFD43B",girl:true,hair:"#7A4A22"})}<rect x="118" y="120" width="58" height="50" fill="#D9A066" stroke="${O}" stroke-width="4"/>${arrowR(96,90,136,112,"#FF6B3D")}`),
+    her:()=>picC("#F1F3F5",`${kidW(64,196,.8,{pose:"point",shirt:"#868E96"})}${kidW(140,196,.8,{shirt:"#F3D9FA",girl:true,hair:"#E0B040"})}<rect x="126" y="122" width="28" height="34" rx="3" fill="#B197FC" stroke="${O}" stroke-width="3"/>`),
+    quick:()=>picC("#FFF9DB",`${kidW(100,190,.85,{pose:"run",shirt:"#51CF66"})}<path d="M30 90 h30 M24 116 h36 M34 142 h26" stroke="#ADB5BD" stroke-width="6" stroke-linecap="round"/>`),
+    rang:()=>picC("#E8F7DE",`<path d="M50 150 Q50 100 100 100 Q150 100 150 150Z" fill="#E8333A" stroke="${O}" stroke-width="5"/><path d="M44 96 Q44 64 100 64 Q156 64 156 96 L140 100 Q140 84 100 84 Q60 84 60 100Z" fill="#C92A2A" stroke="${O}" stroke-width="4"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${84+c*16}" cy="${116+r*12}" r="4" fill="#fff"/>`).join("")).join("")}<path d="M30 60 q-10 10 0 20 M170 60 q10 10 0 20" stroke="${O}" stroke-width="4" fill="none"/>`),
+    me:()=>picC("#FFF3BF",`${kidW(100,196,.95,{pose:"hold",shirt:"#4DA3FF",mood:"joy"})}${arrowR(176,90,128,120)}`),
+    out:()=>picC("#E8F7DE",`${house(70,170,.75,"#FFE3B3")}${arrowR(110,150,170,150,"#E8333A")}`),
+    him:()=>picC("#E7F5FF",`${g("translate(90 110) scale(1.2)",kidHead({mood:"happy",hair:"#E0B040",cheek:true}))}${arrowR(176,70,136,92)}`),
+    lid:()=>picC("#E9ECEF",`${binW(110,176,1.1,"#5C6B7A",true)}${arrowR(40,40,60,70)}`),
+    zoom:()=>picC("#F1F3F5",`${car(110,140,.85,"#FF8A3D")}<path d="M20 100 h36 M14 120 h40 M24 140 h30" stroke="#ADB5BD" stroke-width="6" stroke-linecap="round"/>`),
+    this:()=>picC("#E8F7DE",`${kidW(120,196,.85,{pose:"point",shirt:"#E8333A",flip:true})}<ellipse cx="56" cy="164" rx="18" ry="14" fill="#8CE99A" stroke="${O}" stroke-width="3"/><circle cx="64" cy="146" r="9" fill="#8CE99A" stroke="${O}" stroke-width="3"/>`),
+    cool:()=>picC("#FFF3BF",`${kidW(100,196,.95,{pose:"wave",shirt:"#4DA3FF",mood:"joy"})}<rect x="70" y="44" width="26" height="14" rx="5" fill="${O}"/><rect x="104" y="44" width="26" height="14" rx="5" fill="${O}"/><path d="M96 50 h8" stroke="${O}" stroke-width="3"/>`),
+    room:()=>picC("#F3F0FF",`<rect x="20" y="40" width="160" height="110" fill="#E5DBFF"/><rect y="150" width="200" height="50" fill="#D0BFFF"/><rect x="70" y="112" width="90" height="34" rx="6" fill="#4DA3FF" stroke="${O}" stroke-width="4"/><rect x="70" y="100" width="30" height="16" rx="5" fill="#fff" stroke="${O}" stroke-width="3"/><rect x="120" y="56" width="40" height="36" fill="#BFE3F5" stroke="${O}" stroke-width="3"/><ellipse cx="60" cy="172" rx="30" ry="10" fill="#FF8FB1"/>`),
+    soon:()=>picC("#E7F5FF",`<circle cx="100" cy="100" r="58" fill="#fff" stroke="${O}" stroke-width="5"/><path d="M100 60 V100 L126 114" stroke="${O}" stroke-width="6" stroke-linecap="round" fill="none"/>${[0,3,6,9].map(i=>`<circle cx="${100+48*Math.sin(i*Math.PI/6)}" cy="${100-48*Math.cos(i*Math.PI/6)}" r="4" fill="${O}"/>`).join("")}`),
+    "the moon":()=>picC("#1B1F3B",`${moonP(100,100,58)}`),
+    moon:()=>picC("#1B1F3B",`${moonP(100,100,58)}`),
+    "nod off":()=>picC("#F3F0FF",`${g("translate(100 112) scale(1.3) rotate(16)",kidHead({mood:"happy",hair:"#7A4A22",girl:true,cheek:false}))}<text x="150" y="60" font-size="26" font-weight="900" fill="#9B6BFF" font-family="sans-serif">z</text><text x="166" y="40" font-size="20" font-weight="900" fill="#9B6BFF" font-family="sans-serif">z</text>`),
+    rod:()=>picC("#E8F7DE",rodP(100,106,1)),
+    feel:()=>picC("#FFF4E0",`${kidW(100,196,.95,{pose:"reach",shirt:"#E8333A"})}<rect x="68" y="44" width="64" height="12" rx="5" fill="#495057"/>`),
+    deep:()=>picC("#4DA3FF",`<path d="M0 40 H200 V200 H0Z" fill="#1C7ED6"/><path d="M0 40 q25 -12 50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="5" fill="none"/>${arrowR(70,60,130,170,"#FF6B3D")}${[[40,120],[160,90],[150,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#fff" stroke-width="2"/>`).join("")}`),
+    reel:()=>picC("#E7F5FF",`<circle cx="100" cy="104" r="44" fill="#495057" stroke="${O}" stroke-width="5"/><circle cx="100" cy="104" r="14" fill="#CED4DA" stroke="${O}" stroke-width="3"/><path d="M100 104 L136 70" stroke="${O}" stroke-width="6"/><circle cx="140" cy="66" r="9" fill="#C98A4B" stroke="${O}" stroke-width="3"/><path d="M40 170 L170 40" stroke="#8A5A22" stroke-width="6" opacity=".7"/><path d="M60 60 a40 40 0 0 1 24 -16" stroke="#FF6B3D" stroke-width="4" fill="none"/>`),
+    eel:()=>picC("#9BD3FF",eelP(100,100,1)),
+    "let go":()=>picC("#9BD3FF",`<path d="M0 120 H200 V200 H0Z" fill="#4DA3FF"/>${g("translate(120 150) scale(.7)",`<ellipse rx="44" ry="18" fill="#ADB5BD" stroke="${O}" stroke-width="4"/><path d="M40 0 l24 -16 v32Z" fill="#ADB5BD" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><circle cx="-26" cy="-4" r="4" fill="${O}"/>`)}${hand({x:60,y:100,s:.6,type:"open",rot:150,sleeve:"#4DA3FF"})}${arrowR(130,110,170,110,"#fff")}`),
+    redCoatCover:()=>picC("#FFE3E3",`${kidW(100,198,1,{shirt:"#E8333A",pants:"#3B5BA8",girl:true,hair:"#E0B040",pose:"hips"})}`),
+    quickCover:()=>picC("#FFF9DB",`${kidW(70,196,.75,{pose:"run",shirt:"#51CF66"})}${kidW(140,196,.75,{pose:"run",shirt:"#FF8A3D",girl:true,hair:"#7A4A22"})}`),
+    moonJetCover:()=>picC("#1B1F3B",`${moonP(150,56,30)}${binW(80,186,1.1,"#5C6B7A")}<path d="M60 110 l20 -40 l20 40Z" fill="#E8333A" stroke="#fff" stroke-width="3"/>`),
+    wetFeetCover:()=>picC("#9BD3FF",`<path d="M0 140 H200 V200 H0Z" fill="#4DA3FF"/>${rodP(100,90,.7)}${g("translate(60 160) scale(.5)",eelP(0,0,1))}`)
+  });
+  /* ===== Clifford 2 단어 그림 (0408·0415·0418·0424·0425·0427) ===== */
+  const kidX=(x,y,s,o={})=>kid({x,y,s,...o});
+  const sackX=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-40 0 Q-50 -60 -14 -80 L-18 -96 L18 -96 L14 -80 Q50 -60 40 0Z" fill="#C9A06A" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-20 -88 h40" stroke="#8A5A22" stroke-width="5"/>`);
+  const nutX=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse rx="22" ry="18" fill="#B5772A" stroke="${O}" stroke-width="3.5"/><path d="M-14 -4 q14 -10 28 0 M-12 6 q12 -8 24 0" stroke="#7A4A22" stroke-width="2.5" fill="none"/>`);
+  const quiltX=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,[...Array(9)].map((_,i)=>`<rect x="${-60+(i%3)*40}" y="${-60+Math.floor(i/3)*40}" width="40" height="40" fill="${["#FF8787","#74C0FC","#FFD43B","#8CE99A","#F783AC","#FFA94D","#B197FC","#63E6BE","#FF8787"][i]}" stroke="${O}" stroke-width="2.5"/>`).join("")+`<rect x="-62" y="-62" width="124" height="124" fill="none" stroke="#E8333A" stroke-width="5"/>`);
+  const brickX=(x,y)=>[...Array(5)].map((_,r)=>[...Array(4)].map((_,c)=>`<rect x="${x+c*40-(r%2)*20}" y="${y+r*22}" width="38" height="20" fill="#C2552A" stroke="#7A2E14" stroke-width="2.5"/>`).join("")).join("");
+  const giftX=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-30" y="-30" width="60" height="50" fill="#fff" stroke="${O}" stroke-width="4"/><rect x="-6" y="-30" width="12" height="50" fill="#E8333A"/><path d="M0 -30 q-26 -26 -26 -4 q0 6 26 4 q26 2 26 -4 q0 -22 -26 4Z" fill="#E8333A" stroke="${O}" stroke-width="3"/>`);
+  Object.assign(P,{
+    want:()=>picC("#FFF4E0",`${g("translate(90 192) scale(.3)",cfDog({x:0,y:0,pose:"beg",mood:"joy",...MAC}))}${bone(140,70,1.1,-20)}`),
+    here:()=>picC("#E8F7DE",`<path d="M20 170 L80 120 L190 130 L140 190Z" fill="#E9D8B8" stroke="#C9A06A" stroke-width="3"/>${kidX(80,150,.7,{shirt:"#3FB37A",pose:"point"})}<path d="M130 156 l14 14 M144 156 l-14 14" stroke="#E8333A" stroke-width="5" stroke-linecap="round"/>${arrowR(140,60,140,120)}`),
+    now:()=>picC("#E7F5FF",`<circle cx="100" cy="104" r="56" fill="#fff" stroke="${O}" stroke-width="5"/><path d="M100 66 V104 L130 104" stroke="${O}" stroke-width="6" stroke-linecap="round" fill="none"/><text x="100" y="190" text-anchor="middle" font-size="24" font-weight="900" fill="#E8333A" font-family="sans-serif">NOW!</text>`),
+    than:()=>picC("#FFF4E0",`<circle cx="62" cy="120" r="22" fill="#82C91E" stroke="${O}" stroke-width="4"/><circle cx="138" cy="110" r="40" fill="#82C91E" stroke="${O}" stroke-width="4"/><text x="100" y="128" text-anchor="middle" font-size="40" font-weight="900" fill="#E8333A" font-family="sans-serif">&lt;</text>`),
+    "even if":()=>picC("#E7F5FF",`${cloudP(100,60,.8,"#ADB5BD","#495057")}${[60,90,120,150].map(x=>`<path d="M${x} 90 l-6 14" stroke="#4DA3FF" stroke-width="4" stroke-linecap="round"/>`).join("")}${kidX(100,196,.6,{pose:"up",shirt:"#FFD43B",mood:"joy"})}`),
+    hope:()=>picC("#F3F0FF",`${kidX(100,196,.95,{pose:"hold",shirt:"#4DA3FF"})}${cfStar(150,50,16)}${cfStar(50,60,10)}`),
+    hug:()=>picC("#FFF0F6",`${kidX(80,196,.85,{pose:"reach",shirt:"#4DA3FF"})}${kidX(120,196,.85,{pose:"reach",shirt:"#FF8A3D",girl:true,hair:"#7A4A22",flip:true})}${heart(100,40,1.2)}`),
+    "grew up":()=>picC("#E8F7DE",`${kidX(64,196,.55,{shirt:"#8CE99A",girl:true,hair:"#7A4A22"})}${kidX(136,196,.95,{shirt:"#8CE99A",girl:true,hair:"#7A4A22"})}${arrowR(64,90,64,40,"#FF6B3D")}`),
+    real:()=>picC("#E7F5FF",`${g("translate(70 186) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"joy",...MAC}))}<text x="150" y="110" text-anchor="middle" font-size="60" font-weight="900" fill="#2F9E44" font-family="sans-serif">✓</text>`),
+    visit:()=>picC("#FFF4E0",`<rect x="110" y="40" width="64" height="140" fill="#C98A4B" stroke="${O}" stroke-width="4"/><circle cx="160" cy="114" r="5" fill="#FFD43B"/>${kidX(70,190,.8,{pose:"wave",shirt:"#4DA3FF"})}`),
+    why:()=>picC("#F1F3F5",`${qm(100,140,2.2,"#E8333A")}`),
+    sick:()=>picC("#E7F5FF",`<rect x="20" y="120" width="160" height="50" rx="10" fill="#B197FC" stroke="${O}" stroke-width="4"/><rect x="30" y="96" width="50" height="30" rx="10" fill="#fff" stroke="${O}" stroke-width="3"/>${g("translate(70 100) scale(.6)",kidHead({mood:"sad",hair:"#7A4A22",girl:true}))}<path d="M56 116 l20 -4" stroke="#fff" stroke-width="5"/><rect x="90" y="56" width="6" height="40" rx="3" fill="#fff" stroke="${O}" stroke-width="2"/>`),
+    call:()=>picC("#E7F5FF",`${g("translate(70 110) scale(.9)",kidHead({mood:"joy",hair:"#3B2A1A"}))}<rect x="92" y="96" width="14" height="34" rx="6" fill="#495057" stroke="${O}" stroke-width="3"/><path d="M130 70 q16 14 0 28 M146 60 q24 24 0 48" stroke="${O}" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+    "let's":()=>picC("#E8F7DE",`${kidX(70,196,.8,{pose:"run",shirt:"#FF8A3D"})}${kidX(130,196,.8,{pose:"run",shirt:"#4DA3FF",girl:true,hair:"#7A4A22"})}${arrowR(60,40,150,40,"#2F9E44")}`),
+    "get well":()=>picC("#FFF4E0",`<rect x="30" y="130" width="140" height="40" rx="10" fill="#FFF3BF" stroke="${O}" stroke-width="4"/>${g("translate(100 118)",`<circle cx="-26" cy="-50" r="16" fill="#C98A4B" stroke="${O}" stroke-width="3"/><circle cx="26" cy="-50" r="16" fill="#C98A4B" stroke="${O}" stroke-width="3"/><circle r="44" cy="-14" fill="#C98A4B" stroke="${O}" stroke-width="4"/><rect x="4" y="-46" width="30" height="10" rx="3" fill="#FFE3B3" stroke="${O}" stroke-width="2" transform="rotate(-20 19 -41)"/><circle cx="-14" cy="-20" r="4" fill="${O}"/><circle cx="14" cy="-20" r="4" fill="${O}"/><ellipse cx="0" cy="0" rx="12" ry="8" fill="#FFE3B3"/>`)}`),
+    "look at":()=>picC("#F1F3F5",`${kidX(70,196,.85,{pose:"hold",shirt:"#fff"})}<rect x="110" y="40" width="64" height="80" fill="#2B2530" stroke="${O}" stroke-width="3"/><circle cx="142" cy="80" r="20" fill="none" stroke="#9BD3FF" stroke-width="4"/>`),
+    nut:()=>picC("#FFF4E0",`${nutX(70,110,1.2)}${nutX(120,90,1.2)}${nutX(130,140,1.2)}`),
+    sell:()=>picC("#FFF4E0",`${sackX(80,170,1)}<rect x="110" y="96" width="70" height="34" rx="4" fill="#8CE99A" stroke="${O}" stroke-width="3"/><text x="145" y="120" text-anchor="middle" font-size="20" font-weight="900" fill="#2F9E44" font-family="sans-serif">$</text>`),
+    sack:()=>picC("#FFF4E0",sackX(100,170,1.4)),
+    them:()=>picC("#E8F7DE",`${[60,100].map(x=>g(`translate(${x} 110)`,`<ellipse rx="20" ry="16" fill="#8CE99A" stroke="${O}" stroke-width="3"/><circle cx="16" cy="-10" r="9" fill="#8CE99A" stroke="${O}" stroke-width="3"/><path d="M24 -10 l8 2 l-8 3Z" fill="#FFB020"/>`)).join("")}${hand({x:160,y:110,s:.5,type:"point",rot:180,sleeve:"#FFB0C8"})}`),
+    must:()=>picC("#FFF4E0",`<rect x="50" y="60" width="100" height="90" rx="10" fill="#fff" stroke="${O}" stroke-width="4"/><text x="100" y="124" text-anchor="middle" font-size="60" font-weight="900" fill="#E8333A" font-family="sans-serif">!</text>`),
+    these:()=>picC("#FFF4E0",[[60,120],[100,110],[140,124]].map(([x,y])=>g(`translate(${x} ${y}) scale(.6)`,`<circle cx="-22" cy="-46" r="14" fill="#C98A4B" stroke="${O}" stroke-width="3"/><circle cx="22" cy="-46" r="14" fill="#C98A4B" stroke="${O}" stroke-width="3"/><circle r="40" cy="-12" fill="#C98A4B" stroke="${O}" stroke-width="4"/><circle cx="-12" cy="-18" r="4" fill="${O}"/><circle cx="12" cy="-18" r="4" fill="${O}"/><ellipse cx="0" cy="0" rx="12" ry="8" fill="#FFE3B3"/><ellipse cy="50" rx="36" ry="30" fill="#C98A4B" stroke="${O}" stroke-width="4"/>`)).join("")),
+    "look for":()=>picC("#FFF4E0",`<rect x="90" y="110" width="90" height="60" fill="#C98A4B" stroke="${O}" stroke-width="4"/><rect x="96" y="96" width="78" height="20" fill="#E8A050" stroke="${O}" stroke-width="3"/>${kidX(70,190,.8,{pose:"reach",shirt:"#FFB0C8",girl:true,hair:"#C0602A"})}${qm(150,70,.7,"#9B6BFF")}`),
+    quilt:()=>picC("#FFF4E0",quiltX(100,100,1.1)),
+    bring:()=>picC("#E8F7DE",`${kidX(80,196,.85,{pose:"hold",shirt:"#3FB37A"})}<rect x="58" y="114" width="44" height="34" rx="6" fill="#FF8A3D" stroke="${O}" stroke-width="3"/>${arrowR(120,100,170,100,"#2F9E44")}`),
+    hurt:()=>picC("#FFF0F6",`${kidX(100,196,.95,{shirt:"#FFA94D",mood:"ouch",pose:"hips"})}<path d="M120 170 l10 -8 M126 180 l14 -4" stroke="#E8333A" stroke-width="4" stroke-linecap="round"/>`),
+    "get better":()=>picC("#E7F5FF",`${g("translate(56 100) scale(.6)",kidHead({mood:"sad",hair:"#7A4A22",girl:true}))}${arrowR(84,100,120,100,"#2F9E44")}${g("translate(152 100) scale(.6)",kidHead({mood:"joy",hair:"#7A4A22",girl:true}))}`),
+    quit:()=>picC("#F1F3F5",`<path d="M40 150 h120" stroke="${O}" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<rect x="${50+i*22}" y="${96+i*6}" width="12" height="54" fill="#E8333A" stroke="${O}" stroke-width="2.5" transform="rotate(${-i*16} ${56+i*22} 150)"/>`).join("")}<path d="M150 50 l30 30 M180 50 l-30 30" stroke="#495057" stroke-width="7" stroke-linecap="round"/>`),
+    plan:()=>picC("#F8F9FA",`<rect x="40" y="46" width="120" height="114" rx="8" fill="#fff" stroke="${O}" stroke-width="4"/><rect x="40" y="46" width="120" height="22" rx="6" fill="#E8333A"/>${[...Array(12)].map((_,i)=>`<rect x="${50+(i%4)*26}" y="${78+Math.floor(i/4)*26}" width="20" height="20" fill="${i===6?"#FFD43B":"#F1F3F5"}" stroke="#ADB5BD" stroke-width="2"/>`).join("")}`),
+    pick:()=>picC("#E8F7DE",`${kidX(90,196,.85,{pose:"reach",shirt:"#fff",girl:true,hair:"#C0602A"})}${flowers([[40,170,"#FF8FB1"],[150,174,"#B197FC"],[170,160,"#FF8FB1"]])}<path d="M162 140 v-20" stroke="#2F9E44" stroke-width="4"/><circle cx="162" cy="114" r="10" fill="#E64980" stroke="${O}" stroke-width="2"/>`),
+    their:()=>picC("#F1F3F5",`${kidX(64,196,.8,{shirt:"#C2702A"})}${kidX(136,196,.8,{shirt:"#E9ECEF",girl:true,hair:"#7A4A22"})}<rect x="52" y="118" width="24" height="30" rx="3" fill="#B197FC" stroke="${O}" stroke-width="3"/><rect x="124" y="118" width="24" height="30" rx="3" fill="#B197FC" stroke="${O}" stroke-width="3"/>`),
+    trick:()=>picC("#F3F0FF",`<path d="M70 110 h60 l-6 60 h-48Z" fill="#2B2530" stroke="${O}" stroke-width="4"/><rect x="60" y="102" width="80" height="12" rx="4" fill="#2B2530"/><ellipse cx="100" cy="80" rx="20" ry="22" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M90 60 q-6 -36 4 -36 q6 0 4 34 M108 60 q4 -36 14 -34 q6 4 -8 36" fill="#fff" stroke="${O}" stroke-width="3"/>${cfStar(150,60,12)}${cfStar(50,70,10)}`),
+    were:()=>picC("#E7F5FF",`<text x="100" y="118" text-anchor="middle" font-size="44" font-weight="900" fill="#1C7ED6" font-family="sans-serif">were</text><text x="100" y="158" text-anchor="middle" font-size="18" font-weight="800" fill="${O}" font-family="sans-serif">(과거)</text>`),
+    stick:()=>picC("#FFF4E0",`<path d="M30 140 L170 70 M100 106 L130 140 M80 114 L60 80" stroke="#8A5A22" stroke-width="9" stroke-linecap="round"/>`),
+    gave:()=>picC("#2B2530",`${giftX(100,110,1.4)}`),
+    track:()=>picC("#F1F3F5",`<rect width="200" height="200" fill="#DDE7F0"/><path d="M0 100 Q100 70 200 110 V200 H0Z" fill="#fff"/>${[[30,170],[56,154],[84,146],[112,140],[140,138],[168,140]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#ADB5BD"/>`).join("")}`),
+    brick:()=>picC("#C2552A",brickX(20,46)),
+    /* 표지 */
+    cleoBoxCover:()=>picC("#FFF0F6",`${g("translate(80 192) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy",...CLEO}))}<rect x="120" y="120" width="56" height="50" fill="#D9A066" stroke="${O}" stroke-width="4"/>`),
+    puppyCover:()=>picC("#FFE8CC",`${g("translate(100 190) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${heart(150,60,1.2)}`),
+    vetCover:()=>picC("#E7F5FF",`${g("translate(70 192) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"worried"}))}${kidX(156,196,.6,{shirt:"#fff",girl:true,hair:"#3B2A1A"})}`),
+    nutsCover:()=>picC("#FFF4E0",`${g("translate(70 192) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${sackX(156,180,.7)}${nutX(150,90,.8)}`),
+    quickCliffordCover:()=>picC("#FFF9DB",`${g("translate(84 192) scale(.3)",cfDog({x:0,y:0,pose:"run",mood:"joy"}))}${quiltX(160,70,.32)}`),
+    trickCover:()=>picC("#F3F0FF",`${g("translate(84 192) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${cfStar(160,60,16)}<path d="M140 150 L180 120" stroke="#8A5A22" stroke-width="7" stroke-linecap="round"/>`)
+  });
+  /* ===== Clifford 2 단어 그림 2 (0409·0410·0413·0416·0420) ===== */
+  const kidY=(x,y,s,o={})=>kid({x,y,s,...o});
+  const glassY=(x,y,s=1,c="#9BD3FF",bub=true)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-30 -60 L30 -60 L24 40 L-24 40Z" fill="#EAF6FF" stroke="#6C8EA8" stroke-width="4" stroke-linejoin="round"/><path d="M-27 -36 L27 -36 L24 40 L-24 40Z" fill="${c}"/>${bub?[[-10,-20],[8,0],[-4,20],[12,-26],[-14,6]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4" fill="none" stroke="#fff" stroke-width="2"/>`).join(""):""}<path d="M-30 -60 L30 -60 L24 40 L-24 40Z" fill="none" stroke="#6C8EA8" stroke-width="4" stroke-linejoin="round"/>`);
+  const shipY=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-80 0 L80 0 L60 34 L-64 34Z" fill="#E8333A" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><rect x="-50" y="-34" width="90" height="34" fill="#fff" stroke="${O}" stroke-width="4"/>${[-36,-14,8,30].map(cx=>`<circle cx="${cx}" cy="-17" r="6" fill="#74C0FC" stroke="${O}" stroke-width="2"/>`).join("")}<rect x="-10" y="-62" width="22" height="28" fill="#FFD43B" stroke="${O}" stroke-width="4"/>`);
+  const tentY=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-80 0 L0 -90 L80 0Z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${[-60,-20,20].map(a=>`<path d="M${a} 0 L${a/3*1} -${90+a/3*0} L${a+40} 0Z" fill="#E8333A"/>`).join("")}<path d="M-80 0 L0 -90 L80 0Z" fill="none" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M0 -90 v-24 l20 8 l-20 8" fill="#FFD43B" stroke="${O}" stroke-width="3"/>`);
+  Object.assign(P,{
+    fizz:()=>picC("#F1F3F5",`${glassY(70,110,.9,"#EAF6FF",false)}${glassY(132,110,.9,"#D0EBFF",true)}`),
+    thank:()=>picC("#FFF4E0",`${kidY(110,196,.9,{pose:"hold",shirt:"#FFD43B",girl:true,hair:"#E8590C",mood:"joy"})}${giftX(46,150,.7)}${heart(150,50,1.1)}`),
+    "soda pop":()=>picC("#FFF0F6",`${glassY(100,120,1.2,"#5C2E0E",true)}<path d="M108 40 L120 4" stroke="#E8333A" stroke-width="5" stroke-linecap="round"/>`),
+    flat:()=>picC("#F1F3F5",`${glassY(100,110,1.2,"#FFF3BF",false)}<path d="M66 48 h68" stroke="#ADB5BD" stroke-width="4" stroke-dasharray="6 6"/>`),
+    try:()=>picC("#E7F5FF",`<path d="M150 30 V190" stroke="#868E96" stroke-width="6"/><rect x="118" y="40" width="40" height="30" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M110 74 h40" stroke="#E8590C" stroke-width="5"/>${kidY(80,196,.85,{pose:"up",shirt:"#4DA3FF"})}<circle cx="104" cy="46" r="12" fill="#FF8A3D" stroke="${O}" stroke-width="3"/>`),
+    "car wash":()=>picC("#E7F5FF",`${car(100,150,.9,"#495057")}${[40,70,100,130,160].map((x,i)=>`<path d="M${x} 30 l-8 ${30+i%2*10}" stroke="#4DA3FF" stroke-width="4" stroke-linecap="round"/>`).join("")}${[[50,80],[150,70],[100,60]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="9" fill="#fff" stroke="#9BD3FF" stroke-width="2"/>`).join("")}`),
+    beach:()=>picC("#CFE8FF",`<path d="M0 80 H200 V130 H0Z" fill="#4DA3FF"/><path d="M0 130 Q100 110 200 130 V200 H0Z" fill="#F2D49A"/><path d="M140 170 V110" stroke="${O}" stroke-width="4"/><path d="M110 116 Q140 80 170 116Z" fill="#E8333A" stroke="${O}" stroke-width="3"/>`),
+    met:()=>picC("#FFF4E0",`${kidY(70,196,.8,{pose:"reach",shirt:"#FF8FB1",girl:true,hair:"#E0B040"})}${kidY(130,196,.8,{pose:"reach",shirt:"#4DA3FF",flip:true})}`),
+    "can't":()=>picC("#F1F3F5",`${kidY(100,196,.9,{pose:"reach",shirt:"#4DA3FF",mood:"sad"})}<path d="M40 40 L160 160 M160 40 L40 160" stroke="#E8333A" stroke-width="10" stroke-linecap="round" opacity=".85"/>`),
+    there:()=>picC("#E8F7DE",`<path d="M20 170 L80 120 L190 130 L140 190Z" fill="#E9D8B8" stroke="#C9A06A" stroke-width="3"/>${kidY(56,170,.6,{shirt:"#3FB37A",pose:"point"})}<path d="M140 146 l14 14 M154 146 l-14 14" stroke="#E8333A" stroke-width="5" stroke-linecap="round"/>${arrowR(150,60,150,120)}`),
+    then:()=>picC("#F1F3F5",`${[["1",50],["2",100],["3",150]].map(([n,x],i)=>`<circle cx="${x}" cy="100" r="22" fill="${["#FFD43B","#74C0FC","#8CE99A"][i]}" stroke="${O}" stroke-width="4"/><text x="${x}" y="110" text-anchor="middle" font-size="26" font-weight="900" fill="${O}" font-family="sans-serif">${n}</text>`).join("")}${arrowR(72,140,128,140,"#FF6B3D")}`),
+    "the sun":()=>picC("#E7F5FF",`<circle cx="100" cy="100" r="44" fill="#FFD43B" stroke="#F59F00" stroke-width="5"/>${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return `<path d="M${100+56*Math.cos(a)} ${100+56*Math.sin(a)} L${100+74*Math.cos(a)} ${100+74*Math.sin(a)}" stroke="#F59F00" stroke-width="7" stroke-linecap="round"/>`}).join("")}<path d="M84 96 q4 -6 8 0 M108 96 q4 -6 8 0 M84 114 q16 14 32 0" stroke="${O}" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+    "get off":()=>picC("#FFE8CC",`<rect x="20" y="50" width="110" height="110" rx="12" fill="#E8590C" stroke="${O}" stroke-width="4"/><rect x="70" y="70" width="40" height="90" fill="#FFF4E0" stroke="${O}" stroke-width="3"/>${kidY(150,196,.6,{pose:"run",shirt:"#3FB37A"})}${arrowR(100,40,170,40,"#2F9E44")}`),
+    "get on":()=>picC("#FFF3BF",`<rect x="60" y="50" width="130" height="110" rx="12" fill="#FAB005" stroke="${O}" stroke-width="4"/><rect x="80" y="70" width="40" height="90" fill="#FFF4E0" stroke="${O}" stroke-width="3"/>${kidY(50,196,.6,{shirt:"#4DA3FF"})}${arrowR(30,40,100,40,"#2F9E44")}`),
+    shell:()=>picC("#E8F7DE",g("translate(100 130)",`<path d="M-60 0 Q-70 -60 0 -80 Q70 -60 60 0 Q0 16 -60 0Z" fill="#FFA94D" stroke="${O}" stroke-width="4"/>${[-40,-20,0,20,40].map(x=>`<path d="M0 6 L${x} -72" stroke="#E8590C" stroke-width="3"/>`).join("")}<rect x="-16" y="0" width="32" height="18" rx="4" fill="#FFA94D" stroke="${O}" stroke-width="4"/>`)),
+    dish:()=>picC("#FFF4E0",`<ellipse cx="100" cy="110" rx="80" ry="40" fill="#FFF3BF" stroke="${O}" stroke-width="5"/><ellipse cx="100" cy="106" rx="56" ry="24" fill="#FFF9DB" stroke="#E8C06A" stroke-width="3"/>`),
+    but:()=>picC("#F3F0FF",`<text x="100" y="124" text-anchor="middle" font-size="50" font-weight="900" fill="#9B6BFF" font-family="sans-serif">but</text>${arrowR(40,150,90,150,"#2F9E44")}${arrowR(160,150,110,150,"#E8333A")}`),
+    know:()=>picC("#E6FCF5",`${g("translate(100 112) scale(1.3)",kidHead({mood:"joy",hair:"#3B2A1A"}))}<circle cx="152" cy="56" r="16" fill="#FFD43B" stroke="${O}" stroke-width="3"/><rect x="144" y="72" width="16" height="10" fill="#ADB5BD" stroke="${O}" stroke-width="2"/>`),
+    find:()=>picC("#E8F7DE",`<path d="M40 70 h50 v90 h-50Z" fill="#69DB7C" stroke="${O}" stroke-width="4"/><path d="M36 130 h58 v20 h-58Z" fill="#40C057" stroke="${O}" stroke-width="4"/>${g("translate(30 120) scale(.4)",kidHead({mood:"joy",hair:"#3B2A1A"}))}${kidY(140,196,.75,{pose:"point",shirt:"#FFD43B",girl:true,hair:"#7A4A22",flip:true})}`),
+    "run after":()=>picC("#E8F7DE",`${g("translate(70 190) scale(.24)",cfDog({x:0,y:0,pose:"run",mood:"joy",...MAC}))}${kidY(150,190,.7,{pose:"run",shirt:"#FF6B6B"})}`),
+    held:()=>picC("#E7F5FF",tentY(100,170,1)),
+    "lots of":()=>picC("#FFF4E0",[[50,90],[90,80],[130,90],[160,110],[60,130],[100,124],[140,140],[80,160],[120,168]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="12" fill="#ADB5BD" stroke="${O}" stroke-width="3"/><circle cx="${x+12}" cy="${y-10}" r="6" fill="#ADB5BD" stroke="${O}" stroke-width="2.5"/>`).join("")),
+    west:()=>picC("#E7F5FF",`<path d="M100 190 V60" stroke="${O}" stroke-width="5"/><path d="M40 70 L160 70" stroke="${O}" stroke-width="5"/><path d="M40 70 l20 -12 v24Z" fill="${O}"/><path d="M160 70 l-14 -14 h8 l14 14 l-14 14 h-8Z" fill="${O}"/><text x="40" y="118" text-anchor="middle" font-size="30" font-weight="900" fill="#E8333A" font-family="sans-serif">W</text><text x="160" y="118" text-anchor="middle" font-size="22" font-weight="900" fill="${O}" font-family="sans-serif">E</text>`),
+    "the best":()=>picC("#FFF3BF",hand({x:96,y:110,s:1.2,type:"thumb",sleeve:"#4DA3FF"})),
+    let:()=>picC("#E7F5FF",`${kidY(60,196,.85,{pose:"point",shirt:"#868E96"})}${kidY(140,196,.7,{pose:"up",shirt:"#FFB0C8",girl:true,hair:"#E0B040"})}`),
+    from:()=>picC("#F8F9FA",`<rect x="50" y="56" width="120" height="86" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M50 56 L110 100 L170 56" stroke="${O}" stroke-width="3" fill="none"/><rect x="140" y="64" width="20" height="22" fill="#74C0FC" stroke="${O}" stroke-width="2"/>${arrowR(10,100,46,100,"#E8333A")}`),
+    fizzCover:()=>picC("#FFF0F6",`${g("translate(80 192) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${glassY(156,130,.7,"#5C2E0E",true)}`),
+    bathCover:()=>picC("#D0EBFF",`${g("translate(100 190) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"joy",wet:true}))}${[[40,60],[160,50],[150,110]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="12" fill="#fff" stroke="#74C0FC" stroke-width="3"/>`).join("")}`),
+    shipCover:()=>picC("#CFE8FF",`<path d="M0 140 H200 V200 H0Z" fill="#4DA3FF"/>${shipY(120,140,.6)}${g("translate(54 186) scale(.24)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}`),
+    happyDogsCover:()=>picC("#E8F7DE",`${g("translate(70 194) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${g("translate(140 192) scale(.24)",cfDog({x:0,y:0,pose:"sit",mood:"joy",...CLEO}))}`),
+    tooBigCover:()=>picC("#FFE3E3",`${tentY(130,180,.55)}${g("translate(70 196) scale(.34)",cfDog({x:0,y:0,pose:"sit",mood:"worried"}))}`)
+  });
+  /* ===== 0430 Will Clifford Win? ===== */
+  const ribbonZ=(x1,y1,x2,y2,broken=false)=>broken?`<path d="M${x1} ${y1} Q${(x1*3+x2)/4} ${y1+30} ${(x1+x2)/2-20} ${(y1+y2)/2+10}" stroke="#FFD43B" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${x2} ${y2} Q${(x1+x2*3)/4} ${y2+30} ${(x1+x2)/2+20} ${(y1+y2)/2+10}" stroke="#FFD43B" stroke-width="10" fill="none" stroke-linecap="round"/>`:`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#FFD43B" stroke-width="10" stroke-linecap="round"/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="#E8A000" stroke-width="2"/>`;
+  const postZ=(x,y)=>`<rect x="${x-6}" y="${y-90}" width="12" height="90" fill="#C98A4B" stroke="${O}" stroke-width="3"/>`;
+  const thinkZ=(cx,cy,rx,ry,fill,inner,tx,ty)=>`<circle cx="${tx}" cy="${ty}" r="8" fill="#fff" stroke="${O}" stroke-width="3"/><circle cx="${(tx+cx)/2}" cy="${(ty+cy+ry)/2}" r="13" fill="#fff" stroke="${O}" stroke-width="3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${O}" stroke-width="4"/>${inner}`;
+  const hillBg=(inner)=>scene(`<rect width="800" height="520" fill="#CFE8FF"/>${clouds()}<path d="M-20 520 Q160 420 400 180 Q640 420 820 520Z" fill="#8FD16F" stroke="#5FA24A" stroke-width="5"/><path d="M380 186 q20 -20 40 0" stroke="#5FA24A" stroke-width="4" fill="none"/>${tree(120,430,.8)}${tree(700,440,.75)}${inner}`);
+  const raceBg=(inner)=>day(`<path d="M0 470 L800 400" stroke="#fff" stroke-width="8" stroke-dasharray="24 16"/>${inner}`);
+  const BLUE={c:"#8FB4F0",st:"#3E5E9E",ear:"#5F82C6",snout:"#D7E5FF",collar:"#868E96"};
+  const TAN={c:"#E2C09A",st:"#8A6A44",ear:"#B5916A",snout:"#F7E6CF",collar:"#4DA3FF"};
+  Object.assign(S,{
+    wc1:()=>raceBg(`${cfDog({x:380,y:470,s:.85,pose:"stand",mood:"happy"})}${cfDog({x:120,y:480,s:.3,pose:"stand",...BLUE})}${cfDog({x:690,y:480,s:.28,pose:"stand",flip:true,...TAN})}${cfDog({x:220,y:500,s:.24,pose:"sit",...CLEO})}${cfGirl({x:640,y:330,s:.55,pose:"wave"})}${cfMe({x:740,y:330,s:.55,pose:"up"})}${postZ(40,420)}${postZ(780,380)}${ribbonZ(40,340,780,300)}`),
+    wc2:()=>scene(`<rect width="800" height="520" fill="#CFE8FF"/><path d="M0 400 H800 V520 H0Z" fill="#8FD16F"/>${cfGirl({x:160,y:500,s:1.2,pose:"hold",mood:"joy"})}${thinkZ(520,220,250,170,"#FFF3BF",`${g("translate(0 0)",cfDog({x:520,y:340,s:.55,pose:"run",mood:"joy"}))}${ribbonZ(360,170,690,170,true)}`,250,330)}`),
+    wc3:()=>scene(`<rect width="800" height="520" fill="#CFE8FF"/><path d="M0 400 H800 V520 H0Z" fill="#8FD16F"/>${cfMe({x:160,y:500,s:1.2,pose:"wave",mood:"joy"})}${thinkZ(520,220,250,170,"#FFDDEB",`${cfDog({x:500,y:320,s:.3,pose:"run",mood:"joy",...BLUE})}${ribbonZ(360,170,690,170,true)}`,250,330)}`),
+    wc4:()=>hillBg(`${cfDog({x:270,y:400,s:.5,pose:"run",mood:"joy",rot:-25})}${cfDog({x:400,y:220,s:.2,pose:"run",...BLUE})}${cfDog({x:150,y:500,s:.18,pose:"run",...TAN})}${cfDog({x:80,y:510,s:.16,pose:"run",...CLEO})}${arrowR(560,420,620,260,"#FF6B3D")}${cfMe({x:700,y:510,s:.5,pose:"up"})}`),
+    wc5:()=>hillBg(`${cfDog({x:540,y:400,s:.5,pose:"run",mood:"joy"})}${cfDog({x:700,y:500,s:.2,pose:"run",...BLUE})}${cfDog({x:430,y:250,s:.18,pose:"run",...TAN})}${cfDog({x:380,y:220,s:.16,pose:"run",...CLEO})}${arrowR(200,260,140,420,"#FF6B3D")}${cfGirl({x:90,y:510,s:.5,pose:"up"})}`),
+    wc6:()=>raceBg(`${speed(130,330,4,110)}${cfDog({x:400,y:470,s:.85,pose:"run",mood:"joy",wet:true})}${cfDog({x:700,y:480,s:.3,pose:"run",...BLUE})}${postZ(770,430)}`),
+    wc7:()=>raceBg(`${postZ(140,430)}${postZ(700,430)}${cfDog({x:420,y:470,s:.85,pose:"run",mood:"joy"})}${ribbonZ(140,340,700,340,true)}${cfDog({x:150,y:480,s:.28,pose:"run",...BLUE})}${cfGirl({x:640,y:490,s:.6,pose:"up"})}${cfMe({x:740,y:490,s:.55,pose:"up"})}${[[90,150],[700,130],[400,80]].map(([a,b])=>cfStar(a,b,24)).join("")}`),
+    wc8:()=>day(`${cfDog({x:420,y:480,s:1,pose:"sit",mood:"joy",top:cfGirl({x:-30,y:-230,s:.65,pose:"up"})})}<circle cx="470" cy="250" r="22" fill="#FFD43B" stroke="${O}" stroke-width="4"/>${cfStar(470,250,12,"#FFF3BF","#E8A000")}<path d="M440 210 L470 228 L500 210" stroke="#4DA3FF" stroke-width="6" fill="none"/>${cfDog({x:120,y:490,s:.24,pose:"sit",mood:"joy",...BLUE})}${cfDog({x:200,y:500,s:.22,pose:"sit",mood:"joy",...CLEO})}${cfMe({x:700,y:490,s:.6,pose:"up"})}${[[90,130],[720,120]].map(([a,b])=>cfStar(a,b,26)).join("")}`)
+  });
+  /* ===== 0411 Clifford and the Jet ===== */
+  const planeJ=(x,y,s=1,faces=true)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-200 0 Q-200 -40 -150 -40 L140 -40 Q200 -40 220 0 Q200 34 140 34 L-150 34 Q-200 34 -200 0Z" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M-200 0 L140 0 Q200 0 220 0 Q200 34 140 34 L-150 34 Q-200 34 -200 0Z" fill="#5C5FD6" stroke="${O}" stroke-width="5"/><path d="M-40 -30 L40 -110 L80 -110 L40 -30Z M-170 -36 L-200 -100 L-170 -100 L-130 -40Z" fill="#5C5FD6" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${[-110,-60,-10,40,90].map((cx,i)=>`<rect x="${cx-16}" y="-30" width="32" height="24" rx="5" fill="#FFF9DB" stroke="${O}" stroke-width="3"/>${faces?`<circle cx="${cx}" cy="-16" r="8" fill="${["#FFD9B8","#C68B59","#FFD9B8","#8D5524","#FFD9B8"][i]}"/>`:""}`).join("")}<path d="M170 -24 q20 4 30 20" stroke="#fff" stroke-width="6" fill="none"/>${[-100,80].map(cx=>`<path d="M${cx} 34 v20" stroke="${O}" stroke-width="5"/><circle cx="${cx}" cy="60" r="10" fill="${O}"/>`).join("")}`);
+  const fogJ=(n=12,op=.9)=>`<rect width="800" height="520" fill="#fff" opacity=".22"/>`+[...Array(n)].map((_,i)=>`<ellipse cx="${(i*137)%820}" cy="${i%2?(i*23)%90+20:500-(i*17)%60}" rx="${110+i%3*30}" ry="${46+i%2*14}" fill="#fff" stroke="#9FC3D6" stroke-width="3" opacity="${op}"/>`).join("");
+  const skyJ=(inner,fog=true)=>scene(`<rect width="800" height="520" fill="#BFD8E6"/><rect y="380" width="800" height="140" fill="#9AA3AD"/><path d="M0 450 H800" stroke="#fff" stroke-width="6" stroke-dasharray="40 30"/>${inner}${fog?fogJ(10,.75):""}`);
+  const pilotJ=(x,y,s)=>g(`translate(${x} ${y}) scale(${s})`,`${kid({x:0,y:0,s:1,shirt:"#7A4A22",pants:"#2F6B3A",hair:"#3B2A1A",pose:"hold"})}<path d="M-44 -186 Q0 -226 44 -186 L44 -176 L-44 -176Z" fill="#E8333A" stroke="${O}" stroke-width="3"/><path d="M44 -180 l30 6 l-30 8Z" fill="#E8333A" stroke="${O}" stroke-width="3"/><path d="M-44 -150 Q-50 -190 0 -192 Q50 -190 44 -150" stroke="#495057" stroke-width="6" fill="none"/><circle cx="-44" cy="-146" r="12" fill="#5C3A24" stroke="${O}" stroke-width="3"/><circle cx="44" cy="-146" r="12" fill="#5C3A24" stroke="${O}" stroke-width="3"/>`);
+  const grandmaJ=(x,y,s)=>g(`translate(${x} ${y}) scale(${s})`,`${kid({x:0,y:0,s:1,shirt:"#5C7CFA",pants:"#5C7CFA",hair:"#DEE2E6",girl:true,pose:"wave"})}<circle cx="0" cy="-196" r="16" fill="#DEE2E6" stroke="${O}" stroke-width="3"/>`);
+  const riders=(n=5)=>[["#FF8A3D","#3B2A1A",false],["#fff","#E0B040",true],["#FFD43B","#2B2530",true],["#4DA3FF","#2B2530",false],["#E64980","#E0B040",true]].slice(0,n).map(([sh,h,gl],i)=>kid({x:-160+i*60,y:0,s:.55,pose:"up",shirt:sh,hair:h,girl:gl})).join("");
+  Object.assign(S,{
+    cj1:()=>scene(`<rect width="800" height="520" fill="#BFD8E6"/>${fogJ(8,.7)}<path d="M0 300 L500 260 L560 520 L0 520Z" fill="#E9E4B8" stroke="${O}" stroke-width="5"/>${[[180,330],[260,330],[340,330]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="26" fill="#9BC3F0" stroke="${O}" stroke-width="4"/><path d="M${a} ${b} l12 -12" stroke="#E8333A" stroke-width="3"/>`).join("")}<rect x="120" y="390" width="200" height="22" rx="10" fill="${O}"/>${pilotJ(620,520,1.35)}`),
+    cj2:()=>skyJ(`${planeJ(380,300,1.3)}<path d="M640 380 L660 240 L690 240 L700 380Z" fill="#E8590C" stroke="${O}" stroke-width="4"/><rect x="650" y="200" width="50" height="40" fill="#FFF3BF" stroke="${O}" stroke-width="4"/>`),
+    cj3:()=>scene(`<rect width="800" height="520" fill="#FFD43B"/><rect x="60" y="60" width="680" height="400" rx="40" fill="#FFF9DB" stroke="${O}" stroke-width="8"/>${g("translate(300 300) scale(2)",kidHead({mood:"worried",hair:"#E0B040",girl:true}))}${g("translate(500 290) scale(2)",kidHead({mood:"worried",hair:"#2B2530"}))}`),
+    cj4:()=>skyJ(`${g("translate(270 250) scale(.9)",`<ellipse rx="140" ry="80" fill="#5C5FD6" stroke="${O}" stroke-width="5"/><ellipse cy="-20" rx="100" ry="50" fill="#FFD43B" stroke="${O}" stroke-width="5"/><path d="M-320 0 H320" stroke="#5C5FD6" stroke-width="22" stroke-linecap="round"/>`)}${cfDog({x:640,y:470,s:.6,pose:"sit",mood:"up"})}`,true),
+    cj5:()=>skyJ(`${cfDog({x:400,y:470,s:.95,pose:"lie",mood:"happy",top:g("translate(-20 -130)",riders(5))})}${planeJ(660,190,.5,false)}`,false),
+    cj6:()=>skyJ(`${cfDog({x:400,y:480,s:.9,pose:"run",mood:"joy",top:g("translate(20 -210)",riders(5))})}`,true),
+    cj7:()=>day(`${cfDog({x:400,y:480,s:.95,pose:"run",mood:"joy",top:g("translate(20 -210)",riders(5))})}<rect x="690" y="330" width="80" height="40" rx="8" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M730 370 v70" stroke="${O}" stroke-width="5"/><text x="730" y="356" text-anchor="middle" font-size="16" font-weight="900" fill="${O}" font-family="sans-serif">GRANDMA</text>`),
+    cj8:()=>day(`${house(560,420,2,"#FFC9DE")}${grandmaJ(560,430,.8)}${cfDog({x:220,y:480,s:.75,pose:"sit",mood:"joy"})}${kid({x:400,y:480,s:.8,pose:"up",shirt:"#E64980",hair:"#E0B040",girl:true})}${kid({x:700,y:480,s:.8,pose:"wave",shirt:"#FF8A3D",hair:"#3B2A1A"})}`)
+  });
+  Object.assign(P,{ jetCover:()=>picC("#CFE8FF",`${g("translate(84 196) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"up"}))}${planeJ(150,60,.25,false)}`) });
+  /* ===== 0412 Clifford Can ===== */
+  const capC=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-30 0 Q-30 -34 0 -34 Q30 -34 30 0Z" fill="#F08C00" stroke="${O}" stroke-width="4"/><path d="M-30 0 Q-10 12 46 4 Q40 -6 26 -2Z" fill="#E8590C" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`);
+  const stoneC=(x,y,s=1,c="#C9A06A",n="")=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="8" rx="56" ry="14" fill="#9BD3FF" stroke="#fff" stroke-width="4"/><path d="M-46 8 Q-40 -30 0 -32 Q40 -30 46 8Z" fill="${c}" stroke="${O}" stroke-width="4"/>${n?`<text x="0" y="0" text-anchor="middle" font-size="30" font-weight="900" fill="${O}" font-family="sans-serif">${n}</text>`:""}`);
+  const waterC=(inner)=>scene(`<rect width="800" height="520" fill="#A5D8FF"/>${[...Array(9)].map((_,i)=>`<path d="M${(i*97)%760} ${(i*61)%460+30} q20 -8 40 0" stroke="#fff" stroke-width="4" fill="none"/>`).join("")}${inner}`);
+  const mazeC=()=>{ const P="M80 460 V120 H300 V380 H520 V120 H720 V420"; return `<rect width="800" height="520" fill="#F8F9FA"/><rect x="40" y="70" width="720" height="420" rx="20" fill="#8FD16F" stroke="#2F9E44" stroke-width="5"/><path d="${P}" stroke="#F2D49A" stroke-width="70" fill="none" stroke-linejoin="round"/><path d="${P}" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="14 12"/>${[[190,250],[190,420],[410,180],[410,300],[620,320],[620,470]].map(([a,b])=>tree(a,b,.45)).join("")}`; };
+  const yardC=(inner)=>day(`${house(640,330,1.3,"#FFF3BF")}${inner}`);
+  Object.assign(S,{
+    cn1:()=>day(`${speed(170,320,4,110)}${cfDog({x:420,y:470,s:.85,pose:"run",mood:"joy"})}${capC(700,200,1.3)}`),
+    cn2:()=>scene(`${mazeC()}${g("translate(80 500) scale(.22)",cfDog({x:0,y:0,pose:"run",mood:"joy"}))}${capC(720,150,1.2)}${arrowR(80,520,80,480,"#E8333A")}`),
+    cn3:()=>waterC(`${stoneC(130,420,1.2,"#B5A089")}${stoneC(560,300,.9)}${stoneC(700,200,.6)}${cfDog({x:340,y:400,s:.6,pose:"run",mood:"joy"})}<path d="M230 300 Q330 160 440 260" stroke="${O}" stroke-width="4" fill="none" stroke-dasharray="10 10"/>`),
+    cn4:()=>waterC(`<path d="M0 520 L0 340 Q120 320 200 380 Q240 440 220 520Z" fill="#F2D49A" stroke="#C9A06A" stroke-width="4"/>${cfDog({x:110,y:440,s:.4,pose:"sit",mood:"happy"})}${[["1",270,440],["2",340,390],["3",400,450],["4",460,380],["5",520,440],["6",570,360],["7",620,420],["8",660,340]].map(([n,a,b])=>stoneC(a,b,.55,"#C9A06A",n)).join("")}<rect x="660" y="230" width="140" height="40" fill="#C98A4B" stroke="${O}" stroke-width="4"/>${[680,780].map(x=>`<path d="M${x} 270 v120" stroke="#8A5A22" stroke-width="10"/>`).join("")}${kid({x:740,y:232,s:.55,pose:"wave",shirt:"#C92A2A",pants:"#3B5BA8",hair:"#2B2530"})}`),
+    cn5:()=>day(`${tree(330,440,1.1)}${cfDog({x:560,y:480,s:.95,pose:"sit",mood:"up"})}`),
+    cn6:()=>yardC(`${cfDog({x:360,y:480,s:.85,pose:"sit",mood:"up"})}${cat({x:700,y:470,s:.32,mood:"happy"})}${cfBall(130,460,22)}${tree(110,330,.7)}${[[90,190],[120,170],[150,195]].map(([a,b],i)=>`<path d="M${a} ${b+30} v60" stroke="${O}" stroke-width="2"/><ellipse cx="${a}" cy="${b}" rx="16" ry="20" fill="${["#FF6B6B","#4DA3FF","#FFD43B"][i]}" stroke="${O}" stroke-width="3"/>`).join("")}`),
+    cn7:()=>scene(`<rect width="800" height="520" fill="#FFF3BF"/>${cfDog({x:160,y:470,s:.42,pose:"run",mood:"joy"})}${cfDog({x:400,y:440,s:.42,pose:"beg",mood:"joy"})}${cfDog({x:650,y:470,s:.42,pose:"sit",mood:"up"})}<text x="160" y="90" text-anchor="middle" font-size="40" font-weight="900" fill="${O}" font-family="sans-serif">run</text><text x="400" y="90" text-anchor="middle" font-size="40" font-weight="900" fill="${O}" font-family="sans-serif">hop</text><text x="650" y="90" text-anchor="middle" font-size="40" font-weight="900" fill="${O}" font-family="sans-serif">see</text>`),
+    cn8:()=>day(`${cfDog({x:420,y:500,s:1.1,pose:"sit",mood:"joy"})}${[[100,140],[700,120],[620,260],[150,300]].map(([a,b])=>cfStar(a,b,28)).join("")}`)
+  });
+  /* ===== 0407 At Bat ===== */
+  const TBONE={c:"#F2C14E",st:"#9A6A1E",ear:"#E8A050",snout:"#FFF0C8",collar:"#4DA3FF"};
+  const teeB=(x,y,s=1,ball=true)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-40 0 L40 0 L30 -12 L-30 -12Z" fill="#FFD43B" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><rect x="-6" y="-80" width="12" height="70" fill="#FFD43B" stroke="${O}" stroke-width="4"/>${ball?`<circle cx="0" cy="-94" r="14" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M-8 -104 q6 10 0 20 M8 -104 q-6 10 0 20" stroke="#E8333A" stroke-width="2" fill="none"/>`:""}`);
+  const batB=(x,y,s=1,r=-40)=>g(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`<path d="M-6 0 L6 0 L12 -120 Q12 -136 0 -136 Q-12 -136 -12 -120Z" fill="#C98A4B" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`);
+  const baseB=(x,y,s=1)=>`<circle cx="${x}" cy="${y}" r="${14*s}" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M${x-9*s} ${y-9*s} q${6*s} ${9*s} 0 ${18*s} M${x+9*s} ${y-9*s} q${-6*s} ${9*s} 0 ${18*s}" stroke="#E8333A" stroke-width="2" fill="none"/>`;
+  const arcB=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} Q${(x1+x2)/2} ${Math.min(y1,y2)-160} ${x2} ${y2}" stroke="${O}" stroke-width="3" fill="none" stroke-dasharray="8 10"/>`;
+  const yardB=(inner)=>day(`<rect y="300" width="800" height="30" fill="#fff" opacity=".9"/>${[...Array(27)].map((_,i)=>`<rect x="${i*30+4}" y="270" width="18" height="50" rx="6" fill="#fff" stroke="#C9CED6" stroke-width="2"/>`).join("")}${inner}`);
+  Object.assign(S,{
+    ab1:()=>yardB(`${teeB(160,470,1)}${kid({x:240,y:480,s:.9,pose:"hold",shirt:"#E64980",hair:"#E0B040",girl:true})}${batB(210,370,1,-60)}${arcB(170,370,700,140)}${baseB(700,140,1.3)}${cfDog({x:560,y:470,s:.6,pose:"sit",mood:"up"})}${cfDog({x:380,y:490,s:.22,pose:"sit",...MAC})}`),
+    ab2:()=>yardB(`${cfDog({x:300,y:480,s:.9,pose:"lie",mood:"joy"})}${cfDog({x:560,y:330,s:.42,pose:"beg",mood:"joy",ball:true,...TBONE})}`),
+    ab3:()=>yardB(`${teeB(260,470,1)}${kid({x:400,y:490,s:1.1,pose:"hold",shirt:"#fff",pants:"#7048E8",hair:"#E0B040",girl:true})}${batB(380,360,1.2,-50)}`),
+    ab4:()=>yardB(`${cfDog({x:520,y:490,s:.9,pose:"lie",mood:"happy"})}${cfDog({x:220,y:460,s:.4,pose:"beg",mood:"joy",ball:true,...MAC})}<path d="M150 300 l20 20 M190 290 l0 28 M230 300 l-20 20" stroke="#FF6B3D" stroke-width="5" stroke-linecap="round"/>`),
+    ab5:()=>yardB(`${teeB(200,470,1,false)}${kid({x:320,y:490,s:1.1,pose:"up",shirt:"#FFF3BF",pants:"#6B4A2E",hair:"#5B3A22"})}${batB(360,320,1.2,30)}${arcB(240,380,720,120)}${baseB(720,120,1.3)}`),
+    ab6:()=>yardB(`${tree(560,330,1)}${arcB(120,380,700,90)}${baseB(700,90,1.3)}${cfDog({x:250,y:490,s:.4,pose:"run",mood:"up",...TBONE})}${cfDog({x:470,y:500,s:.38,pose:"run",mood:"up",...CLEO})}`),
+    ab7:()=>yardB(`${cfDog({x:400,y:490,s:1,pose:"sit",mood:"happy"})}${baseB(480,240,1.3)}<path d="M450 230 l-16 -16 M470 210 l0 -22 M500 216 l14 -16" stroke="#FF6B3D" stroke-width="5" stroke-linecap="round"/>`),
+    ab8:()=>yardB(`${cfDog({x:520,y:490,s:.9,pose:"lie",mood:"happy"})}${cfDog({x:180,y:470,s:.42,pose:"beg",mood:"joy",ball:true,...CLEO})}${[[120,140],[300,110]].map(([a,b])=>cfStar(a,b,24)).join("")}`)
+  });
+  Object.assign(P,{ atBatCover:()=>picC("#FFE8CC",`${g("translate(80 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${batB(160,150,.5,-30)}${baseB(140,70,1.1)}`) });
+  /* ===== 0426 T-Bone on Top ===== */
+  const balT=(x,y,c,s=1,str=60)=>`<path d="M${x} ${y+28*s} q-6 ${str/2} 4 ${str}" stroke="${O}" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="${22*s}" ry="${27*s}" fill="${c}" stroke="${O}" stroke-width="3"/><ellipse cx="${x-7*s}" cy="${y-10*s}" rx="${5*s}" ry="${8*s}" fill="#fff" opacity=".6"/>`;
+  const popT=(x,y,c)=>`<path d="M${x} ${y-26} l6 18 l18 -8 l-10 16 l18 8 l-20 2 l4 18 l-14 -12 l-12 14 l2 -18 l-18 -4 l16 -10 l-10 -16 l18 8Z" fill="${c}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
+  const wagonT=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-60" y="-50" width="120" height="44" rx="6" fill="#E8333A" stroke="${O}" stroke-width="4"/><circle cx="-36" cy="0" r="14" fill="#495057" stroke="${O}" stroke-width="3"/><circle cx="36" cy="0" r="14" fill="#495057" stroke="${O}" stroke-width="3"/><path d="M60 -30 l46 -20" stroke="#868E96" stroke-width="6" stroke-linecap="round"/>`);
+  const totT=(x,y,s,mood="joy",pose="up")=>kid({x,y,s,pose,shirt:"#FF8A3D",pants:"#FF8A3D",hair:"#2B2530",skin:"#A0673A",mood});
+  const momT=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,shirt:"#74C0FC",pants:"#74C0FC",hair:"#3B2A1A",girl:true,skin:"#8D5524",mood});
+  const dadT=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,shirt:"#7048E8",pants:"#9BB0D8",hair:"#2B2530",skin:"#8D5524",mood});
+  const BALS=["#4DA3FF","#51CF66","#E8333A","#FFD43B","#B197FC"];
+  const treeBal=(x,y,s=1)=>`${tree(x,y,s)}${balT(x-30*s,y-150*s,"#FFD43B",.8*s,30)}${balT(x+20*s,y-120*s,"#B197FC",.8*s,30)}`;
+  Object.assign(S,{
+    tb1:()=>day(`${wagonT(300,460,1.3)}${totT(300,400,.7)}${dadT(450,470,1)}${momT(160,470,1,"wave")}${BALS.map((c,i)=>balT(500+i*34-(i%2)*10,180+(i%2)*40,c,1,160-(i%2)*40)).join("")}`),
+    tb2:()=>day(`${wagonT(160,460,1.3)}${totT(160,400,.7,"worried","up")}${dadT(380,480,1,"reach","worried")}${momT(560,480,1,"up","worried")}${BALS.slice(0,3).map((c,i)=>balT(440+i*90,90+i*30,c,1,50)).join("")}${treeBal(700,430,1)}`),
+    tb3:()=>day(`${wagonT(380,460,1.3)}${totT(380,400,.7,"cry","stand")}${dadT(250,480,1,"reach")}${momT(560,480,1,"stand","sad")}${["#4DA3FF","#51CF66","#E8333A"].map((c,i)=>popT(520+i*80,130+i*20,c)).join("")}${treeBal(150,420,.9)}`),
+    tb4:()=>day(`${treeBal(220,440,1.3)}${cfDog({x:520,y:480,s:.8,pose:"stand",mood:"up",flip:true})}${cfDog({x:740,y:490,s:.24,pose:"sit",mood:"up",...TBONE})}${cfDog({x:120,y:490,s:.22,pose:"sit",mood:"up",...CLEO})}`),
+    tb5:()=>day(`${treeBal(200,440,1.3)}${cfDog({x:440,y:490,s:.85,pose:"stand",mood:"happy",flip:true,top:cfDog({x:20,y:-230,s:.22,pose:"stand",mood:"joy",...CLEO})})}${cfDog({x:650,y:500,s:.24,pose:"sit",mood:"up",...TBONE})}${momT(720,470,.45)}${dadT(760,470,.45)}`),
+    tb6:()=>day(`${treeBal(220,440,1.3)}${cfDog({x:460,y:490,s:.85,pose:"stand",mood:"happy",flip:true,top:cfDog({x:20,y:-230,s:.22,pose:"stand",mood:"joy",...CLEO})+cfDog({x:20,y:-300,s:.22,pose:"stand",mood:"up",...TBONE})})}`),
+    tb7:()=>scene(`<rect width="800" height="520" fill="#fff"/>${[[150,"tb"],[400,"cl"],[650,"cf"]].map(([x,k])=>`<ellipse cx="${x}" cy="400" rx="110" ry="40" fill="#8FD16F"/>${totT(x+30,420,.8,"joy","reach")}${k==="tb"?cfDog({x:x-50,y:420,s:.25,pose:"sit",mood:"joy",...TBONE}):k==="cl"?cfDog({x:x-50,y:420,s:.25,pose:"sit",mood:"joy",...CLEO}):cfDog({x:x-110,y:430,s:.32,pose:"lie",mood:"joy"})}`).join("")}`),
+    tb8:()=>day(`${cfDog({x:400,y:480,s:.9,pose:"stand",mood:"joy",flip:true})}${totT(470,490,.7,"joy","up")}${balT(470,250,"#FFD43B",1,80)}${balT(510,240,"#B197FC",1,90)}${cfDog({x:620,y:500,s:.24,pose:"sit",mood:"joy",...TBONE})}${cfDog({x:700,y:500,s:.22,pose:"sit",mood:"joy",...CLEO})}${momT(160,470,.55,"wave")}${dadT(230,470,.55,"wave")}`)
+  });
+  Object.assign(P,{ tBoneCover:()=>picC("#FFE8CC",`${g("translate(70 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy",top:cfDog({x:0,y:-220,s:.3,pose:"stand",mood:"joy",...TBONE})}))}${balT(150,60,"#FFD43B",.8,40)}${balT(176,80,"#B197FC",.8,40)}`) });
+  /* ===== 0429 Who Hid It? ===== */
+  const emW=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,mood,shirt:"#E64980",pants:"#2B2530",hair:"#F2C94C",girl:true});
+  const momW=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,mood,shirt:"#fff",pants:"#3B5BDB",hair:"#F2C94C",girl:true});
+  const dadW=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,mood,shirt:"#FFF3BF",pants:"#6B4A2E",hair:"#5B3A22"});
+  const potW=(x,y,s=1,ham=false)=>g(`translate(${x} ${y}) scale(${s})`,`${ham?`<ellipse cx="0" cy="-48" rx="40" ry="26" fill="#E8856A" stroke="${O}" stroke-width="4"/><path d="M-26 -60 l20 20 M0 -66 l20 20 M-30 -40 l40 -24" stroke="#C0563F" stroke-width="3"/>`:""}<path d="M-56 -40 h112 l-8 50 h-96Z" fill="#ADB5BD" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><rect x="-74" y="-34" width="20" height="10" rx="4" fill="#868E96" stroke="${O}" stroke-width="3"/><rect x="54" y="-34" width="20" height="10" rx="4" fill="#868E96" stroke="${O}" stroke-width="3"/>`);
+  const panW=(x,y,s=1,mitt=false)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse rx="60" ry="18" fill="#495057" stroke="${O}" stroke-width="4"/><rect x="56" y="-6" width="70" height="12" rx="6" fill="#343A40" stroke="${O}" stroke-width="3"/>${mitt?`<path d="M-30 4 V-50 Q-30 -76 0 -76 Q30 -76 30 -50 V4Z" fill="#9C36B5" stroke="${O}" stroke-width="4"/>${[[-14,-50],[8,-40],[-6,-22],[14,-60]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3" fill="#FFD43B"/>`).join("")}`:""}`);
+  const hatW=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse rx="50" ry="12" fill="#2F9E44" stroke="${O}" stroke-width="4"/><path d="M-30 0 L-22 -50 L22 -50 L30 0Z" fill="#FFD43B" stroke="${O}" stroke-width="4"/><path d="M-26 -20 h52" stroke="#E64980" stroke-width="7"/><circle cx="20" cy="-30" r="7" fill="#9C36B5"/>`);
+  const mapW=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-90" y="-50" width="180" height="100" rx="8" fill="#1C7ED6" stroke="${O}" stroke-width="4"/><path d="M-50 -34 h100 v68 h-100Z" fill="#FFE8A3" stroke="${O}" stroke-width="3"/><path d="M-36 20 q20 -40 40 -10 t30 -24" stroke="#C0563F" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path d="M28 -30 l10 10 M38 -30 l-10 10" stroke="#E8333A" stroke-width="4"/>`);
+  const curtW=(x,y,w=200,h=300)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FCC419" stroke="${O}" stroke-width="4"/>${[...Array(12)].map((_,i)=>`<path d="M${x+20+(i%4)*48} ${y+30+Math.floor(i/4)*90} l8 10 l8 -10" stroke="#E64980" stroke-width="5" fill="none"/>`).join("")}`;
+  const kitW=(inner)=>scene(`<rect width="800" height="520" fill="#FFF4E0"/><rect y="0" width="800" height="200" fill="#D0EBFF"/>${[...Array(8)].map((_,i)=>`<rect x="${i*100+10}" y="40" width="80" height="110" rx="6" fill="#fff" stroke="#ADB5BD" stroke-width="3"/><circle cx="${i*100+76}" cy="96" r="5" fill="#E8A050"/>`).join("")}<rect y="200" width="800" height="24" fill="#E8A050"/><rect y="224" width="800" height="150" fill="#fff" stroke="#ADB5BD" stroke-width="3"/>${[...Array(4)].map((_,i)=>`<rect x="${i*200+20}" y="240" width="160" height="120" rx="6" fill="#F1F3F5" stroke="#ADB5BD" stroke-width="3"/>`).join("")}<rect y="374" width="800" height="146" fill="#FFE3B3"/>${inner}`);
+  Object.assign(S,{
+    wh1:()=>kitW(`${emW(260,480,1.1,"hips")}${momW(560,480,1.1,"wave")}${potW(680,215,1)}${qm(400,140,1.3,"#9B6BFF")}`),
+    wh2:()=>kitW(`${momW(180,480,1.05,"hold")}${emW(430,480,1.05,"point","joy")}${potW(620,215,1.1,true)}`),
+    wh3:()=>kitW(`${dadW(180,480,1.1,"hips")}${emW(440,480,1.05,"point","joy")}${momW(560,480,.95)}${panW(620,215,1.1,true)}`),
+    wh4:()=>kitW(`${hatW(660,82,1)}${emW(260,480,1.05,"up")}${momW(420,480,1,"point")}${dadW(560,480,1.05,"stand","worried")}`),
+    wh5:()=>kitW(`${mapW(280,440,1.2)}${emW(500,480,1,"up")}${dadW(650,480,1.05,"reach")}${momW(110,480,1,"point")}`),
+    wh6:()=>scene(`<rect width="800" height="520" fill="#FFE3B3"/>${momW(190,520,1.6,"stand","joy")}${emW(400,520,1.8,"stand","joy")}${dadW(620,520,1.6,"stand","worried")}`),
+    wh7:()=>kitW(`${cfDog({x:640,y:520,s:.6,pose:"sit",mood:"happy"})}${curtW(520,30,280,360)}${emW(260,480,1,"hips","joy")}${momW(420,480,1,"stand","worried")}${dadW(110,480,1,"stand","worried")}`),
+    wh8:()=>kitW(`${curtW(660,30,140,360)}${cfDog({x:520,y:520,s:.62,pose:"sit",mood:"joy"})}${emW(280,480,1.1,"up","joy")}`)
+  });
+  Object.assign(P,{ whoHidCover:()=>picC("#FFE066",`${g("translate(84 194) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${qm(160,90,1.1,"#9B6BFF")}`) });
+  /* ===== 0417 Friends ===== */
+  const bookF=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-40 0 L0 8 L40 0 L40 -40 L0 -32 L-40 -40Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M0 -32 V8" stroke="${O}" stroke-width="3"/>`);
+  const poolF=(x,y,s=1,spill=false)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse rx="160" ry="44" fill="#4DA3FF" stroke="${O}" stroke-width="5"/><ellipse cy="-6" rx="138" ry="32" fill="#A5D8FF"/>${spill?[[-150,-10],[150,-20],[-120,30],[170,20],[0,-60],[80,-50],[-70,-56]].map(([a,b])=>drop(a,b,1.6)).join(""):""}`);
+  const bigHat=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse rx="140" ry="30" fill="#FCC419" stroke="${O}" stroke-width="5"/><path d="M-80 -6 Q-70 -110 0 -110 Q70 -110 80 -6Z" fill="#FAB005" stroke="${O}" stroke-width="5"/>`);
+  const hoseF=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C${x1-160} ${y1+40} ${x2-100} ${y2+80} ${x2} ${y2}" stroke="#2F9E44" stroke-width="8" fill="none"/>`;
+  Object.assign(S,{
+    fr1:()=>day(`${cfDog({x:520,y:500,s:.85,pose:"lie",mood:"happy"})}${emW(180,480,.9,"sit","joy")}${cfDog({x:150,y:440,s:.2,pose:"sit",mood:"joy",...CLEO})}${cfDog({x:215,y:440,s:.2,pose:"sit",mood:"joy",...TBONE})}${bookF(320,470,1)}${bookF(330,450,1)}`),
+    fr2:()=>day(`${cfDog({x:560,y:490,s:.8,pose:"lie",mood:"joy"})}${g("rotate(-20 170 380)",cfDog({x:170,y:440,s:.26,pose:"run",mood:"joy",...CLEO}))}${g("rotate(30 340 400)",cfDog({x:340,y:440,s:.26,pose:"run",mood:"joy",...TBONE}))}${g("rotate(-80 250 470)",emW(250,500,.8,"up","joy"))}${bookF(420,480,1)}`),
+    fr3:()=>day(`${cfDog({x:400,y:480,s:.9,pose:"run",mood:"joy",top:emW(-40,-230,.55,"up","joy")+cfDog({x:30,y:-230,s:.16,pose:"sit",...CLEO})+cfDog({x:80,y:-230,s:.16,pose:"sit",...TBONE})})}`),
+    fr4:()=>day(`${speed(360,330,4,100)}${cfDog({x:560,y:480,s:.75,pose:"run",mood:"joy"})}${cfDog({x:180,y:490,s:.22,pose:"run",mood:"joy",...CLEO})}${cfDog({x:280,y:490,s:.22,pose:"run",mood:"joy",...TBONE})}`),
+    fr5:()=>day(`${poolF(360,460,1,true)}${cfDog({x:290,y:450,s:.16,pose:"sit",mood:"joy",...CLEO})}${cfDog({x:400,y:450,s:.16,pose:"sit",mood:"joy",wet:true,...TBONE})}${cfDog({x:620,y:500,s:.75,pose:"beg",mood:"joy"})}`),
+    fr6:()=>day(`${poolF(330,460,1)}${hoseF(200,440,280,450)}${cfDog({x:180,y:470,s:.2,pose:"sit",mood:"happy",...TBONE})}${cfDog({x:300,y:440,s:.18,pose:"sit",mood:"joy",...CLEO})}${cfDog({x:620,y:500,s:.75,pose:"sit",mood:"happy"})}`),
+    fr7:()=>day(`${cfDog({x:480,y:500,s:.95,pose:"sit",mood:"happy",top:g("translate(60 -340)",bigHat(0,0,.8))})}${emW(150,480,.7,"up","joy")}${cfDog({x:250,y:490,s:.2,pose:"sit",...TBONE})}${cfDog({x:320,y:490,s:.2,pose:"sit",...CLEO})}`),
+    fr8:()=>day(`${cfDog({x:420,y:500,s:.95,pose:"lie",mood:"joy",top:g("translate(190 -260)",bigHat(0,0,.7))})}${emW(560,320,.5,"up","joy")}${cfDog({x:640,y:330,s:.15,pose:"sit",...CLEO})}${cfDog({x:700,y:330,s:.15,pose:"sit",...TBONE})}`)
+  });
+  Object.assign(P,{ friendsCover:()=>picC("#B197FC",`${g("translate(70 196) scale(.32)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${emW(150,196,.55,"up","joy")}`) });
+  /* ===== 0421 Hello, Clifford! ===== */
+  const dogHouse=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-120" y="-160" width="240" height="160" fill="#FFF3BF" stroke="${O}" stroke-width="5"/><path d="M-150 -150 L0 -260 L150 -150Z" fill="#E8A050" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M-60 0 V-90 Q0 -130 60 -90 V0Z" fill="#495057" stroke="${O}" stroke-width="5"/>`);
+  const bedRoom=(inner)=>scene(`<rect width="800" height="520" fill="#E5DBFF"/><rect y="400" width="800" height="120" fill="#FFE066"/><rect x="420" y="60" width="320" height="230" fill="#A5D8FF" stroke="#868E96" stroke-width="8"/><path d="M580 60 V290 M420 175 H740" stroke="#868E96" stroke-width="6"/><rect x="400" y="50" width="40" height="260" fill="#E64980"/><rect x="720" y="50" width="40" height="260" fill="#E64980"/>${inner}`);
+  const shopR=(inner)=>scene(`<rect width="800" height="520" fill="#E6FCF5"/><rect y="400" width="800" height="120" fill="#FFE8CC"/>${[...Array(12)].map((_,i)=>`<rect x="${460+(i%4)*76}" y="${80+Math.floor(i/4)*80}" width="70" height="72" fill="#E8333A" stroke="${O}" stroke-width="3"/>${bone(495+(i%4)*76,118+Math.floor(i/4)*80,.7,-20)}`).join("")}${inner}`);
+  const charP=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,mood,shirt:"#FFD43B",pants:"#A5D8FF",hair:"#3B2A1A",skin:"#8D5524"});
+  const dadC=(x,y,s,pose="stand",mood="happy")=>kid({x,y,s,pose,mood,shirt:"#4263EB",pants:"#FFA8A8",hair:"#2B2530",skin:"#8D5524"});
+  const ladyS=(x,y,s,pose="stand")=>kid({x,y,s,pose,shirt:"#fff",pants:"#FFA8A8",hair:"#2B2530",girl:true,skin:"#8D5524"});
+  const copC=(x,y,s,pose="wave")=>`${kid({x,y,s,pose,shirt:"#D0BFFF",pants:"#495057",hair:"#2B2530"})}<path d="M${x-44*s} ${y-186*s} q${44*s} ${-30*s} ${88*s} 0 l${-10*s} ${12*s} h${-68*s}Z" fill="#343A40" stroke="${O}" stroke-width="3"/>`;
+  const fishRod=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#C92A2A" stroke-width="5" stroke-linecap="round"/>`;
+  const pierBg=(inner)=>scene(`<rect width="800" height="520" fill="#CFE8FF"/><rect y="220" width="800" height="300" fill="#38D9A9"/>${[...Array(6)].map((_,i)=>`<path d="M${i*140+20} ${300+i%2*80} q20 -10 40 0 t40 0" stroke="#fff" stroke-width="4" fill="none"/>`).join("")}<path d="M0 330 L500 300 L560 520 L0 520Z" fill="#CED4DA" stroke="#868E96" stroke-width="5"/>${[0,1,2,3,4].map(i=>`<path d="M${i*110} ${330-i*6} L${i*110+40} 520" stroke="#ADB5BD" stroke-width="3"/>`).join("")}${inner}`);
+  const streetC=(inner)=>scene(`<rect width="800" height="520" fill="#CFE8FF"/>${tree(110,280,.8)}${tree(680,280,.8)}<rect y="280" width="800" height="240" fill="#ADB5BD"/><path d="M0 400 H800" stroke="#fff" stroke-width="6" stroke-dasharray="40 30"/><rect y="270" width="800" height="16" fill="#E9ECEF"/>${inner}`);
+  const mittB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-26 20 Q-40 -10 -24 -34 Q0 -50 24 -34 Q40 -10 26 20Z" fill="#8B5A2B" stroke="${O}" stroke-width="4"/><path d="M-14 -20 h28 M-14 -6 h28" stroke="#5C3A1A" stroke-width="3"/>`);
+  Object.assign(S,{
+    hc1:()=>day(`${dogHouse(560,440,1.2)}${cfDog({x:300,y:480,s:.95,pose:"sit",mood:"happy"})}`),
+    hc2:()=>bedRoom(`<rect x="60" y="260" width="320" height="150" rx="10" fill="#E64980" stroke="${O}" stroke-width="5"/>${[...Array(10)].map((_,i)=>`<path d="M${80+(i%5)*60} ${290+Math.floor(i/5)*50} l14 -10 l14 10 l-14 10Z" fill="#B197FC"/>`).join("")}<rect x="40" y="200" width="20" height="230" fill="#82C91E" stroke="${O}" stroke-width="3"/>${emW(220,320,.85,"sit","joy")}${g("translate(580 170) scale(.6)",cfHead({mood:"happy",c:"#EE9A45",st:"#9A5418",ear:"#C26A22",snout:"#FDE3C4"}))}`),
+    hc3:()=>shopR(`${ladyS(300,480,1.15,"hold")}${bone(380,370,1.2,10)}${cfDog({x:150,y:480,s:.38,pose:"beg",mood:"joy",...CLEO})}`),
+    hc4:()=>day(`${tree(560,420,1)}${copC(520,480,1.1,"wave")}${cfDog({x:280,y:480,s:.45,pose:"stand",mood:"joy",...TBONE})}`),
+    hc5:()=>day(`${tree(620,420,1.1)}${g("translate(400 300) scale(1.4)",cfHead({mood:"joy",c:"#EE9A45",st:"#9A5418",ear:"#C26A22",snout:"#FDE3C4"}))}${emW(170,480,.9,"up","joy")}`),
+    hc6:()=>day(`${tree(560,420,1.2)}${cfDog({x:270,y:480,s:.5,pose:"sit",mood:"joy",...TBONE})}${cfDog({x:500,y:480,s:.5,pose:"sit",mood:"joy",...CLEO})}`),
+    hc7:()=>day(`${cfDog({x:460,y:500,s:.95,pose:"lie",mood:"joy",top:emW(-80,-140,.55,"up","joy")})}${cfDog({x:150,y:480,s:.3,pose:"sit",mood:"joy",...TBONE})}${cfDog({x:290,y:490,s:.28,pose:"sit",mood:"joy",...CLEO})}`),
+    hc8:()=>day(`${tree(200,420,1)}${tree(620,420,1)}${cfDog({x:400,y:490,s:1,pose:"sit",mood:"happy"})}`),
+    /* 0422 I See My Dad */
+    sd1:()=>streetC(`${car(470,400,2.4,"#E8333A")}${g("translate(410 330) scale(.42)",kidHead({mood:"happy",hair:"#5B3A22"}))}${emW(160,500,1.1,"wave","joy")}${mittB(225,380,.9)}`),
+    sd2:()=>streetC(`${car(400,420,3.2,"#E8333A")}${g("translate(270 300) scale(.5)",kidHead({mood:"joy",hair:"#5B3A22"}))}${g("translate(470 290) scale(.55)",kidHead({mood:"joy",hair:"#F2C94C",girl:true}))}`),
+    sd3:()=>day(`${dadW(220,480,1.15,"hold","joy")}${mittB(290,400,1)}${emW(560,480,1.1,"hold","joy")}${mittB(620,380,1)}<circle cx="620" cy="360" r="14" fill="#fff" stroke="${O}" stroke-width="3"/>`),
+    sd4:()=>scene(`<rect width="800" height="520" fill="#FFF3BF"/><rect x="60" y="80" width="420" height="300" fill="#D8F5A2" stroke="${O}" stroke-width="5"/><rect x="280" y="160" width="140" height="220" fill="#fff" stroke="${O}" stroke-width="5"/><rect x="290" y="210" width="90" height="40" fill="#FFD43B" stroke="${O}" stroke-width="3"/><text x="335" y="236" text-anchor="middle" font-size="14" font-weight="900" fill="${O}" font-family="sans-serif">FISHING</text><rect y="380" width="800" height="140" fill="#CED4DA"/>${dadC(560,480,1.1,"hold")}${fishRod(530,400,700,180)}${charP(180,480,.85,"hold","joy")}${fishRod(170,400,320,240)}`),
+    sd5:()=>scene(`<rect width="800" height="520" fill="#CFE8FF"/><rect y="300" width="800" height="220" fill="#74C0FC"/>${dadC(260,560,1.6,"hold","joy")}${fishRod(250,380,600,120)}${charP(620,560,1.3,"hold","joy")}`),
+    sd6:()=>pierBg(`${dadC(200,400,.75,"hold","joy")}${charP(300,400,.65,"hold","joy")}${fishRod(220,330,620,250)}<path d="M620 250 V420" stroke="${O}" stroke-width="2"/>${g("translate(620 430) scale(.6)",`<ellipse rx="30" ry="14" fill="#FF922B" stroke="${O}" stroke-width="3"/><path d="M28 0 l18 -12 v24Z" fill="#FF922B" stroke="${O}" stroke-width="3"/>`)}`),
+    sd7:()=>day(`${cfDog({x:560,y:490,s:.85,pose:"sit",mood:"joy"})}${dadW(120,480,.8,"point","joy")}${emW(230,480,.7,"hips","joy")}${dadC(330,480,.8,"hold","joy")}${charP(420,480,.65,"up","joy")}<ellipse cx="320" cy="390" rx="28" ry="8" fill="#E8333A" stroke="${O}" stroke-width="3"/>`),
+    sd8:()=>day(`${cfDog({x:430,y:490,s:.95,pose:"stand",mood:"joy",top:dadW(-60,-200,.6,"up","joy")+charP(40,-200,.5,"up","joy")})}${dadC(110,480,.75,"wave","joy")}${emW(700,480,.7,"up","joy")}`)
+  });
+  Object.assign(P,{
+    helloCover:()=>picC("#74C0FC",`${g("translate(130 120) scale(.55)",cfHead({mood:"happy",c:"#EE9A45",st:"#9A5418",ear:"#C26A22",snout:"#FDE3C4"}))}${emW(50,196,.6,"wave","joy")}`),
+    seeDadCover:()=>picC("#FFD43B",`${g("translate(80 196) scale(.3)",cfDog({x:0,y:0,pose:"sit",mood:"joy"}))}${dadW(160,196,.6,"wave","joy")}`)
+  });
   /*@@ART3 END@@*/
   const artFn = key => S[key] ? S[key]() : "";
   const CARDC=["#FFE3EC","#E3F3FF","#E6F7D8","#FFF4CC","#EDE6FF","#FFE8DC"];
@@ -4369,6 +4726,581 @@ const BOOK_SETS = {
       }
     ]
   },
+  "0417": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Friends", cover: "friendsCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"past", ko:"지나서", p:false},
+          {en:"spill", ko:"쏟다", p:true},
+          {en:"lap", ko:"무릎", p:false},
+          {en:"fit", ko:"(어느 장소에) 맞다", p:true},
+          {en:"flip", ko:"뒤집다", p:true},
+          {en:"friend", ko:"친구", p:false},
+          {en:"flap", ko:"퍼덕거리다", p:false},
+          {en:"slip", ko:"미끄러지다", p:true},
+          {en:"lift", ko:"들어올리다", p:true},
+          {en:"mop", ko:"닦다", p:false}
+        ],
+        blank: {"before": "But Clifford runs", "after": ".", "answer": "past", "ko": "하지만 클리포드는 지나쳐 갔다.", "choices": ["fast", "past", "last"]},
+        story: [{en:"Cleo sits on Emily Elizabeth's lap. T-Bone sits on Emily Elizabeth's lap. Clifford does not fit.", ko:"클레오가 에밀리 엘리자베스의 무릎에 앉아요. 티본도 에밀리 엘리자베스의 무릎에 앉아요. 클리포드는 너무 커서 맞지 않아요.", art:"fr1"},{en:"Cleo flips and flops. T-Bone flops and flaps. Emily Elizabeth slips.", ko:"클레오가 뒤집고 털썩 쓰러져요. 티본은 털썩 쓰러지고 퍼덕거려요. 에밀리 엘리자베스는 미끄러져요.", art:"fr2"},{en:"Clifford lifts Cleo up. Clifford lifts T-Bone up. Clifford lifts Emily Elizabeth up. The pals sit on Clifford. It is fun to have friends.", ko:"클리포드가 클레오를 들어 올려요. 클리포드가 티본을 들어 올려요. 클리포드가 에밀리 엘리자베스를 들어 올려요. 친구들이 클리포드 위에 앉아요. 친구가 있으면 즐거워요.", art:"fr3"},{en:"Cleo is fast. T-Bone is fast. But Clifford runs past.", ko:"클레오는 빨라요. 티본도 빨라요. 하지만 클리포드가 휙 지나쳐 가요.", art:"fr4"},{en:"Cleo sips. T-Bone dips. Clifford spills.", ko:"클레오는 홀짝 마셔요. 티본은 물에 담가요. 클리포드는 물을 쏟아요.", art:"fr5"},{en:"Clifford mops and mops. The pals fill it up. It is fun to have friends.", ko:"클리포드가 닦고 또 닦아요. 친구들이 물을 다시 채워요. 친구가 있으면 즐거워요.", art:"fr6"},{en:"The hat does not fit Cleo. The hat does not fit T-Bone. The hat does not fit Emily Elizabeth. It flops. The hat fits Clifford.", ko:"모자가 클레오에게 맞지 않아요. 모자가 티본에게 맞지 않아요. 모자가 에밀리 엘리자베스에게 맞지 않아요. 털썩 내려앉아요. 모자가 클리포드에게 맞아요.", art:"fr7"},{en:"It is fun to have friends.", ko:"친구가 있으면 즐거워요.", art:"fr8"}],
+        gloss: {"past": "지나서", "spill": "쏟다", "lap": "무릎", "fit": "맞다", "flip": "뒤집다", "friend": "친구", "friends": "친구들", "flap": "퍼덕거리다", "slip": "미끄러지다", "lift": "들어올리다", "mop": "닦다", "but": "하지만", "runs": "달리다", "clifford": "클리포드 (큰 개 이름)", "the": "그", "a": "한 개의", "and": "그리고", "cleo": "클레오 (강아지 이름)", "sits": "앉다", "sit": "앉다", "on": "~위에", "emily": "에밀리 (이름)", "elizabeth's": "엘리자베스의", "elizabeth": "엘리자베스 (이름)", "does": "(does not) ~하지 않는다", "not": "~않다", "flips": "뒤집다", "flops": "털썩 쓰러지다", "flaps": "퍼덕거리다", "slips": "미끄러지다", "lifts": "들어올리다", "up": "위로", "pals": "친구들", "it": "그것", "is": "~이다", "fun": "재미있는", "to": "~하는 것", "have": "가지다", "fast": "빠른", "sips": "홀짝 마시다", "dips": "(물에) 담그다", "spills": "쏟다", "mops": "닦다", "fill": "채우다", "hat": "모자", "fits": "맞다"}
+      }
+    ]
+  },
+  "0419": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Happy Birthday, Clifford", cover: "birthdayCover", sound: "short-a", vowel: "a", soundName: "짧은 a 소리",
+        words: [
+          {en:"window", ko:"창문", p:false},
+          {en:"where", ko:"어디에", p:false},
+          {en:"dock", ko:"부두, 선창", p:false},
+          {en:"park", ko:"공원", p:true},
+          {en:"birthday", ko:"생일", p:false},
+          {en:"happy", ko:"행복한, 기쁜", p:true},
+          {en:"is", ko:"~이다, ~에 있다", p:false},
+          {en:"at", ko:"~에서", p:true},
+          {en:"the", ko:"(특정한) 그", p:false},
+          {en:"whose", ko:"누구의", p:false}
+        ],
+        blank: {"before": "", "after": "is Cleo?", "answer": "Where", "ko": "클레오는 어디에 있나요?", "choices": ["Whose", "Where", "Who"]},
+        story: [],
+        gloss: {"window": "창문", "where": "어디에", "dock": "부두, 선창", "park": "공원", "birthday": "생일", "happy": "행복한, 기쁜", "is": "~이다, ~에 있다", "at": "~에서", "the": "(특정한) 그", "whose": "누구의", "clifford": "클리포드 (큰 개 이름)", "cleo": "클레오 (강아지 이름)"}
+      }
+    ]
+  },
+  "0421": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Hello, Clifford", cover: "helloCover", sound: "short-e", vowel: "e", soundName: "짧은 e 소리",
+        words: [
+          {en:"hello", ko:"안녕", p:true},
+          {en:"I", ko:"나는", p:false},
+          {en:"am", ko:"~이다 (I와 사용)", p:false},
+          {en:"we", ko:"우리는", p:false},
+          {en:"are", ko:"~이다 (we와 사용)", p:false},
+          {en:"friend", ko:"친구", p:true},
+          {en:"what", ko:"무엇", p:false},
+          {en:"is", ko:"~이다 (he, she, it와 사용)", p:false},
+          {en:"your", ko:"너의", p:false},
+          {en:"name", ko:"이름", p:false}
+        ],
+        blank: {"before": "What is", "after": "name?", "answer": "your", "ko": "너의 이름은 무엇이니?", "choices": ["you", "yours", "your"]},
+        story: [{en:"I am Clifford.", ko:"나는 클리포드예요.", art:"hc1"},{en:"I am Emily Elizabeth.", ko:"나는 에밀리 엘리자베스예요.", art:"hc2"},{en:"I am Cleo.", ko:"나는 클레오예요.", art:"hc3"},{en:"I am T-Bone.", ko:"나는 티본이에요.", art:"hc4"},{en:"\u201cHello, Clifford!\u201d \u201cHello!\u201d", ko:"“안녕, 클리포드!” “안녕!”", art:"hc5"},{en:"\u201cHello, T-Bone!\u201d \u201cHello!\u201d", ko:"“안녕, 티본!” “안녕!”", art:"hc6"},{en:"We are friends!", ko:"우리는 친구예요!", art:"hc7"},{en:"What is your name?", ko:"너의 이름은 뭐니?", art:"hc8"}],
+        gloss: {"hello": "안녕", "i": "나는", "am": "~이다 (I와 사용)", "we": "우리는", "are": "~이다 (we와 사용)", "friend": "친구", "friends": "친구들", "what": "무엇", "is": "~이다", "your": "너의", "name": "이름", "clifford": "클리포드 (큰 개 이름)", "my": "나의", "emily": "에밀리 (이름)", "elizabeth": "엘리자베스 (이름)", "cleo": "클레오 (강아지 이름)", "bone": "(T-Bone) 티본 (강아지 이름)"}
+      }
+    ]
+  },
+  "0422": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "I See My Dad", cover: "seeDadCover", sound: "short-a", vowel: "a", soundName: "짧은 a 소리",
+        words: [
+          {en:"I", ko:"나는", p:false},
+          {en:"see", ko:"보다, 본다", p:false},
+          {en:"my", ko:"나의", p:false},
+          {en:"dad", ko:"아빠", p:true},
+          {en:"like", ko:"좋아하다", p:false},
+          {en:"a", ko:"하나의", p:true},
+          {en:"hello", ko:"안녕", p:false},
+          {en:"can", ko:"~할 수 있다", p:true},
+          {en:"be", ko:"~이다, ~되다 (am, is, are)", p:false},
+          {en:"fun", ko:"즐거운, 재미있는", p:false}
+        ],
+        blank: {"before": "I like", "after": "dad.", "answer": "my", "ko": "나는 나의 아빠를 좋아한다.", "choices": ["I", "my", "me"]},
+        story: [{en:"I see my dad.", ko:"우리 아빠가 보여요.", art:"sd1"},{en:"\u201cHello, Dad!\u201d \u201cHello, Emily Elizabeth!\u201d", ko:"“안녕, 아빠!” “안녕, 에밀리 엘리자베스!”", art:"sd2"},{en:"I like my dad.", ko:"나는 우리 아빠가 좋아요.", art:"sd3"},{en:"I see my dad.", ko:"우리 아빠가 보여요.", art:"sd4"},{en:"\u201cHi, Dad!\u201d \u201cHi, Charley!\u201d", ko:"“안녕, 아빠!” “안녕, 찰리!”", art:"sd5"},{en:"I like my dad.", ko:"나는 우리 아빠가 좋아요.", art:"sd6"},{en:"A dad can be fun.", ko:"아빠는 재미있을 수 있어요.", art:"sd7"},{en:"I like my dad.", ko:"나는 우리 아빠가 좋아요.", art:"sd8"}],
+        gloss: {"i": "나는", "see": "보다", "my": "나의", "dad": "아빠", "like": "좋아하다", "a": "하나의", "hello": "안녕", "can": "~할 수 있다", "be": "~이다, ~되다", "fun": "즐거운, 재미있는", "clifford": "클리포드 (큰 개 이름)", "emily": "에밀리 (이름)", "elizabeth": "엘리자베스 (이름)", "hi": "안녕", "charley": "찰리 (사람 이름)"}
+      }
+    ]
+  },
+  "0429": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Who Hid It?", cover: "whoHidCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"hid", ko:"숨겼다, 숨었다", p:true},
+          {en:"who", ko:"누가", p:false},
+          {en:"funny", ko:"재미있는", p:false},
+          {en:"spot", ko:"발견하다", p:false},
+          {en:"mitt", ko:"장갑", p:true},
+          {en:"pot", ko:"냄비", p:false},
+          {en:"it", ko:"그것", p:true},
+          {en:"top", ko:"위에", p:false},
+          {en:"map", ko:"지도", p:false},
+          {en:"mat", ko:"매트", p:false}
+        ],
+        blank: {"before": "", "after": "hid it?", "answer": "Who", "ko": "누가 그것을 숨겼나요?", "choices": ["Who", "Where", "How"]},
+        story: [{en:"Emily Elizabeth is It. Who hid it? Who hid the ham?", ko:"에밀리 엘리자베스가 술래예요. 누가 숨겼을까요? 누가 햄을 숨겼을까요?", art:"wh1"},{en:"Mom did. Emily Elizabeth spots the ham in the pot. Who hid it? Who hid the mitt?", ko:"엄마가 숨겼어요. 에밀리 엘리자베스가 냄비 안에서 햄을 찾았어요. 누가 숨겼을까요? 누가 장갑을 숨겼을까요?", art:"wh2"},{en:"Dad did. Emily Elizabeth spots the mitt in the pan.", ko:"아빠가 숨겼어요. 에밀리 엘리자베스가 프라이팬 안에서 장갑을 찾았어요.", art:"wh3"},{en:"Can you see a funny hat on top?", ko:"맨 위에 있는 재미있는 모자가 보이나요?", art:"wh4"},{en:"Can you see a map on a mat?", ko:"매트 위에 있는 지도가 보이나요?", art:"wh5"},{en:"Emily Elizabeth hid Clifford.", ko:"에밀리 엘리자베스가 클리포드를 숨겼어요.", art:"wh6"},{en:"Can you see Clifford?", ko:"클리포드가 보이나요?", art:"wh7"},{en:"Hello, Clifford!", ko:"안녕, 클리포드!", art:"wh8"}],
+        gloss: {"hid": "숨겼다, 숨었다", "who": "누가", "funny": "재미있는", "spot": "발견하다", "mitt": "장갑", "pot": "냄비", "it": "그것 / (is It) 술래", "top": "위에", "map": "지도", "mat": "매트", "clifford": "클리포드 (큰 개 이름)", "emily": "에밀리 (이름)", "elizabeth": "엘리자베스 (이름)", "is": "~이다", "the": "그", "ham": "햄", "mom": "엄마", "dad": "아빠", "did": "했다", "spots": "발견하다", "in": "~안에", "pan": "프라이팬", "can": "~할 수 있다", "you": "너", "see": "보다", "a": "하나의", "hat": "모자", "on": "~위에", "hello": "안녕"}
+      }
+    ]
+  },
+  "0407": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "At Bat", cover: "atBatCover", sound: "short-a", vowel: "a", soundName: "짧은 a 소리",
+        words: [
+          {en:"bat", ko:"공을 치다, 타석", p:true},
+          {en:"ball", ko:"공", p:false},
+          {en:"catch", ko:"잡다", p:true},
+          {en:"has", ko:"가지다 (3인칭 단수)", p:true},
+          {en:"have", ko:"가지다 (I, You, 복수)", p:true},
+          {en:"go", ko:"가다", p:false},
+          {en:"stop", ko:"멈추게 하다", p:false},
+          {en:"good", ko:"좋은", p:false},
+          {en:"at", ko:"~에서", p:true},
+          {en:"it", ko:"그것", p:false}
+        ],
+        blank: {"before": "Mac", "after": "it.", "answer": "has", "ko": "맥이 그것을 가지고 있다.", "choices": ["is", "have", "has"]},
+        story: [{en:"I bat the ball. See it go!", ko:"내가 공을 쳐요. 날아가는 것 좀 봐요!", art:"ab1"},{en:"T-Bone has it. Good catch!", ko:"티본이 공을 잡았어요. 잘 잡았어!", art:"ab2"},{en:"Mom bats the ball. See it go!", ko:"엄마가 공을 쳐요. 날아가는 것 좀 봐요!", art:"ab3"},{en:"Mac has it. Good catch!", ko:"맥이 공을 잡았어요. 잘 잡았어!", art:"ab4"},{en:"Dad bats the ball. See it go!", ko:"아빠가 공을 쳐요. 날아가는 것 좀 봐요!", art:"ab5"},{en:"See the ball go, go, go!", ko:"공이 멀리, 멀리, 멀리 날아가요!", art:"ab6"},{en:"Clifford stops the ball.", ko:"클리포드가 공을 막았어요.", art:"ab7"},{en:"Cleo has it! What fun!", ko:"클레오가 공을 잡았어요! 정말 재미있어요!", art:"ab8"}],
+        gloss: {"bat": "공을 치다, 타석", "ball": "공", "catch": "잡기", "has": "가지다 (3인칭 단수)", "have": "가지다 (I, You, 복수)", "go": "가다", "stop": "멈추게 하다", "good": "좋은", "at": "~에서", "it": "그것", "clifford": "클리포드 (큰 개 이름)", "mac": "맥 (강아지 이름)", "i": "나는", "the": "그", "see": "보다", "bone": "(T-Bone) 티본 (강아지 이름)", "mom": "엄마", "dad": "아빠", "bats": "(공을) 치다", "stops": "막다, 멈추게 하다", "cleo": "클레오 (강아지 이름)", "what": "정말, 얼마나", "fun": "재미"}
+      }
+    ]
+  },
+  "0411": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Clifford and the Jet", cover: "jetCover", sound: "short-o", vowel: "o", soundName: "짧은 o 소리",
+        words: [
+          {en:"jet", ko:"제트기", p:false},
+          {en:"job", ko:"직업", p:true},
+          {en:"fly", ko:"(비행기를) 조종하다", p:false},
+          {en:"will", ko:"~할 것이다", p:false},
+          {en:"fog", ko:"안개", p:true},
+          {en:"help", ko:"돕다", p:false},
+          {en:"can", ko:"~할 수 있다", p:false},
+          {en:"cab", ko:"택시", p:false},
+          {en:"jog", ko:"조깅하다 (천천히 뛰다)", p:true},
+          {en:"where", ko:"어디로, 어디에", p:false}
+        ],
+        blank: {"before": "", "after": "will it go?", "answer": "Where", "ko": "그것은 어디로 갈 것인가?", "choices": ["Where", "What", "When"]},
+        story: [{en:"Jim Jot has a job. He will fly the jet.", ko:"짐 조트에게는 일이 있어요. 그는 제트기를 조종할 거예요.", art:"cj1"},{en:"Oh, no! The jet will not go! Jim will not fly in the fog.", ko:"이런! 제트기가 움직이지 않아요! 짐은 안개 속에서는 비행하지 않을 거예요.", art:"cj2"},{en:"Help, Clifford! Help!", ko:"도와줘, 클리포드! 도와줘!", art:"cj3"},{en:"Can Clifford help?", ko:"클리포드가 도와줄 수 있을까요?", art:"cj4"},{en:"Yes! Yes! He can help. Hop on the Clifford cab!", ko:"네! 네! 클리포드는 도울 수 있어요. 클리포드 택시에 올라타요!", art:"cj5"},{en:"Clifford will jog in the fog. The Clifford cab will go, go, go!", ko:"클리포드는 안개 속을 천천히 달릴 거예요. 클리포드 택시가 가고, 가고, 또 가요!", art:"cj6"},{en:"Where will it go? It will go to Grandma's house.", ko:"어디로 갈까요? 할머니 댁으로 갈 거예요.", art:"cj7"},{en:"Fab!", ko:"멋져요!", art:"cj8"}],
+        gloss: {"jet": "제트기", "job": "직업", "fly": "(비행기를) 조종하다", "will": "~할 것이다", "fog": "안개", "help": "돕다", "can": "~할 수 있다", "cab": "택시", "jog": "조깅하다 (천천히 뛰다)", "where": "어디로, 어디에", "clifford": "클리포드 (큰 개 이름)", "it": "그것", "go": "가다", "the": "그", "and": "그리고", "jim": "짐 (사람 이름)", "jot": "조트 (성)", "has": "가지고 있다", "a": "하나의", "he": "그는", "not": "~않다", "oh": "오", "no": "이런", "in": "~안에서", "yes": "네", "hop": "(hop on) 올라타다", "on": "~위에", "grandma's": "할머니의", "house": "집", "fab": "멋진", "to": "~로"}
+      }
+    ]
+  },
+  "0412": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Clifford Can", cover: "cliffordCanCover", sound: "short-a", vowel: "a", soundName: "짧은 a 소리",
+        words: [
+          {en:"can", ko:"~할 수 있다", p:true},
+          {en:"run", ko:"달리다", p:false},
+          {en:"cap", ko:"모자", p:true},
+          {en:"too", ko:"또한", p:false},
+          {en:"hop", ko:"깡충 뛰다", p:false},
+          {en:"man", ko:"남자, 사람", p:true},
+          {en:"see", ko:"보다", p:false},
+          {en:"you", ko:"너는, 너가", p:false},
+          {en:"do", ko:"~하다", p:false},
+          {en:"a lot", ko:"많이", p:false}
+        ],
+        blank: {"before": "Clifford", "after": "see the cat.", "answer": "can", "ko": "클리포드는 고양이를 볼 수 있다.", "choices": ["can't", "can", "is"]},
+        story: [{en:"Clifford can run.", ko:"클리포드는 달릴 수 있어요.", art:"cn1"},{en:"Clifford can run to the cap. Can you? You can, too!", ko:"클리포드는 모자까지 달려갈 수 있어요. 너도 할 수 있니? 너도 할 수 있어!", art:"cn2"},{en:"Clifford can hop.", ko:"클리포드는 깡충 뛸 수 있어요.", art:"cn3"},{en:"Clifford can hop to the man. Can you? You can, too!", ko:"클리포드는 그 아저씨에게까지 깡충깡충 뛰어갈 수 있어요. 너도 할 수 있니? 너도 할 수 있어!", art:"cn4"},{en:"Clifford can see.", ko:"클리포드는 볼 수 있어요.", art:"cn5"},{en:"Clifford can see the cat. Can you? You can, too!", ko:"클리포드는 고양이를 찾을 수 있어요. 너도 찾을 수 있니? 너도 할 수 있어!", art:"cn6"},{en:"Clifford can run. Clifford can hop. Clifford can see.", ko:"클리포드는 달릴 수 있어요. 클리포드는 깡충 뛸 수 있어요. 클리포드는 볼 수 있어요.", art:"cn7"},{en:"Clifford can do a lot!", ko:"클리포드는 많은 걸 할 수 있어요!", art:"cn8"}],
+        gloss: {"can": "~할 수 있다", "run": "달리다", "cap": "모자", "too": "또한", "hop": "깡충 뛰다", "man": "남자, 아저씨", "see": "보다", "you": "너는, 너가", "do": "~하다", "a lot": "많이", "clifford": "클리포드 (큰 개 이름)", "a": "하나의", "lot": "(a lot) 많이", "the": "그", "cat": "고양이", "to": "~까지, ~로"}
+      }
+    ]
+  },
+  "0426": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "T-Bone on Top", cover: "tBoneCover", sound: "short-o", vowel: "o", soundName: "짧은 o 소리",
+        words: [
+          {en:"see", ko:"보다", p:false},
+          {en:"tot", ko:"어린아이", p:true},
+          {en:"is", ko:"~이다, ~에 있다", p:false},
+          {en:"dog", ko:"강아지", p:true},
+          {en:"a lot", ko:"많은, 많이", p:true},
+          {en:"pat", ko:"토닥이다, 쓰다듬다", p:false},
+          {en:"balloon", ko:"풍선", p:false},
+          {en:"top", ko:"꼭대기", p:true},
+          {en:"spot", ko:"발견하다", p:true},
+          {en:"stop", ko:"멈추다", p:true}
+        ],
+        blank: {"before": "Cleo", "after": "on top.", "answer": "is", "ko": "클리오는 꼭대기에 있다.", "choices": ["is", "are", "am"]},
+        story: [{en:"See Mom. See Dad. See the tot. The tot likes balloons a lot.", ko:"엄마를 보세요. 아빠를 보세요. 아기를 보세요. 아기는 풍선을 아주 좋아해요.", art:"tb1"},{en:"Up! Up! Up! See a lot of balloons go up.", ko:"위로! 위로! 위로! 풍선이 잔뜩 위로 올라가요.", art:"tb2"},{en:"Pop! Pop! Pop! The tot is sad. Dad pats the tot.", ko:"펑! 펑! 펑! 아기가 슬퍼해요. 아빠가 아기를 토닥여 줘요.", art:"tb3"},{en:"Stop! Stop! Stop! Clifford sees the balloons on top. Cleo sees the balloons on top. T-Bone sees the balloons on top.", ko:"멈춰! 멈춰! 멈춰! 클리포드가 꼭대기에 있는 풍선을 봐요. 클레오도 꼭대기에 있는 풍선을 봐요. 티본도 꼭대기에 있는 풍선을 봐요.", art:"tb4"},{en:"Up! Up! Up! Cleo is on top.", ko:"위로! 위로! 위로! 클레오가 꼭대기에 올라갔어요.", art:"tb5"},{en:"Up! Up! Up! T-Bone is on top. T-Bone spots the balloons.", ko:"위로! 위로! 위로! 티본이 꼭대기에 올라갔어요. 티본이 풍선을 발견해요.", art:"tb6"},{en:"The tot pats Clifford. The tot pats Cleo. The tot pats T-Bone.", ko:"아기가 클리포드를 쓰다듬어요. 아기가 클레오를 쓰다듬어요. 아기가 티본을 쓰다듬어요.", art:"tb7"},{en:"The tot likes the dogs a lot.", ko:"아기는 개들을 아주 좋아해요.", art:"tb8"}],
+        gloss: {"see": "보다", "tot": "어린아이", "is": "~이다, ~에 있다", "dog": "강아지", "a lot": "많은, 많이", "pat": "토닥이다, 쓰다듬다", "balloon": "풍선", "top": "꼭대기", "spot": "발견하다", "stop": "멈추다", "clifford": "클리포드 (큰 개 이름)", "a": "하나의", "lot": "(a lot) 많이", "on": "~위에", "bone": "(T-Bone) 티본 (강아지 이름)", "cleo": "클레오 (강아지 이름)", "mom": "엄마", "dad": "아빠", "the": "그", "likes": "좋아하다", "balloons": "풍선들", "of": "(a lot of) 많은", "go": "가다", "up": "위로", "pop": "펑 (터지는 소리)", "sad": "슬픈", "pats": "토닥이다, 쓰다듬다", "sees": "보다", "spots": "발견하다", "dogs": "개들"}
+      }
+    ]
+  },
+  "0430": {
+    series: "Clifford 1",
+    books: [
+      {
+        title: "Will Clifford Win?", cover: "winCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"will", ko:"~할 것이다", p:true},
+          {en:"race", ko:"경주하다", p:false},
+          {en:"who", ko:"누가", p:false},
+          {en:"fast", ko:"빠르게", p:false},
+          {en:"win", ko:"이기다", p:true},
+          {en:"small", ko:"작은", p:false},
+          {en:"ran", ko:"달렸다", p:false},
+          {en:"hill", ko:"언덕", p:true},
+          {en:"down", ko:"아래로", p:false},
+          {en:"up", ko:"위로", p:false}
+        ],
+        blank: {"before": "", "after": "will win?", "answer": "Who", "ko": "누가 이길까?", "choices": ["What", "When", "Who"]},
+        story: [{en:"The dogs will race. Who will win?", ko:"개들이 경주를 할 거예요. 누가 이길까요?", art:"wc1"},{en:"Clifford is big. Clifford is fast. Clifford will win!", ko:"클리포드는 커요. 클리포드는 빨라요. 클리포드가 이길 거예요!", art:"wc2"},{en:"Mac is small. Mac is fast. Mac will win!", ko:"맥은 작아요. 맥은 빨라요. 맥이 이길 거예요!", art:"wc3"},{en:"Mac ran up the hill. Up, up, up! Clifford ran up the hill. Up, up, up! All the dogs ran up, up, up!", ko:"맥이 언덕 위로 달렸어요. 위로, 위로, 위로! 클리포드도 언덕 위로 달렸어요. 위로, 위로, 위로! 개들이 모두 위로, 위로, 위로 달렸어요!", art:"wc4"},{en:"Mac ran down the hill. Down, down, down! Clifford ran down the hill. Down, down, down! All the dogs ran down, down, down!", ko:"맥이 언덕 아래로 달렸어요. 아래로, 아래로, 아래로! 클리포드도 언덕 아래로 달렸어요. 아래로, 아래로, 아래로! 개들이 모두 아래로, 아래로, 아래로 달렸어요!", art:"wc5"},{en:"Mac ran fast. Clifford ran fast.", ko:"맥은 빨리 달렸어요. 클리포드도 빨리 달렸어요.", art:"wc6"},{en:"Clifford did it!", ko:"클리포드가 해냈어요!", art:"wc7"},{en:"Clifford is the top dog!", ko:"클리포드가 최고의 개예요!", art:"wc8"}],
+        gloss: {"will": "~할 것이다", "race": "경주하다", "who": "누가", "fast": "빠르게", "win": "이기다", "small": "작은", "ran": "달렸다", "hill": "언덕", "down": "아래로", "up": "위로", "clifford": "클리포드 (큰 개 이름)", "the": "그", "dogs": "개들", "is": "~이다", "big": "큰", "mac": "맥 (강아지 이름)", "all": "모두", "did": "(did it) 해냈다", "it": "그것", "top": "최고의", "dog": "개"}
+      }
+    ]
+  },
+  "6127": {
+    series: "ORT Starter",
+    books: [
+      {
+        title: "Quick! Quick!", cover: "quickCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"her", ko:"그녀의", p:false},
+          {en:"stuck", ko:"낀", p:false},
+          {en:"still", ko:"여전히", p:true},
+          {en:"quick", ko:"빨리", p:true},
+          {en:"rang", ko:"전화를 걸었다", p:false},
+          {en:"me", ko:"나를, 나에게", p:false},
+          {en:"out", ko:"밖으로", p:false},
+          {en:"what", ko:"무엇", p:false},
+          {en:"get", ko:"1. 가져오다 2. 데려오다 3. ~하게 되다", p:false},
+          {en:"him", ko:"그를", p:true}
+        ],
+        blank: {"before": "I can get", "after": "out.", "answer": "him", "ko": "나는 그를 꺼낼 수 있다.", "choices": ["her", "he", "him"]},
+        story: [],
+        gloss: {"her": "그녀의", "stuck": "낀", "still": "여전히", "quick": "빨리", "rang": "전화를 걸었다", "me": "나를, 나에게", "out": "밖으로", "what": "무엇", "get": "1. 가져오다 2. 데려오다 3. ~하게 되다", "him": "그를", "i": "나는", "can": "~할 수 있다"}
+      }
+    ]
+  },
+  "6128": {
+    series: "ORT Starter",
+    books: [
+      {
+        title: "Wet Feet", cover: "wetFeetCover", sound: "long-e", vowel: "e", soundName: "긴 e 소리",
+        words: [
+          {en:"rod", ko:"낚싯대", p:false},
+          {en:"feel", ko:"느끼다", p:true},
+          {en:"deep", ko:"깊은", p:true},
+          {en:"wet", ko:"젖은", p:false},
+          {en:"reel", ko:"감다", p:true},
+          {en:"his", ko:"그의", p:false},
+          {en:"weed", ko:"미역", p:true},
+          {en:"feet", ko:"발", p:true},
+          {en:"eel", ko:"뱀장어", p:true},
+          {en:"let go", ko:"놓아주다", p:false}
+        ],
+        blank: {"before": "Dad got", "after": "feet wet.", "answer": "his", "ko": "아빠는 그의 발을 젖게 했다.", "choices": ["her", "his", "their"]},
+        story: [],
+        gloss: {"rod": "낚싯대", "feel": "느끼다", "deep": "깊은", "wet": "젖은", "reel": "감다", "his": "그의", "weed": "미역", "feet": "발", "eel": "뱀장어", "let": "놓아주다", "go": "놓아주다", "let go": "놓아주다", "dad": "아빠", "got": "(got wet) 젖게 했다"}
+      }
+    ]
+  },
+  "6129": {
+    series: "ORT Starter",
+    books: [
+      {
+        title: "The Moon Jet", cover: "moonJetCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"bin", ko:"쓰레기통", p:true},
+          {en:"lid", ko:"뚜껑", p:true},
+          {en:"zoom", ko:"빠르게 지나가다", p:false},
+          {en:"this", ko:"이것", p:true},
+          {en:"cool", ko:"멋진", p:false},
+          {en:"room", ko:"방", p:false},
+          {en:"soon", ko:"곧", p:false},
+          {en:"will", ko:"~할 것이다", p:true},
+          {en:"the moon", ko:"달", p:false},
+          {en:"nod off", ko:"졸다", p:false}
+        ],
+        blank: {"before": "I", "after": "go to the moon.", "answer": "will", "ko": "나는 달로 갈 것이다.", "choices": ["was", "will", "won't"]},
+        story: [],
+        gloss: {"bin": "쓰레기통", "lid": "뚜껑", "zoom": "빠르게 지나가다", "this": "이것", "cool": "멋진", "room": "방", "soon": "곧", "will": "~할 것이다", "the": "그", "moon": "달", "the moon": "달", "nod": "졸다", "off": "졸다", "nod off": "졸다", "i": "나는", "go": "가다", "to": "~로", "jet": "제트기"}
+      }
+    ]
+  },
+  "6130": {
+    series: "ORT Starter",
+    books: [
+      {
+        title: "The Red Coat", cover: "redCoatCover", sound: "short-e", vowel: "e", soundName: "짧은 e 소리",
+        words: [
+          {en:"my", ko:"나의", p:false},
+          {en:"smell", ko:"냄새, 냄새 나다", p:true},
+          {en:"a bit", ko:"살짝, 조금", p:false},
+          {en:"odd", ko:"이상한", p:false},
+          {en:"pong", ko:"고약한 냄새가 나다", p:false},
+          {en:"load", ko:"짐, 산더미", p:false},
+          {en:"washing", ko:"빨랫감", p:false},
+          {en:"upset", ko:"속상한", p:true},
+          {en:"king", ko:"왕", p:false},
+          {en:"put", ko:"넣다", p:false}
+        ],
+        blank: {"before": "Look at", "after": "washing.", "answer": "my", "ko": "나의 빨랫감을 봐라.", "choices": ["my", "I", "me"]},
+        story: [],
+        gloss: {"my": "나의", "smell": "냄새, 냄새 나다", "a": "살짝, 조금", "bit": "살짝, 조금", "a bit": "살짝, 조금", "odd": "이상한", "pong": "고약한 냄새가 나다", "load": "짐, 산더미", "washing": "빨랫감", "upset": "속상한", "king": "왕", "put": "넣다", "look": "보다", "at": "~을", "red": "빨간", "coat": "코트", "the": "그"}
+      }
+    ]
+  },
+  "0408": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Cleo and the Box", cover: "cleoBoxCover", sound: "short-o", vowel: "o", soundName: "짧은 o 소리",
+        words: [
+          {en:"want", ko:"원하다", p:false},
+          {en:"for", ko:"~를 위한", p:false},
+          {en:"what", ko:"무엇", p:false},
+          {en:"with", ko:"~를 가지고, ~와 함께", p:true},
+          {en:"his", ko:"그의, 그의 것", p:true},
+          {en:"will", ko:"~할 것이다", p:true},
+          {en:"mad", ko:"화가 난", p:true},
+          {en:"this", ko:"이것", p:true},
+          {en:"ball", ko:"공", p:false},
+          {en:"here", ko:"여기", p:false}
+        ],
+        blank: {"before": "The box is for Rex. This is", "after": ".", "answer": "his", "ko": "그 상자는 렉스를 위한 것이야. 이것은 그의 것이야.", "choices": ["it", "he's", "his"]},
+        story: [],
+        gloss: {"want": "원하다", "for": "~를 위한", "what": "무엇", "with": "~를 가지고, ~와 함께", "his": "그의, 그의 것", "will": "~할 것이다", "mad": "화가 난", "this": "이것", "ball": "공", "here": "여기", "clifford": "클리포드 (큰 개 이름)", "box": "상자", "rex": "렉스 (강아지 이름)", "cleo": "클레오 (강아지 이름)", "the": "그", "is": "~이다"}
+      }
+    ]
+  },
+  "0415": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Clifford's Trick", cover: "trickCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"pick", ko:"고르다, 정하다", p:true},
+          {en:"hid", ko:"숨었다", p:true},
+          {en:"where", ko:"어디", p:false},
+          {en:"their", ko:"그들의", p:false},
+          {en:"trick", ko:"속임수, 장난", p:true},
+          {en:"were", ko:"~이었다", p:false},
+          {en:"stick", ko:"막대기", p:true},
+          {en:"gave", ko:"주었다", p:false},
+          {en:"track", ko:"자국", p:false},
+          {en:"brick", ko:"벽돌", p:true}
+        ],
+        blank: {"before": "Where were", "after": "pals?", "answer": "his", "ko": "그의 친구들은 어디에 있었나요?", "choices": ["their", "his", "him"]},
+        story: [],
+        gloss: {"pick": "고르다, 정하다", "hid": "숨었다", "where": "어디", "their": "그들의", "trick": "속임수, 장난", "were": "~이었다", "stick": "막대기", "gave": "주었다", "track": "자국", "brick": "벽돌", "clifford": "클리포드 (큰 개 이름)", "pals": "친구들", "clifford's": "클리포드의"}
+      }
+    ]
+  },
+  "0418": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Get the Nuts!", cover: "nutsCover", sound: "short-u", vowel: "u", soundName: "짧은 u 소리",
+        words: [
+          {en:"nut", ko:"견과", p:true},
+          {en:"sell", ko:"팔다", p:false},
+          {en:"shop", ko:"가게", p:false},
+          {en:"them", ko:"그들을, 그것들을", p:false},
+          {en:"help", ko:"돕다", p:false},
+          {en:"look for", ko:"찾다", p:false},
+          {en:"sack", ko:"자루, 봉지", p:false},
+          {en:"must", ko:"~해야 한다", p:true},
+          {en:"these", ko:"이것들", p:false},
+          {en:"get", ko:"가져다주다, 얻다, 넣다", p:false}
+        ],
+        blank: {"before": "I can get", "after": "into the sack.", "answer": "them", "ko": "나는 그것들을 자루에 넣을 수 있어요.", "choices": ["them", "it", "we"]},
+        story: [],
+        gloss: {"nut": "견과", "sell": "팔다", "shop": "가게", "them": "그들을, 그것들을", "help": "돕다", "look": "찾다", "for": "찾다", "look for": "찾다", "sack": "자루, 봉지", "must": "~해야 한다", "these": "이것들", "get": "가져다주다, 얻다, 넣다", "clifford": "클리포드 (큰 개 이름)", "nuts": "견과들", "i": "나는", "can": "~할 수 있다", "into": "~안으로", "the": "그"}
+      }
+    ]
+  },
+  "0424": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Quick Clifford", cover: "quickCliffordCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"quick", ko:"빠른, 빠르게", p:true},
+          {en:"quilt", ko:"누비이불, 퀼트", p:true},
+          {en:"bring", ko:"가져오다, 데려가다", p:false},
+          {en:"hurt", ko:"다친", p:false},
+          {en:"must", ko:"~해야 한다", p:false},
+          {en:"vet", ko:"수의사", p:false},
+          {en:"duck", ko:"오리", p:false},
+          {en:"get better", ko:"(건강이) 나아지다", p:false},
+          {en:"quit", ko:"그만두다", p:true},
+          {en:"plan", ko:"계획", p:false}
+        ],
+        blank: {"before": "Clifford does not", "after": ".", "answer": "quit", "ko": "클리포드는 포기하지 않는다. (그만두지 않는다)", "choices": ["quilt", "quick", "quit"]},
+        story: [],
+        gloss: {"quick": "빠른, 빠르게", "quilt": "누비이불, 퀼트", "bring": "가져오다, 데려가다", "hurt": "다친", "must": "~해야 한다", "vet": "수의사", "duck": "오리", "get": "(건강이) 나아지다", "better": "(건강이) 나아지다", "get better": "(건강이) 나아지다", "quit": "그만두다", "plan": "계획", "clifford": "클리포드 (큰 개 이름)", "does": "(does not) ~하지 않는다", "not": "~않다"}
+      }
+    ]
+  },
+  "0425": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "The Small Red Puppy", cover: "puppyCover", sound: "short-u", vowel: "u", soundName: "짧은 u 소리",
+        words: [
+          {en:"now", ko:"이제", p:false},
+          {en:"than", ko:"~보다", p:false},
+          {en:"even if", ko:"비록 ~일지라도", p:false},
+          {en:"hope", ko:"희망한다", p:false},
+          {en:"hug", ko:"포옹", p:true},
+          {en:"grew up", ko:"자랐다", p:true},
+          {en:"stop", ko:"멈추다", p:false},
+          {en:"name", ko:"이름", p:false},
+          {en:"him", ko:"그를", p:false},
+          {en:"real", ko:"진짜의", p:false}
+        ],
+        blank: {"before": "", "after": "name was Clifford.", "answer": "His", "ko": "그의 이름은 클리포드였다.", "choices": ["He's", "His", "Him"]},
+        story: [],
+        gloss: {"now": "이제", "than": "~보다", "even": "비록 ~일지라도", "if": "비록 ~일지라도", "even if": "비록 ~일지라도", "hope": "희망한다", "hug": "포옹", "grew": "자랐다", "up": "자랐다", "grew up": "자랐다", "stop": "멈추다", "name": "이름", "him": "그를", "real": "진짜의", "clifford": "클리포드 (큰 개 이름)", "his": "그의", "was": "~였다", "small": "작은", "red": "빨간", "puppy": "강아지"}
+      }
+    ]
+  },
+  "0427": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "The Vet's Visit", cover: "vetCover", sound: "short-e", vowel: "e", soundName: "짧은 e 소리",
+        words: [
+          {en:"vet", ko:"수의사", p:true},
+          {en:"visit", ko:"방문", p:false},
+          {en:"wet", ko:"젖은", p:true},
+          {en:"why", ko:"왜", p:false},
+          {en:"look at", ko:"~를 보다", p:false},
+          {en:"nose", ko:"코", p:false},
+          {en:"sick", ko:"아픈", p:false},
+          {en:"call", ko:"부르다, 전화하다", p:false},
+          {en:"let's", ko:"~하자 (Let + us)", p:true},
+          {en:"get well", ko:"나아지다", p:true}
+        ],
+        blank: {"before": "She", "after": "Clifford.", "answer": "looks at", "ko": "그녀는 클리포드를 본다.", "choices": ["looks for", "looks at", "looks back"]},
+        story: [],
+        gloss: {"vet": "수의사", "visit": "방문", "wet": "젖은", "why": "왜", "look": "~를 보다", "at": "~를 보다", "look at": "~를 보다", "nose": "코", "sick": "아픈", "call": "부르다, 전화하다", "let": "~하자 (Let + us)", "'s": "~하자 (Let + us)", "let's": "~하자 (Let + us)", "get": "나아지다", "well": "나아지다", "get well": "나아지다", "clifford": "클리포드 (큰 개 이름)", "she": "그녀는", "looks": "(looks at) ~를 보다", "vet's": "수의사의"}
+      }
+    ]
+  },
+  "0409": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Clifford and the Bath", cover: "bathCover", sound: "short-a", vowel: "a", soundName: "짧은 a 소리",
+        words: [
+          {en:"bath", ko:"목욕", p:true},
+          {en:"car wash", ko:"세차장", p:true},
+          {en:"beach", ko:"해변", p:false},
+          {en:"met", ko:"만났다", p:false},
+          {en:"can't", ko:"할 수 없다 (can not)", p:true},
+          {en:"there", ko:"거기", p:false},
+          {en:"park", ko:"공원", p:false},
+          {en:"mud", ko:"진흙", p:true},
+          {en:"down", ko:"아래로", p:false},
+          {en:"then", ko:"그때, 그 다음에", p:false}
+        ],
+        blank: {"before": "", "after": "he ran in the mud.", "answer": "Then", "ko": "그 다음에 그는 진흙 속을 달렸다.", "choices": ["Than", "Ten", "Then"]},
+        story: [],
+        gloss: {"bath": "목욕", "car": "세차장", "wash": "세차장", "car wash": "세차장", "beach": "해변", "met": "만났다", "can't": "할 수 없다 (can not)", "there": "거기", "park": "공원", "mud": "진흙", "down": "아래로", "then": "그때, 그 다음에", "clifford": "클리포드 (큰 개 이름)", "he": "그는", "ran": "달렸다", "in": "~안에서", "the": "그"}
+      }
+    ]
+  },
+  "0410": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Clifford and the Big Ship", cover: "shipCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"ship", ko:"배", p:true},
+          {en:"the sun", ko:"태양, 해", p:false},
+          {en:"get off", ko:"(배/차에서) 내리다", p:false},
+          {en:"get on", ko:"(배/차에) 타다", p:false},
+          {en:"shell", ko:"(조개) 껍데기", p:false},
+          {en:"look for", ko:"~을 찾다", p:false},
+          {en:"soon", ko:"곧", p:false},
+          {en:"bun", ko:"빵", p:false},
+          {en:"dish", ko:"접시, 그릇", p:true},
+          {en:"call", ko:"부르다", p:false}
+        ],
+        blank: {"before": "Oh, no! Will did not", "after": "the boat!", "answer": "get on", "ko": "오 이런! 윌은 배를 타지 않았다!", "choices": ["get up", "get off", "get on"]},
+        story: [],
+        gloss: {"ship": "배", "the": "태양, 해", "sun": "태양", "the sun": "태양, 해", "get": "(배/차에서) 내리다", "off": "(배/차에서) 내리다", "get off": "(배/차에서) 내리다", "on": "(배/차에) 타다", "get on": "(배/차에) 타다", "shell": "(조개) 껍데기", "look": "~을 찾다", "for": "~을 찾다", "look for": "~을 찾다", "soon": "곧", "bun": "빵", "dish": "접시, 그릇", "call": "부르다", "clifford": "클리포드 (큰 개 이름)", "oh": "오", "no": "이런", "will": "윌 (사람 이름)", "did": "(did not) ~하지 않았다", "not": "~않다", "boat": "배", "big": "큰"}
+      }
+    ]
+  },
+  "0413": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Clifford Is Too Big", cover: "tooBigCover", sound: "short-e", vowel: "e", soundName: "짧은 e 소리",
+        words: [
+          {en:"held", ko:"개최했다, 열었다", p:true},
+          {en:"lots of", ko:"많은~", p:false},
+          {en:"pen", ko:"돼지 우리", p:true},
+          {en:"her", ko:"그녀의", p:false},
+          {en:"why", ko:"왜", p:false},
+          {en:"mess", ko:"엉망", p:true},
+          {en:"west", ko:"서쪽", p:true},
+          {en:"the best", ko:"최고의", p:true},
+          {en:"let", ko:"~하게 하다", p:true},
+          {en:"from", ko:"~로부터", p:false}
+        ],
+        blank: {"before": "Dr. Dihn and", "after": "pig went in the tent.", "answer": "her", "ko": "딘 의사 선생님과 그녀의 돼지는 텐트 안으로 갔다.", "choices": ["his", "her", "she's"]},
+        story: [],
+        gloss: {"held": "개최했다, 열었다", "lots": "많은~", "of": "많은~", "lots of": "많은~", "pen": "돼지 우리", "her": "그녀의", "why": "왜", "mess": "엉망", "west": "서쪽", "the": "최고의", "best": "최고의", "the best": "최고의", "let": "~하게 하다", "from": "~로부터", "clifford": "클리포드 (큰 개 이름)", "dr": "~ 의사 선생님", "dihn": "딘 (사람 이름)", "pig": "돼지", "went": "갔다", "tent": "텐트", "too": "너무", "big": "큰"}
+      }
+    ]
+  },
+  "0416": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "Fizz", cover: "fizzCover", sound: "short-i", vowel: "i", soundName: "짧은 i 소리",
+        words: [
+          {en:"fizz", ko:"(음료의) 거품, 탄산음료", p:true},
+          {en:"thank", ko:"감사하다", p:false},
+          {en:"soda pop", ko:"탄산음료", p:false},
+          {en:"here", ko:"여기", p:false},
+          {en:"flat", ko:"김빠진", p:false},
+          {en:"try", ko:"마셔보다, 시도하다", p:false},
+          {en:"buzz", ko:"윙윙거림", p:false},
+          {en:"fine", ko:"좋은", p:false},
+          {en:"this", ko:"이것", p:true},
+          {en:"with", ko:"~을 가진, ~와 함께", p:true}
+        ],
+        blank: {"before": "", "after": "is not pop with fizz.", "answer": "This", "ko": "이것은 탄산이 있는 음료가 아니다.", "choices": ["These", "This", "That"]},
+        story: [],
+        gloss: {"fizz": "(음료의) 거품, 탄산음료", "thank": "감사하다", "soda": "탄산음료", "pop": "탄산음료", "soda pop": "탄산음료", "here": "여기", "flat": "김빠진", "try": "마셔보다, 시도하다", "buzz": "윙윙거림", "fine": "좋은", "this": "이것", "with": "~을 가진, ~와 함께", "clifford": "클리포드 (큰 개 이름)", "is": "~이다", "not": "~않다"}
+      }
+    ]
+  },
+  "0420": {
+    series: "Clifford 2",
+    books: [
+      {
+        title: "The Happy Dogs", cover: "happyDogsCover", sound: "short-a", vowel: "a", soundName: "짧은 a 소리",
+        words: [
+          {en:"me", ko:"나를, 나에게", p:false},
+          {en:"them", ko:"그들을, 그들에게", p:false},
+          {en:"but", ko:"하지만", p:false},
+          {en:"know", ko:"알다", p:false},
+          {en:"him", ko:"그를, 그에게", p:true},
+          {en:"find", ko:"찾다", p:false},
+          {en:"flat", ko:"바람이 빠진", p:true},
+          {en:"fit", ko:"맞다", p:true},
+          {en:"box", ko:"상자", p:false},
+          {en:"run after", ko:"~를 따라 달리다", p:false}
+        ],
+        blank: {"before": "That", "after": "ball is not good to play with.", "answer": "flat", "ko": "저 바람 빠진 공은 갖고 놀기에 좋지 않다.", "choices": ["flat", "fat", "float"]},
+        story: [],
+        gloss: {"me": "나를, 나에게", "them": "그들을, 그들에게", "but": "하지만", "know": "알다", "him": "그를, 그에게", "find": "찾다", "flat": "바람이 빠진", "fit": "맞다", "box": "상자", "run": "~를 따라 달리다", "after": "~를 따라 달리다", "run after": "~를 따라 달리다", "clifford": "클리포드 (큰 개 이름)", "that": "저", "ball": "공", "good": "좋은", "to": "~하기에", "play": "놀다", "with": "~을 가지고", "happy": "행복한", "dogs": "개들"}
+      }
+    ]
+  },
   "0414": {
     series: "Clifford 1",
     books: [
@@ -4777,7 +5709,7 @@ function showHome(){
   if(mine){ shelf.classList.add("byclass");
     mine.forEach(c=>{ const blk=$(`<div class="clsblock"><h3>${ICON("school")} ${esc(c.name)} <small>${c.books.length}권</small></h3><div class="clsbooks"></div></div>`);
       const bx=blk.querySelector(".clsbooks"); c.books.length? c.books.forEach(id=>bx.appendChild(card(id))) : bx.innerHTML=`<p class="sub">선생님이 아직 책을 넣지 않았어요</p>`; shelf.appendChild(blk); }); }
-  else Object.keys(BOOK_SETS).forEach(id=>shelf.appendChild(card(id)));
+  else Object.keys(BOOK_SETS).sort().forEach(id=>shelf.appendChild(card(id)));
   refreshProfile();
 }
 
@@ -5414,7 +6346,7 @@ function quizFail(key,pct,score,total,passScore,title,ic){
 /* =========================================================
    ⑤ 책 읽기
    ========================================================= */
-function storyPages(b){ return b.story.length? b.story : [{en:`${b.blank.before} ${b.blank.answer} ${b.blank.after}`.replace(" .","."), ko:b.blank.ko, art:""}]; }
+function storyPages(b){ return b.story.length? b.story : [{en:`${b.blank.before} ${b.blank.answer} ${b.blank.after}`.trim().replace(/\s+([.,?!”])/g,"$1").replace(/“\s+/g,"“"), ko:b.blank.ko, art:""}]; }
 function gRead(title,key,ic){
   const {body,setProg}=frame(title,ic);
   const b=book(), pages=storyPages(b);
@@ -5718,7 +6650,7 @@ function showClasses(sel){
         <button data-a="up" data-i="${i}" ${i?"":"disabled"} title="위로">▲</button><button data-a="dn" data-i="${i}" ${i<draft.books.length-1?"":"disabled"} title="아래로">▼</button><button data-a="rm" data-i="${i}" class="rm" title="빼기">×</button></li>`).join("")||`<p class="sub">아직 책이 없어요. 아래에서 넣어 주세요.</p>`}</ol>
       <div class="addrow"><input id="bn" placeholder="책 번호 (여러 개: 2214, 2215 · 범위: 2301~2310)"><button class="big" id="ad">${ICON("plus")} 넣기</button></div>
       <h3>${ICON("shelf")} 만들어진 책에서 고르기 <small>(누르면 넣기/빼기)</small></h3>
-      <div class="avail">${Object.keys(BOOK_SETS).map(id=>`<button data-id="${id}" class="${draft.books.includes(id)?"on":""}"><span class="covers">${BOOK_SETS[id].books.map(b=>PIC(b.cover)).join("")}</span><b class="en">${id}</b><small>${esc(BOOK_SETS[id].books.map(b=>b.title).join(" · "))}</small></button>`).join("")}</div>
+      <div class="avail">${Object.keys(BOOK_SETS).sort().map(id=>`<button data-id="${id}" class="${draft.books.includes(id)?"on":""}"><span class="covers">${BOOK_SETS[id].books.map(b=>PIC(b.cover)).join("")}</span><b class="en">${id}</b><small>${esc(BOOK_SETS[id].books.map(b=>b.title).join(" · "))}</small></button>`).join("")}</div>
       <div class="btnrow" style="justify-content:flex-start"><button class="big green" id="sv">${ICON("check")} 저장</button><button class="big alt" id="dl" style="color:#d63c3c">클래스 삭제</button></div><div class="msg" id="em" style="text-align:left"></div>`;
     const touch=()=>{ dirty=true; draw(); };
     ed.querySelector("#cn").oninput=e=>{ draft.name=e.target.value; dirty=true; ed.querySelector(".dirty").classList.remove("hidden"); };
