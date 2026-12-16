@@ -932,6 +932,10 @@ b.se{color:#ADB5BD}
 .seg{flex-wrap:wrap;max-width:100%}.seg button{white-space:nowrap}
 .hwlegend .lg{white-space:nowrap;flex-wrap:wrap}.hwlegend .lg em{white-space:normal}
 @media (max-width:760px){.seg button{padding:7px 10px;font-size:15px}.hwhead .bd{min-width:0}.fchip{padding:6px 11px;font-size:15px}.hwtbl td.bk{min-width:150px}}
+.cntpill{display:inline-flex;align-items:center;gap:4px;background:#EEF1FA;color:#3D52B8;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700;vertical-align:middle}
+.cntpill b{font-size:18px;color:#1E2A55}
+.wdlink{color:#B26A00;text-decoration:underline;cursor:pointer;font-weight:800}
+.shelf .allblock{margin-top:26px;padding-top:12px;border-top:3px dashed #EADFC4}
 
 
 /* 체험판 : 학원 간판 노랑 배경 */
@@ -10631,7 +10635,6 @@ function showHome(){
   });
   const mine=myClasses(), allowed=mine? new Set(mine.flatMap(c=>c.books)) : null;
   function tryOpen(num){ num=(num||"").replace(/^k/i,"");
-    if(allowed&&!allowed.has(num)){ msg.textContent=`${num}번 책은 우리 클래스 과정에 없어요`; disp.classList.add("shake"); setTimeout(()=>disp.classList.remove("shake"),400); beep("bad"); return; }
     if(BOOK_SETS[num]) openSet(num,0);
     else { msg.textContent= num?`${num}번 책은 아직 없어요. 선생님께 물어보세요!`:"번호를 먼저 눌러 주세요!"; disp.classList.add("shake"); setTimeout(()=>disp.classList.remove("shake"),400); beep("bad"); } }
   window.onkeydown=e=>{ if(curSetId) return; if(/^\d$/.test(e.key)&&typed.length<6){typed+=e.key;render();} else if(e.key==="Backspace"){typed=typed.slice(0,-1);render();} else if(e.key==="Enter") tryOpen(typed); };
@@ -10644,7 +10647,10 @@ function showHome(){
     b.onclick=()=>openSet(id,0); return b; };
   if(mine){ shelf.classList.add("byclass");
     mine.forEach(c=>{ const blk=$(`<div class="clsblock"><h3>${ICON("school")} ${esc(c.name)} <small>${c.books.length}권</small></h3><div class="clsbooks"></div></div>`);
-      const bx=blk.querySelector(".clsbooks"); c.books.length? c.books.forEach(id=>bx.appendChild(card(id))) : bx.innerHTML=`<p class="sub">선생님이 아직 책을 넣지 않았어요</p>`; shelf.appendChild(blk); }); }
+      const bx=blk.querySelector(".clsbooks"); c.books.length? c.books.forEach(id=>bx.appendChild(card(id))) : bx.innerHTML=`<p class="sub">선생님이 아직 책을 넣지 않았어요</p>`; shelf.appendChild(blk); });
+    const rest=Object.keys(BOOK_SETS).sort().filter(id=>!allowed.has(id));   // 내 클래스 밖의 책도 모두 보여 줘서 골라 읽을 수 있어요
+    if(rest.length){ const blk=$(`<div class="clsblock allblock"><h3>${ICON("shelf")} 다른 책도 골라 보세요 <small>${rest.length}권</small></h3><div class="clsbooks"></div></div>`);
+      const bx=blk.querySelector(".clsbooks"); rest.forEach(id=>bx.appendChild(card(id))); shelf.appendChild(blk); } }
   else Object.keys(BOOK_SETS).sort().forEach(id=>shelf.appendChild(card(id)));
   refreshProfile();
 }
@@ -11488,15 +11494,19 @@ function showDashboard(selCls){
   const {students,records}=TEACHER.data;
   const classes=[...new Set(students.map(s=>s.cls).concat(records.map(r=>r.cls)))];
   if(!selCls||!classes.includes(selCls)) selCls=classes[0]||"";
-  const el=$(`<section><div id="tabs"></div><div class="trow" style="margin:6px 0 14px"><b style="font-size:20px">반</b><select id="cs">${classes.map(c=>`<option ${c===selCls?'selected':''}>${esc(c)}</option>`).join("")}</select></div>
-    <div class="panel"><h3>${ICON("board")} 반 현황 <small style="font-size:14px;color:#7a7a8c">(이름을 누르면 자세히 보여요)</small></h3><div class="tblwrap" id="sum"></div></div>
+  const WDL=TEACHER.data.withdrawn, nIn=c=>students.filter(s=>s.cls===c).length;   // WDL : 퇴원생 (예전 시트 코드면 undefined)
+  const el=$(`<section><div id="tabs"></div><div class="trow" style="margin:6px 0 14px"><b style="font-size:20px">반</b><select id="cs">${classes.map(c=>`<option value="${esc(c)}" ${c===selCls?'selected':''}>${esc(c)} (${nIn(c)}명)</option>`).join("")}</select>
+      <span class="cntpill">전체 <b>${students.length}</b>명${WDL&&WDL.length?` · 퇴원 ${WDL.length}명`:""}</span></div>
+    <div class="panel"><h3>${ICON("board")} 반 현황 <span class="cntpill">${esc(selCls)} <b>${nIn(selCls)}</b>명</span> <small style="font-size:14px;color:#7a7a8c">(이름을 누르면 자세히 보여요)</small></h3><div class="tblwrap" id="sum"></div></div>
     <div class="panel"><h3>${ICON("plus")} 학생 추가</h3><div class="trow"><input id="nc" placeholder="반" value="${esc(selCls||"LEVEL P")}"><input id="nn" placeholder="이름"><input id="np" placeholder="번호 4자리 (kelly 뒤 숫자)" maxlength="4" inputmode="numeric">
-      <button class="big green" id="add" style="font-size:16px;padding:8px 14px">추가</button></div><div class="msg" id="am" style="text-align:left"></div></div></section>`);
+      <button class="big green" id="add" style="font-size:16px;padding:8px 14px">추가</button></div><div class="msg" id="am" style="text-align:left"></div></div>
+    <div class="panel" id="wdp"><h3>${ICON("door")} 퇴원생 <small style="font-size:14px;color:#7a7a8c">(${TEACHER.data.withdrawDays||30}일 안에는 다시 복구할 수 있어요)</small></h3><div class="tblwrap" id="wdl"></div></div></section>`);
   app.appendChild(el);
   el.querySelector("#tabs").replaceWith(teacherTabs("rec"));
+  drawWithdrawn(el.querySelector("#wdl"),selCls);
   el.querySelector("#cs").onchange=e=>showDashboard(e.target.value);
   const recs=records.filter(r=>r.cls===selCls);
-  const names=[...new Set(students.filter(s=>s.cls===selCls).map(s=>s.name).concat(recs.map(r=>r.name)))];
+  const names=[...new Set(students.filter(s=>s.cls===selCls).map(s=>s.name).concat(recs.map(r=>r.name)))].filter(n=>!(WDL||[]).some(w=>w.cls===selCls&&w.name===n));
   const rows=names.map(n=>{ const rs=recs.filter(r=>r.name===n), st=students.find(s=>s.cls===selCls&&s.name===n);
     const scored=rs.filter(r=>r.total), quiz=rs.filter(r=>r.mission==="quiz"&&r.total), last=rs.reduce((a,r)=>!a||r.time>a.time?r:a,null);
     return {n, id:st?`kelly${st.pin}`:"(삭제됨)", pw:st?(st.pw||st.pin):"-", last, pts:bestSum(rs), done:new Set(rs.map(r=>r.key)).size,
@@ -11511,6 +11521,24 @@ function showDashboard(selCls){
     try{ const res=await api({action:"addStudent",pw:TEACHER.pw,cls,name,pin}); if(res.ok){ tip(`${esc(name)} 추가 완료! (아이디 kelly${pin})`); reloadDashboard(cls); } else { m.style.color=""; m.textContent=res.error||"추가하지 못했어요"; } }
     catch(e){ m.style.color=""; m.textContent="인터넷 연결을 확인해 주세요"; } };
 }
+/* 퇴원생 : 목록 · 복구 · 완전 삭제 */
+function drawWithdrawn(box,selCls){
+  const W=TEACHER.data.withdrawn;
+  if(!Array.isArray(W)){ box.innerHTML=`<p class="sub" style="text-align:left">${ICON("warn")} 구글 시트 코드를 새 버전으로 바꾸고 <b>새 버전으로 배포</b>하면 퇴원생 복구를 쓸 수 있어요. (지금은 학생을 '삭제'하면 복구할 수 없어요)</p>`; return; }
+  if(!W.length){ box.innerHTML=`<p class="sub" style="text-align:left">퇴원한 학생이 없어요.</p>`; return; }
+  const sorted=W.slice().sort((a,b)=>(a.cls===selCls?0:1)-(b.cls===selCls?0:1)||a.left-b.left||a.name.localeCompare(b.name,"ko"));
+  box.innerHTML=`<table class="tbl"><tr><th>반</th><th>이름</th><th>아이디</th><th>클래스</th><th>퇴원일</th><th>복구 기한</th><th></th></tr>
+    ${sorted.map(w=>`<tr><td>${esc(w.cls)}</td><td><b>${esc(w.name)}</b></td><td class="en">kelly${esc(w.pin)}</td><td>${esc((w.classes||[]).join(", "))||"-"}</td><td>${fmtTime(w.out)}</td>
+      <td><span class="tag ${w.left<=7?"retry":"prog"}">${w.left}일 남음</span></td>
+      <td style="white-space:nowrap"><button class="big green" data-a="rs" data-c="${esc(w.cls)}" data-n="${esc(w.name)}" style="font-size:15px;padding:6px 12px">복구</button> <button class="big alt" data-a="pg" data-c="${esc(w.cls)}" data-n="${esc(w.name)}" style="font-size:14px;padding:6px 10px;color:#d63c3c">지금 완전 삭제</button></td></tr>`).join("")}</table>
+    <p class="sub" style="text-align:left;margin:8px 0 0">학습 기록은 그대로 남아 있어요. ${TEACHER.data.withdrawDays||30}일이 지나면 명단에서 자동으로 지워져요.</p>`;
+  box.querySelectorAll("button[data-a]").forEach(b=>b.onclick=async()=>{ const cls=b.dataset.c, name=b.dataset.n, rs=b.dataset.a==="rs";
+    if(!rs&&!confirm(`${name} 학생을 지금 완전히 지울까요?\n명단에서 사라지고 되돌릴 수 없어요. (학습 기록은 시트에 남아요)`)) return;
+    b.disabled=true; b.innerHTML=ICON("loading");
+    try{ const r=await api({action:rs?"restoreStudent":"purgeStudent",pw:TEACHER.pw,cls,name}); if(!r.ok) throw r.error;
+      tip(rs?`${esc(name)} 학생을 복구했어요! 이전 클래스와 비밀번호 그대로예요`:`${esc(name)} 학생을 지웠어요`,3200); reloadDashboard(cls); }
+    catch(e){ b.disabled=false; b.textContent=rs?"복구":"지금 완전 삭제"; tip(e==="unknown action"?"구글 시트 코드를 새 버전으로 바꿔 주세요":typeof e==="string"?esc(e):"인터넷 연결을 확인해 주세요",3600); } });
+}
 function showStudent(cls,name){
   resetScreen(); document.getElementById("brand").textContent=`${cls} · ${name}`;
   const rs=TEACHER.data.records.filter(r=>r.cls===cls&&r.name===name).sort((a,b)=>a.time<b.time?1:-1);
@@ -11523,7 +11551,8 @@ function showStudent(cls,name){
     <div class="panel"><h3>${ICON("teacher")} 학생 관리</h3>
       <div class="trow" style="margin-bottom:12px"><b>아이디</b><span class="en">kelly${esc(st.pin||"")}</span><b style="margin-left:14px">비밀번호</b><span class="en" id="curpw">${esc(st.pw||st.pin||"")}</span>
         <input id="npw" placeholder="새 비밀번호 (영어·숫자 4~12자)" maxlength="12" style="flex:1;min-width:180px"><button class="big green" id="spw">비밀번호 바꾸기</button></div><div class="msg" id="pwm" style="text-align:left"></div>
-      <button class="big alt" id="del" style="font-size:16px;padding:8px 12px;color:#d63c3c">이 학생을 명단에서 삭제</button> <span style="color:#7a7a8c;font-size:14px">예전 기록은 시트에 남아요.</span></div></section>`);
+      ${Array.isArray(TEACHER.data.withdrawn)?`<button class="big alt" id="del" style="font-size:16px;padding:8px 12px;color:#d63c3c">퇴원 처리</button> <span style="color:#7a7a8c;font-size:14px">${TEACHER.data.withdrawDays||30}일 안에는 '학생 기록' 탭 아래 '퇴원생'에서 다시 복구할 수 있어요. 학습 기록은 그대로 남아요.</span>`
+        :`<button class="big alt" id="del" style="font-size:16px;padding:8px 12px;color:#d63c3c">이 학생을 명단에서 삭제</button> <span style="color:#7a7a8c;font-size:14px">예전 기록은 시트에 남아요. (복구는 안 돼요 — 시트 코드를 새 버전으로 바꾸면 퇴원 복구를 쓸 수 있어요)</span>`}</div></section>`);
   app.appendChild(el); el.querySelector("#bk").onclick=()=>{ if(TFROM==="hw"){ HW.cls=cls; showHomework(); } else showDashboard(cls); };
   el.querySelector("#pg").innerHTML= sets.length? sets.map(id=>{ const set=BOOK_SETS[id];
     const head=`<tr><th>K${esc(id)} <button class="rst all" data-s="${esc(id)}" data-b="all">세트 전체 초기화</button></th>${MISSIONS.map(m=>`<th>${m.group==="home"?"숙제 · ":""}${m.name}</th>`).join("")}<th></th></tr>`;
@@ -11544,8 +11573,9 @@ function showStudent(cls,name){
     try{ const r=await api({action:"setStudentPw",pw:TEACHER.pw,cls,name,newPw:np}); if(!r.ok) throw r.error;
       st.pw=np; el.querySelector("#curpw").textContent=np; el.querySelector("#npw").value=""; m.style.color="#2FA86A"; m.textContent=`바꿨어요! 이제 kelly${st.pin} / ${np} 로 로그인해요.`; }
     catch(e){ m.style.color=""; m.textContent= e==="unknown action"?"구글 시트 코드를 새 버전으로 바꿔 주세요":(typeof e==="string"?e:"인터넷 연결을 확인해 주세요"); } };
-  el.querySelector("#del").onclick=async()=>{ if(!confirm(`${name} 학생을 명단에서 삭제할까요? (기록은 남아요)`)) return;
-    try{ const res=await api({action:"deleteStudent",pw:TEACHER.pw,cls,name}); if(res.ok){ tip("삭제했어요"); reloadDashboard(cls); } else tip(esc(res.error||"삭제 실패")); }catch(e){ tip("인터넷 연결을 확인해 주세요"); } };
+  el.querySelector("#del").onclick=async()=>{ const soft=Array.isArray(TEACHER.data.withdrawn);
+    if(!confirm(soft?`${name} 학생을 퇴원 처리할까요?\n명단과 로그인에서는 빠지지만, ${TEACHER.data.withdrawDays||30}일 안에는 '학생 기록' 탭의 '퇴원생'에서 다시 복구할 수 있어요. (학습 기록은 그대로 남아요)`:`${name} 학생을 명단에서 삭제할까요? (기록은 남아요)`)) return;
+    try{ const res=await api({action:"deleteStudent",pw:TEACHER.pw,cls,name}); if(res.ok){ tip(res.soft?`퇴원 처리했어요 · ${TEACHER.data.withdrawDays||30}일 안에는 복구할 수 있어요`:"삭제했어요",3200); if(TFROM==="hw") reloadDashboard(null,()=>{ HW.cls=cls; HW.open.delete(cls+"|"+name); showHomework(); }); else reloadDashboard(cls); } else tip(esc(res.error||"처리 실패")); }catch(e){ tip("인터넷 연결을 확인해 주세요"); } };
 }
 
 /* =========================================================
@@ -11684,7 +11714,8 @@ function showHomework(){
   const el=$(`<section class="hw"><div id="tabs"></div>
     <div class="panel hwbar">
       <div class="trow"><div class="seg" id="sv"><button data-v="stu">${ICON("kid")} 학생별</button><button data-v="book">${ICON("book")} 책별 체크표</button></div>
-        <b>반</b><select id="cs">${bans.map(b=>`<option ${b===HW.cls?"selected":""}>${esc(b)}</option>`).join("")}</select>
+        <b>반</b><select id="cs">${bans.map(b=>`<option value="${esc(b)}" ${b===HW.cls?"selected":""}>${esc(b)} (${S.filter(s=>s.cls===b).length}명)</option>`).join("")}</select>
+        <span class="cntpill">전체 <b>${S.length}</b>명${(D.withdrawn||[]).length?` · <a class="wdlink" id="wdgo">퇴원 ${D.withdrawn.length}명 (복구)</a>`:""}</span>
         <div class="seg" id="ss"><button data-s="all">전체 학습</button><button data-s="home">숙제만 <small>복습 녹음 · 철자 블록</small></button></div>
         <span class="sp"></span><span class="hwnote" id="note"></span></div>
       <div class="trow" id="prow"><b>기간</b><div class="seg" id="sp">${[[1,"오늘"],[3,"3일"],[7,"7일"],[14,"14일"],[30,"30일"],[0,"전체"]].map(([d,n])=>`<button data-d="${d}">${n}</button>`).join("")}</div>
@@ -11706,6 +11737,7 @@ function showHomework(){
   $q("#sp").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; HW.days=+b.dataset.d; HW.from=""; draw(); };
   $q("#df").onchange=e=>{ HW.from=e.target.value; if(HW.from) HW.days=-1; else HW.days=7; draw(); };
   $q("#cs").onchange=e=>{ HW.cls=e.target.value; HW.open.clear(); draw(); };
+  const wg=$q("#wdgo"); if(wg) wg.onclick=()=>{ showDashboard(HW.cls); setTimeout(()=>{ const w=document.getElementById("wdp"); if(w) w.scrollIntoView({behavior:"smooth"}); },60); };
   $q("#so").onchange=e=>{ HW.sort=e.target.value; draw(); };
   $q("#sq").oninput=e=>{ HW.q=e.target.value.trim(); clearTimeout(showHomework._t); showHomework._t=setTimeout(draw,180); };
   draw();
@@ -11725,7 +11757,7 @@ function hwDrawStu(host,S,idx,redraw){
   const stBadge=x=>`<span class="tag ${x.st}">${x.st==="none"?"안 함":x.st==="prog"?"진행 중":x.st==="retry"?"재도전 필요":HW.scope==="home"?`숙제 완료 ${x.done}권`:`책 완료 ${x.done}권`}</span>${x.st==="done"&&x.retry?`<span class="tag retry">재도전 ${x.retry}</span>`:""}`;
   host.innerHTML=`<div class="fchips">${F.map(([k,n,c])=>`<button class="fchip ${c} ${HW.filter===k?"on":""}" data-f="${k}">${n}<b>${cnt[k]}</b></button>`).join("")}
       <span style="flex:1"></span><button class="fchip act" data-a="cn">안 한 학생 복사</button><button class="fchip act" data-a="ca">현황 전체 복사</button><button class="fchip act" data-a="fold">모두 접기</button></div>
-    <p class="hwlegend"><b>${esc(HW.cls)}</b> · ${hwPeriod()} · ${HW.scope==="home"?"숙제 미션만 봐요":"모든 학습을 봐요"} <span class="lg"><i class="d0"></i>없음 <i class="d1"></i>1~2회 <i class="d2"></i>3~5회 <i class="d3"></i>6회~ <em>(막대 = 최근 14일, 오른쪽 끝이 오늘)</em></span></p>
+    <p class="hwlegend"><b>${esc(HW.cls)}</b> <span class="cntpill">${list.length}명</span> · ${hwPeriod()} · ${HW.scope==="home"?"숙제 미션만 봐요":"모든 학습을 봐요"} <span class="lg"><i class="d0"></i>없음 <i class="d1"></i>1~2회 <i class="d2"></i>3~5회 <i class="d3"></i>6회~ <em>(막대 = 최근 14일, 오른쪽 끝이 오늘)</em></span></p>
     <div id="cards">${rows.length? rows.map(x=>`<div class="hwcard st-${x.st} ${HW.open.has(x.key)?"open":""}" data-k="${esc(x.key)}">
       <div class="hwhead"><span class="av" style="background:${hwColor(x.s.name)}">${esc(x.s.name.slice(0,1))}</span>
         <div class="who"><b>${esc(x.s.name)}</b><small class="en">kelly${esc(x.s.pin||"")}</small></div>
