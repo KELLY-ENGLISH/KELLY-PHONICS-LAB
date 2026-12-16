@@ -12050,6 +12050,19 @@ function gRead(title,key,ic){
 /* =========================================================
    🏠 숙제 : 복습 녹음 (책 따라 읽고 녹음)
    ========================================================= */
+/* 녹음 확인 : 길이(문장 길이에 맞춘 최소 시간) + 목소리 크기 */
+let REC_AC=null;
+function recMinMs(sent){ const n=sent.split(/\s+/).filter(Boolean).length; return Math.max(1500, n*380); }
+function voiceMeter(stream){
+  try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
+    if(!REC_AC) REC_AC=new AC(); if(REC_AC.state!=="running") REC_AC.resume().catch(()=>{});
+    const src=REC_AC.createMediaStreamSource(stream), an=REC_AC.createAnalyser(); an.fftSize=1024; src.connect(an);
+    const buf=new Float32Array(an.fftSize); let voiced=0, frames=0, peak=0, last=performance.now();
+    const iv=setInterval(()=>{ if(REC_AC.state!=="running") return; an.getFloatTimeDomainData(buf); let sum=0; for(let i=0;i<buf.length;i++) sum+=buf[i]*buf[i];
+      const rms=Math.sqrt(sum/buf.length), now=performance.now(), dt=now-last; last=now; frames++; if(rms>peak) peak=rms; if(rms>0.012) voiced+=dt; },50);
+    return { stop(){ clearInterval(iv); try{ src.disconnect(); }catch(e){} return {voiced, frames, peak, ok: REC_AC.state==="running" && frames>3}; } };
+  }catch(e){ return null; }
+}
 function gRecord(title,key,ic){
   const {body,setProg}=frame(title,ic); kkShow({img:"hwnow",say:"지금 숙제하는 거야?<br>화이팅!",mode:"grow",fx:"star",ms:1800});
   const b=book(), pages=storyPages(b), recs=pages.map(()=>null);
@@ -12082,9 +12095,13 @@ function gRecord(title,key,ic){
       if(!(await ensureMic())){ starting=false; render(); return; }
       chunks=[]; try{ rec= mime? new MediaRecorder(MIC,{mimeType:mime}) : new MediaRecorder(MIC); }catch(e){ starting=false; micOk=false; render(); return; }
       rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
-      const myP=p, myChunks=chunks=[], myRec=rec;   // 이 녹음이 어느 쪽 것인지 고정
+      const myP=p, myChunks=chunks=[], myRec=rec, minMs=recMinMs(pages[p].en), meter=voiceMeter(MIC);   // 이 녹음이 어느 쪽 것인지 고정
       rec.ondataavailable=e=>{ if(e.data&&e.data.size) myChunks.push(e.data); };
-      rec.onstop=()=>{ clearTimeout(autoStop); if(recs[myP]&&recs[myP]!=="read") URL.revokeObjectURL(recs[myP]);
+      rec.onstop=()=>{ clearTimeout(autoStop); const dur=Date.now()-startedAt, mv=meter?meter.stop():null;
+        const tooShort=dur<minMs, tooQuiet=!!(mv&&mv.ok&&mv.voiced<Math.max(350,minMs*.2));
+        if(tooShort||tooQuiet){ beep("bad"); if(p===myP){ render(); const m=body.querySelector("#mm"); m.style.color="#d63c3c";
+            m.innerHTML=tooShort? `${ICON("warn")} 너무 짧아요! 문장을 끝까지 읽고 눌러요` : `${ICON("warn")} 목소리가 안 들렸어요. 큰 소리로 다시 읽어요!`; } return; }
+        if(recs[myP]&&recs[myP]!=="read") URL.revokeObjectURL(recs[myP]);
         const first=!recs[myP]; recs[myP]=URL.createObjectURL(new Blob(myChunks,{type:myRec.mimeType||mime||"audio/webm"})); if(first) award(1); beep("good");
         if(p===myP){ render(); body.querySelector("#mm").textContent="잘했어요! 내 목소리를 들어 봐요"; } };
       rec.start(); startedAt=Date.now(); starting=false; rcBtn.classList.add("rec"); rcBtn.innerHTML=`${ICON("stop")} 다 읽었으면 눌러요`; mm.innerHTML=`<span class="reckong">${KK("read")}</span>${ICON("recdot")} 녹음 중... 큰 소리로 읽어요!`;
