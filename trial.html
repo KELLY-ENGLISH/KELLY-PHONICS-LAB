@@ -165,8 +165,8 @@ h2 .ic{width:36px;height:36px}
 .dots i.cur{outline:4px solid var(--blue)}
 
 /* options */
-.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:640px;margin:0 auto}
-.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin:0 auto}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opt{background:#fff;border-radius:26px;padding:12px;font-size:38px;box-shadow:var(--shadow);border:5px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px}
 .opt .pv{width:120px}
 .opt.right{border-color:var(--green);background:#E3FFF0}
@@ -936,6 +936,68 @@ b.se{color:#ADB5BD}
 .cntpill b{font-size:18px;color:#1E2A55}
 .wdlink{color:#B26A00;text-decoration:underline;cursor:pointer;font-weight:800}
 .shelf .allblock{margin-top:26px;padding-top:12px;border-top:3px dashed #EADFC4}
+
+/* 한 줄 맞춤 */
+.face .word,.tword,.hintline,.sndword .wbig,.opt .en,.opt .fen,.tko b,.balloon2 b.en,.bprompt b.en{white-space:nowrap}
+.opt{min-width:0}
+.balloon2 b.ko{overflow-wrap:normal}
+
+.serchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.serchips button{background:#fff;border:3px solid #EEE7DC;border-radius:14px;padding:7px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}
+.serchips button b{font-size:15px}.serchips button small{color:var(--muted);font-size:12px}
+.serchips button.on{border-color:#38C47E;background:#EFFFF5}
+.serchips button.part{border-color:#F5B700;background:#FFF9E0}
+.serchips button.pre{flex:1 1 100%;border-color:#B9A6F5;background:#F5F0FF}
+.serchips button.pre.on{border-color:#38C47E;background:#EFFFF5}
+
+/* ===== 점수 규칙 · 선물 게이지 ===== */
+.hud small{font-size:.62em;color:var(--muted);margin-left:-2px}
+.rulebar{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 8px;max-width:760px;font-size:14px;line-height:1.35;color:#5A4A2E;background:#FFF6D6;border:2px solid #FFE08A;border-radius:14px;padding:5px 12px;text-align:center}
+.rulebar:empty{display:none}
+.rulebar .ic{width:20px;height:20px;flex:none}
+.hmini{width:1.15em;height:1em;vertical-align:-.15em}
+.hearts{flex-direction:column;align-items:center;gap:1px}
+.hearts .hrow{display:flex;gap:6px}
+.hearts .hlbl{font-size:12px;color:#7A6A4F;white-space:nowrap}
+.mission .best i{font-style:normal;opacity:.75;font-size:.85em}
+.cheer .pts{display:flex;align-items:baseline;justify-content:center;gap:2px;line-height:1.1}
+.cheer .pts .lbl{font-size:15px;color:var(--muted);margin-right:8px;align-self:center}
+.cheer .pts .of{font-size:20px;color:var(--muted)}
+/* 선물 게이지 */
+.ggauge{margin:8px 0 2px}
+.gcells{display:flex;align-items:center;gap:4px}
+.gcells i{flex:1;height:16px;border-radius:6px;background:#F1ECE4;border:2px solid #E2D9C8;position:relative;overflow:hidden}
+.gcells i.on{background:linear-gradient(180deg,#FFD84D,#FFB020);border-color:#E59A0B}
+.gcells i.part{background:linear-gradient(90deg,#FFD84D var(--f),#F1ECE4 var(--f));border-color:#E59A0B}
+.gcells .gend{flex:none;width:34px;height:34px;margin-left:2px}
+.gcells .gend .ic,.gcells .gend svg{width:34px;height:34px}
+.gtxt{font-size:14px;color:#5A4A2E;margin-top:4px;text-align:left}
+.gtxt b{color:#C2410C}
+.gtxt small{color:var(--muted)}
+.ggauge.sm .gcells i{height:11px;border-width:1.5px;border-radius:4px}
+.ggauge.sm .gcells .gend,.ggauge.sm .gcells .gend .ic,.ggauge.sm .gcells .gend svg{width:24px;height:24px}
+.ggauge.sm .gtxt{font-size:13px}
+.ggauge .gtxt .ic{width:16px;height:16px;vertical-align:-3px}
+.btrack{text-align:left;background:#FFFBEF;border:2px dashed #F2D28A;border-radius:18px;padding:10px 14px;margin:10px 0 14px}
+.bt-head{font-size:16px;color:#25346E}
+.bt-head b{color:#C2410C}
+.bt-head .ic{width:22px;height:22px;vertical-align:-5px}
+.bt-parts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.bt-parts span{font-size:14px;background:#fff;border:2px solid #E2D9C8;border-radius:99px;padding:2px 10px;color:#8A7A5E}
+.bt-parts span.ok{border-color:#38C47E;background:#EFFFF5;color:#1F7A4A}
+.bt-parts span .ic{width:15px;height:15px;vertical-align:-2px}
+.bt-parts small{opacity:.8}
+.giftpanel{max-width:760px;margin:0 auto 12px}
+.giftpanel .gp-title{font-size:18px;color:#25346E;margin:0 0 2px;display:flex;align-items:center;gap:6px}
+.giftpanel .gp-title small{font-size:13px;color:var(--muted)}
+.giftpanel .gp-title .ic{width:26px;height:26px}
+.giftpanel .btrack{margin-top:4px}
+.mykk .ggauge{margin:2px 0 0}
+.rnext .ggauge{margin:0}
+@media (max-width:640px){.rulebar{font-size:12.5px;padding:4px 8px}.hearts .hrow{gap:3px}.hearts .hlbl{font-size:10.5px}.gcells{gap:3px}.gcells i{height:13px}.gtxt{font-size:13px}.bt-parts span{font-size:13px}}
+
+.hearts .hlbl{display:block;line-height:1.1;margin-top:1px}
+.bgtop .hearts{flex:none;align-self:center}
 
 
 /* 체험판 : 학원 간판 노랑 배경 */
@@ -10346,17 +10408,20 @@ const missionsFor=id=>MISSIONS.filter(m=>m.id!=="sound"||hasSoundSet(id));
 const circled=n=>"①②③④⑤⑥⑦⑧⑨"[n-1]||String(n);
 
 /* 등급 */
-const RANKS=[{min:0,name:"새싹",ic:"sprout"},{min:500,name:"꽃",ic:"flower"},{min:1500,name:"나무",ic:"tree"},{min:3000,name:"챔피언",ic:"crown"}];
+const RANKS=[{min:0,name:"새싹",ic:"sprout"},{min:1000,name:"꽃",ic:"flower"},{min:3000,name:"나무",ic:"tree"},{min:6000,name:"챔피언",ic:"crown"}];
 function rankOf(t){ let r=RANKS[0], i=0; RANKS.forEach((x,j)=>{ if(t>=x.min){r=x;i=j;} }); const next=RANKS[i+1];
-  const lvl = i===RANKS.length-1 ? 1+Math.floor((t-r.min)/2000) : 0;
-  const lo = next? r.min : r.min+(lvl-1)*2000, hi = next? next.min : lo+2000;
+  const lvl = i===RANKS.length-1 ? 1+Math.floor((t-r.min)/3000) : 0;
+  const lo = next? r.min : r.min+(lvl-1)*3000, hi = next? next.min : lo+3000;
   return {...r, name: lvl>1? `${r.name} Lv.${lvl}` : r.name, next, pct: Math.min(100,Math.round((t-lo)/(hi-lo)*100)), toNext: hi-t}; }
 
 /* ---------- 저장 ---------- */
 let USER=null;
 let SAVE={best:{}, done:{}, server:0};
 const storeKey=()=> USER && !USER.guest ? `kelly_phonics_u_${USER.cls}_${USER.name}` : "kelly_phonics_trial";
-function loadSave(){ SAVE={best:{},done:{},server:0}; try{ const s=JSON.parse(localStorage.getItem(storeKey())); if(s) SAVE=Object.assign(SAVE,s); }catch(e){} refreshTop(); }
+/* 활동 하나의 점수는 100점이 만점이에요 (예전 기록이 100을 넘으면 100으로 맞춰요) */
+const clamp100=v=>Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+function loadSave(){ SAVE={best:{},done:{},server:0}; try{ const s=JSON.parse(localStorage.getItem(storeKey())); if(s) SAVE=Object.assign(SAVE,s); }catch(e){}
+  SAVE.best=SAVE.best||{}; Object.keys(SAVE.best).forEach(k=>SAVE.best[k]=clamp100(SAVE.best[k])); refreshTop(); }
 function persist(){ try{ localStorage.setItem(storeKey(),JSON.stringify(SAVE)); }catch(e){} }
 const totalPts=()=> Math.max(Object.values(SAVE.best).reduce((a,b)=>a+b,0), SAVE.server||0);
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -10369,8 +10434,8 @@ function setQueue(q){ try{ localStorage.setItem(QUEUE_KEY,JSON.stringify(q)); }c
 function applyServer(res){
   SAVE.done={}; SAVE.best={};
   Object.keys(res.done||{}).forEach(k=>SAVE.done[k]=true);
-  Object.entries(res.best||{}).forEach(([k,v])=>SAVE.best[k]=Number(v)||0);
-  getQueue().forEach(it=>{ if(it.key&&it.name===(USER&&USER.name)){ SAVE.done[it.key]=true; SAVE.best[it.key]=Math.max(SAVE.best[it.key]||0,Number(it.stars)||0); } });
+  Object.entries(res.best||{}).forEach(([k,v])=>SAVE.best[k]=clamp100(v));
+  getQueue().forEach(it=>{ if(it.key&&it.name===(USER&&USER.name)){ SAVE.done[it.key]=true; SAVE.best[it.key]=Math.max(SAVE.best[it.key]||0,clamp100(it.stars)); } });
   persist(); refreshTop();
 }
 /* 로그인한 채로 다시 열었을 때 : 클래스와 진도를 조용히 새로 받아요 */
@@ -10436,13 +10501,15 @@ function loadVoices(){
   koVoice = byName(PREFERRED.ko) || ko[0] || null;
 }
 if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
-const sayText=t=>String(t).replace(/(^|[^A-Za-z'])[Aa](?=$|[^A-Za-z'])/g,"$1uh");
+const noTilde=t=>String(t).replace(/[~〜∼～˜⁓∽]+/g," ").replace(/\s{2,}/g," ").trim();   // 물결표(~)는 어떤 말이든 소리내어 읽지 않아요
+const sayText=t=>noTilde(t).replace(/(^|[^A-Za-z'])[Aa](?=$|[^A-Za-z'])/g,"$1uh");
 function speak(text,opt={}){
   if(!soundOn||!("speechSynthesis" in window)){ opt.onend&&later(opt.onend,600); return; }
   if(!enF||(!koVoice&&opt.lang==="ko")) loadVoices();
   speechSynthesis.cancel();
   const ko=opt.lang==="ko";
-  if(!ko&&!opt.raw) text=sayText(text); else text=String(text).replace(/[~〜∼]/g,"").trim();   // 한국어: 물결표(~)는 읽지 않아요
+  if(!ko&&!opt.raw) text=sayText(text); else text=noTilde(text);   // 어떤 경로든 물결표(~)는 읽지 않아요
+  if(!text){ opt.onend&&later(opt.onend,300); return; }
   const u=new SpeechSynthesisUtterance(text);
   u.lang= ko ? "ko-KR" : "en-US";
   if(ko){ if(koVoice) u.voice=koVoice; u.rate=opt.rate||1; u.pitch=1; }
@@ -10503,13 +10570,58 @@ function kkShow({img="good",say="",mode="grow",ms=1700,fx="heart"}={}){
 /* 말풍선 달린 켈리콩 (화면 안에 고정) */
 const kkTalk=(img,say,cls="")=>`<div class="kktalk ${cls}"><div class="kkbub">${say}</div>${KK(img)}</div>`;
 function tip(html,ms=1900){ const t=document.getElementById("tip"); t.innerHTML=html; t.classList.remove("hidden"); clearTimeout(tip._t); tip._t=setTimeout(()=>t.classList.add("hidden"),ms); }
-function colorWord(w,vowel){ return [...w.en].map(c=>c===" "?"&nbsp;":(w.p&&c===vowel?`<span class="vowel">${c}</span>`:`<span>${c}</span>`)).join(""); }
+/* 뜻에서 ( ) 안 설명을 빼고 짧게 (풍선·문제 카드용) */
+const shortKo=k=>{ const raw=String(k||""); let t=raw.replace(/\s*[\(（][^\)）]*[\)）]/g,"").replace(/\s{2,}/g," ").trim();
+  const m=t.match(/^\s*1[\.\)]\s*(.+?)\s*2[\.\)]/); if(m) t=m[1].trim();                       // "1. 가져오다 2. …" → 첫 뜻만
+  if(t.length>9){ const f=t.split(/\s*[,;/·、]\s*/)[0].trim(); if(f.replace(/[~\s]/g,"").length>=2) t=f; }  // 길면 첫 뜻만
+  return t||raw; };
+/* 🔴 빨간 모음 : 이 시리즈의 책에서만 보여요 (나머지 책은 전부 검은 글씨) */
+const VOWEL_SERIES=["Now I'm Reading 1","Now I'm Reading 2","Clifford 1","ORT Starter"];
+function vowelOn(){ try{ return VOWEL_SERIES.indexOf(BOOK_SETS[curSetId].series)>=0; }catch(e){ return false; } }
+function colorWord(w,vowel){ const on=vowelOn();
+  return [...w.en].map(c=>c===" "?"&nbsp;":(on&&w.p&&c===vowel?`<span class="vowel">${c}</span>`:`<span>${c}</span>`)).join(""); }
+
+/* ✂ 한 줄 맞춤 : 영어 단어·표현은 절대 두 줄로 꺾이지 않아요. 칸보다 길면 글씨 크기를 줄여서 한 줄에 넣어요.
+   (한글 뜻은 최대 2줄까지, 그래도 넘치면 글씨를 줄여요) */
+const FIT1_SEL=".face .word,.opt .en,.opt .fen,.tword,.tko b,.bprompt b.en,.hintline,.sndword .wbig,.balloon2 b.en";
+const FITN_SEL=".face .ko,.opt .fko,.tko span,.spell-top .ko,.sndword .ko,.bprompt b:not(.en),.balloon2 b.ko";
+function fitBase(el){ if(el._fs0===undefined) el._fs0=el.style.fontSize||""; el.style.fontSize=el._fs0; return parseFloat(getComputedStyle(el).fontSize)||16; }
+function fitAvail(el){ const par=el.parentElement; if(!par) return 0; const cs=getComputedStyle(par);
+  let a=par.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+  if(par.classList.contains("balloon2")) a=par.clientWidth*.8;
+  else if(par.classList.contains("bprompt")) [...par.children].forEach(c=>{ if(c!==el) a-=c.offsetWidth+10; });
+  return a; }
+function fit1(el){ const fs0=fitBase(el); el.style.whiteSpace="nowrap";
+  const a=fitAvail(el), w=Math.max(el.offsetWidth,el.scrollWidth); if(a<=20||!w||w<=a) return;
+  el.style.fontSize=Math.max(11,Math.floor(fs0*a/w*.98))+"px"; }
+function fitN(el,n){ let fs=fitBase(el); const cs=getComputedStyle(el), lhr=((parseFloat(cs.lineHeight)||fs*1.2)/fs), min=Math.max(10,fs*.45);
+  while(fs>min && (el.offsetHeight>fs*lhr*n*1.12 || el.scrollWidth>el.clientWidth+1)){ fs-=1; el.style.fontSize=fs+"px"; } }
+function fitAll(){ try{
+  document.querySelectorAll(FIT1_SEL).forEach(el=>{ if(el.offsetParent) fit1(el); });
+  document.querySelectorAll(FITN_SEL).forEach(el=>{ if(el.offsetParent) fitN(el,2); });
+}catch(e){} }
+new MutationObserver(fitAll).observe(document.body,{childList:true,subtree:true,characterData:true});
+window.addEventListener("resize",fitAll);
+if(document.fonts){ document.fonts.ready.then(fitAll); document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",fitAll); }
 
 /* =========================================================
    ⭐ 점수 · 연속 정답 · 응원
    ========================================================= */
-let GAME={pts:0, streak:0, hud:null};
-function hudDraw(){ if(!GAME.hud) return; GAME.hud.innerHTML=`${ICON("star")}<b>${GAME.pts}</b>${GAME.streak>=2?`<span class="streak">${ICON("fire")}${GAME.streak}</span>`:""}`; }
+/* 점수 규칙 : 모든 활동은 100점 만점!  문제 하나의 점수 = 100 ÷ 문제 수
+   · 한 번에 맞히면 그 문제 점수를 전부, 틀렸다가 맞히거나 힌트를 쓰면 절반, 못 맞히면 0점
+   · 연속 정답·속도·황금 풍선은 점수에 영향이 없어요 (연속 정답은 응원만!) */
+const HEART_MINI=`<svg class="hmini" viewBox="0 0 40 36"><path d="M20 34 C-6 16 2 -4 20 8 C38 -4 46 16 20 34Z" fill="#E5484D" stroke="#9B1C1C" stroke-width="3"/></svg>`;
+let GAME={pts:0, raw:0, N:1, streak:0, hud:null};
+const perOf=n=>{ const v=Math.round(100/Math.max(1,n)*10)/10; return Number.isInteger(v)?v:v.toFixed(1); };
+function hudDraw(){ if(!GAME.hud) return; GAME.hud.innerHTML=`${ICON("star")}<b>${GAME.pts}</b><small>/100</small>${GAME.streak>=2?`<span class="streak">${ICON("fire")}${GAME.streak}</span>`:""}`; }
+function ruleSet(html){ const r=document.getElementById("rule"); if(r) r.innerHTML= html? `${ICON("bulb")}<span>${html}</span>` : ""; }
+function scoreSetup(n,rule){ GAME.N=Math.max(1,n); GAME.raw=0; GAME.pts=0; hudDraw(); ruleSet(rule); }
+/* 문제 하나를 끝냈을 때 : frac = 1(한 번에) / .5(실수·힌트) / 0 */
+function award(frac,extra,quiet){ const before=GAME.pts, share=frac*100/GAME.N;
+  GAME.raw=Math.min(100,GAME.raw+share); GAME.pts=Math.min(100,Math.round(GAME.raw)); hudDraw();
+  if(!share) return 0;
+  if(GAME.hud){ GAME.hud.classList.remove("bump"); void GAME.hud.offsetWidth; GAME.hud.classList.add("bump"); }
+  if(!quiet) bigPts(Math.round(share*10)/10,extra); return share; }
 function addPts(n,extra,quiet){ GAME.pts=Math.max(0,GAME.pts+n); hudDraw(); if(!n) return;
   if(GAME.hud){ GAME.hud.classList.remove("bump"); void GAME.hud.offsetWidth; GAME.hud.classList.add("bump"); }
   if(!quiet) bigPts(n,extra); }
@@ -10525,24 +10637,41 @@ function cheer(ok){
     kkShow({img:k[0],say:k[1],mode:"grow",fx:big?"star":"heart",ms:1500}); }
   else { const k=pickOne(KK_BAD); kkShow({img:k[0],say:k[1],mode:"pop",fx:null,ms:1700}); }
 }
-/* 맞힘/틀림 공통 : firstTry 일 때 +10, 3연속부터 +5 보너스 */
-function right(firstTry=true, base=10){
-  if(firstTry){ GAME.streak++; addPts(base + (GAME.streak>=3?5:0), GAME.streak>=3?`${ICON("fire")} ${GAME.streak}연속!`:""); if(GAME.streak>=3){ beep("combo"); } else beep("good"); }
-  else { GAME.streak=0; hudDraw(); beep("good"); }
+/* 맞힘/틀림 공통 : 한 번에 맞히면 1문제 점수 전부, 틀렸다가 맞히면 절반 */
+function right(firstTry=true){
+  if(firstTry){ GAME.streak++; award(1,GAME.streak>=3?`${ICON("fire")} ${GAME.streak}연속!`:""); beep(GAME.streak>=3?"combo":"good"); }
+  else { GAME.streak=0; award(.5,"다시 맞혔어요"); beep("good"); }
   cheer(true);
 }
 function wrong(word){ GAME.streak=0; hudDraw(); if(word) noteWrong(word); beep("bad"); cheer(false); }
 
+/* ---------- 🎁 선물 게이지 : 책 10권 = 선물 상자 1개 ---------- */
+const BOOK_PART_NAME={quiz:"TEST",recread:"복습 녹음",spell:"철자 블록"};
+const bookParts=(setId,bi)=>BOOK_DONE_KEYS.filter(k=>SAVE.done[`${setId}-${bi}-${k}`]).length;
+/* frac : 지금 하고 있는 책이 얼마나 끝났는지 (0~1) → 다음 칸이 그만큼 채워져요 */
+function giftGauge(frac=0,small=false){
+  const n=booksDone(), c=n%10, left=10-c;
+  const cells=Array.from({length:10},(_,i)=>`<i class="${i<c?"on":(i===c&&frac>0?"part":"")}"${i===c&&frac>0?` style="--f:${Math.round(frac*100)}%"`:""}></i>`).join("");
+  return `<div class="ggauge ${small?"sm":""}"><div class="gcells">${cells}<span class="gend">${ICON("gift")}</span></div>
+    <div class="gtxt">${ICON("book")} 책 <b>${n}권</b> 완료 · 선물 상자까지 <b>${left}권</b>${frac>0&&!small?` <small>(이 책을 끝내면 ${left===1?"선물 상자 도착!":"한 칸 채워져요"})</small>`:""}</div></div>`; }
+/* 책 1권 완료 = TEST + 복습 녹음 + 철자 블록 3개 */
+function bookTrack(setId,bi,withGauge=true){
+  const n=bookParts(setId,bi), full=n===BOOK_DONE_KEYS.length;
+  const chips=BOOK_DONE_KEYS.map(k=>{ const ok=!!SAVE.done[`${setId}-${bi}-${k}`], b=SAVE.best[`${setId}-${bi}-${k}`]; return `<span class="${ok?"ok":""}">${ok?ICON("check"):"○"} ${BOOK_PART_NAME[k]}${ok&&b!=null?` <small>${b}점</small>`:""}</span>`; }).join("");
+  return `<div class="btrack"><div class="bt-head">${full?`${ICON("medal")} 이 책 완료!`:`${ICON("book")} 이 책 완료까지 <b>${BOOK_DONE_KEYS.length-n}개</b> 남았어요`}</div><div class="bt-parts">${chips}</div>${withGauge?giftGauge(full?0:n/BOOK_DONE_KEYS.length):""}</div>`; }
+
 /* ---------- 축하 ---------- */
 const KK_CELE={good:["good","최고야!<br>정말 잘했어!"],testq:["thanks","잘했어!<br>조금만 더 하면 만점!"],talk:["oh","괜찮아!<br>다시 하면 더 잘할 수 있어!"],
   nohw:["nohw","숙제 끝!<br>오늘은 푹 쉬어!"],thanks:["thanks","숙제 하나 끝!<br>고마워!"],read:["read","책 읽기 최고!"],flag:["nohw","미션 성공!"]};
-function celebrate(title,pts,onClose,improved,kname="good"){
+function celebrate(title,pts,onClose,improved,kname="good",ctx={}){
   beep("win"); confetti(); speak(PRAISE[Math.floor(Math.random()*PRAISE.length)]);
-  const t=totalPts(), r=rankOf(t);
+  const t=totalPts(), r=rankOf(t), gain=Math.max(0,pts-(ctx.prev||0)), best=ctx.best==null?pts:ctx.best;
   const ov=$(`<div class="overlay"><div class="cheer"><div class="tro kkcele">${(()=>{ const c=KK_CELE[kname]||KK_CELE.good; return `<div class="kkbub big">${c[1]}</div>${KK(c[0])}`; })()}</div><h2>${esc(title)}</h2>
-    <div class="pts">+${pts}점</div><div class="tot">${improved?"새 최고 기록!":"이 활동의 최고 점수만 총점에 들어가요"} · 총점 <b>${t.toLocaleString()}</b></div>
-    <div class="rank">${ICON(r.ic)} <b>${r.name}</b> ${r.next?`· 다음 '${r.next.name}'까지 ${r.toNext}점`:""}</div><div class="rbar"><i style="width:0"></i></div>
-    <button class="big green">다음으로 ${ICON("right")}</button></div></div>`);
+     <div class="pts"><small class="lbl">이번 점수</small>${pts}<small class="of"> / 100점</small></div>
+     <div class="tot">${improved?`새 최고 기록! 총점에 <b>+${gain}</b>점`:`이 활동 내 최고 <b>${best}</b>점 (최고 점수만 총점에 들어가요)`} · 총점 <b>${t.toLocaleString()}</b></div>
+     <div class="rank">${ICON(r.ic)} <b>${r.name}</b> ${r.next?`· 다음 '${r.next.name}'까지 ${r.toNext.toLocaleString()}점`:""}</div><div class="rbar"><i style="width:0"></i></div>
+     ${ctx.setId!=null?bookTrack(ctx.setId,ctx.bi):""}
+     <button class="big green">다음으로 ${ICON("right")}</button></div></div>`);
   ov.querySelector("button").onclick=()=>{ ov.remove(); onClose&&onClose(); };
   document.body.appendChild(ov); setTimeout(()=>{ const i=ov.querySelector(".rbar>i"); if(i) i.style.width=r.pct+"%"; },60);
 }
@@ -10585,7 +10714,7 @@ async function showLogin(){
       if(!pwEl.value) return fail("선생님 비밀번호를 써 주세요");
       busy=true; m.style.color="var(--muted)"; m.innerHTML=`${ICON("loading")} 확인 중...`;
       try{ const res=await api({action:"dashboard",pw:pwEl.value}); busy=false;
-        if(res.ok){ TEACHER={pw:pwEl.value,data:res}; try{ sessionStorage.setItem(TEACHER_KEY,pwEl.value); }catch(e){} return showHomework(); } return fail("선생님 비밀번호가 맞지 않아요"); }
+        if(res.ok){ TEACHER={pw:pwEl.value,data:normDash(res)}; try{ sessionStorage.setItem(TEACHER_KEY,pwEl.value); }catch(e){} return showHomework(); } return fail("선생님 비밀번호가 맞지 않아요"); }
       catch(e){ busy=false; return fail(`${ICON("wifi")} 시트에 연결하지 못했어요`); } }
     if(!/^(kelly)?\d{4}$/.test(id)) return fail("아이디를 다시 확인해 주세요 (예: kelly1234)");
     if(!pw) return fail("비밀번호를 써 주세요");
@@ -10622,7 +10751,7 @@ function showHome(){
     <h1>${ICON("shelf")} 오늘 읽을 책 번호는?</h1><p class="sub">책 뒤에 있는 번호를 눌러 주세요 (예: 2214)</p>
     <div class="search-box"><div class="display en" id="disp"><span class="ph">번호 입력</span></div><div class="keypad" id="pad"></div><div class="msg" id="msg"></div></div>
     <div class="shelf" id="shelf"></div>
-    <button class="mykk" id="mykk"><div class="mykkav">${kkAvatar()}</div><div><b>나만의 켈리콩</b><span>책 ${booksDone()}권 완료 · 다음 선물까지 ${10-booksDone()%10}권</span><div class="rbar"><i style="width:${booksDone()%10*10}%"></i></div></div>${giftsLeft()>0?`<i class="newgift">${ICON("gift")} ${giftsLeft()}</i>`:""}</button></section>`);
+    <button class="mykk" id="mykk"><div class="mykkav">${kkAvatar()}</div><div><b>나만의 켈리콩</b><span>책 1권 = TEST + 숙제 2개 · 10권이면 선물 상자!</span>${giftGauge(0,true)}</div>${giftsLeft()>0?`<i class="newgift">${ICON("gift")} ${giftsLeft()}</i>`:""}</button></section>`);
   app.appendChild(el);
   el.querySelector("#mykk").onclick=showRoom;
   const disp=el.querySelector("#disp"), msg=el.querySelector("#msg"), pad=el.querySelector("#pad");
@@ -10667,6 +10796,7 @@ function openSet(id,bookIdx){
   document.getElementById("brand").textContent=`K${id} · ${set.series}`;
   app.innerHTML="";
   const el=$(`<section><div class="booktabs" id="tabs"></div>
+    <div class="giftpanel" id="gp"></div>
     <div class="zone"><div class="zone-head"><h2>${ICON("school")} 학원에서 해요</h2><span class="cnt" id="cc"></span></div><div class="missions" id="msC"></div></div>
     <div class="zone"><div class="zone-head"><h2>${ICON("home")} 숙제</h2><span class="cnt" id="hc"></span></div><div class="missions" id="msH"></div></div>
     <div class="plan">${ICON("clock")}<div><b>90분 수업 순서</b> : ${(()=>{ const seq=(hasSoundSet(id)?"(선택) 소리 연습 → ":"")+"단어 암기 → 풍선 → 스펠 학습 → TEST"; return set.books.length>1?`1권 (${seq}) → 2권 (같은 순서)`:seq; })()}<br>
@@ -10676,6 +10806,7 @@ function openSet(id,bookIdx){
   set.books.forEach((b,i)=>{ const n=MS.filter(m=>SAVE.done[`${id}-${i}-${m.id}`]).length;
     const t=$(`<button class="booktab ${i===curBook?'on':''}"><div class="cv">${PIC(b.cover)}</div><span class="en">${b.title}</span><div class="snd">${b.soundName} · ${ICON("check")} ${n}/${MS.length}</div>${BOOK_DONE_KEYS.every(k=>SAVE.done[`${id}-${i}-${k}`])?`<span class="bookstamp">${ICON("medal")} 책 완료</span>`:""}</button>`);
     t.onclick=()=>{ openSet(id,i); speak(b.title); }; tabs.appendChild(t); });
+  el.querySelector("#gp").innerHTML=`<div class="gp-title">${ICON("gift")} 켈리콩 선물 게이지 <small>(활동마다 100점 만점!)</small></div>${bookTrack(id,curBook)}`;
   const isDone=m=>!!SAVE.done[`${id}-${curBook}-${m.id}`];
   const cls=MS.filter(m=>m.group==="class"), home=MS.filter(m=>m.group==="home");
   const left=cls.filter(m=>m.req&&!isDone(m));
@@ -10684,7 +10815,7 @@ function openSet(id,bookIdx){
     const ready=m.test&&!locked&&!done;
     const b=$(`<button class="mission ${done?'is-done':''} ${locked?'locked':''} ${ready?'ready':''}" style="background:${m.color}"><span class="num">${i+1}</span>
       ${done?`<span class="donebig">${ICON("check")}</span>`:''}${locked?`<span class="lockbig">${ICON("lock")}</span>`:''}
-      ${m.challenge?`<span class="chal">${ICON("crown")}<b>실력자 코스</b></span>`:""}${m.opt&&!done?`<span class="opttag">${ICON("star")} 선택</span>`:""}<span class="mi">${ICON(m.ic)}</span>${m.name}<small>${locked?`${REQ_LABEL}를 끝내면 TEST가 열려요`:ready?`준비 완료! 도전!`:m.challenge&&!done?`자신 있는 사람만 도전!`:m.desc}</small>${m.opt&&!done?`<span class="optnote">안 해도 TEST 볼 수 있어요</span>`:""}${ready?`<span class="readytag">GO!</span>`:''}${done?`<span class="donetag">완료!</span>`:''}${best?`<span class="best">최고 ${best}점</span>`:''}</button>`);
+      ${m.challenge?`<span class="chal">${ICON("crown")}<b>실력자 코스</b></span>`:""}${m.opt&&!done?`<span class="opttag">${ICON("star")} 선택</span>`:""}<span class="mi">${ICON(m.ic)}</span>${m.name}<small>${locked?`${REQ_LABEL}를 끝내면 TEST가 열려요`:ready?`준비 완료! 도전!`:m.challenge&&!done?`자신 있는 사람만 도전!`:m.desc}</small>${m.opt&&!done?`<span class="optnote">안 해도 TEST 볼 수 있어요</span>`:""}${ready?`<span class="readytag">GO!</span>`:''}${done?`<span class="donetag">완료!</span>`:''}${best?`<span class="best">최고 ${best}<i>/100</i></span>`:''}</button>`);
     b.onclick=()=>{ if(locked){ beep("bad"); kkShow({img:"must",say:`앞에 것부터 하자!<br><small>${left.map(x=>x.name).join(" · ")}</small>`,mode:"pop",fx:null,ms:2400}); speak("앞에 것부터 하자!",{lang:"ko"}); b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); return; } startMission(m.id); };
     box.appendChild(b);
   };
@@ -10713,10 +10844,10 @@ let CUR={start:Date.now(),wrong:new Set()};
 function noteWrong(w){ CUR.wrong.add(w); }
 function frame(title,icon){
   clearTimers(); speechSynthesis.cancel(); stopMic();
-  CUR={start:Date.now(),wrong:new Set()}; GAME={pts:0,streak:0,hud:null};
+  CUR={start:Date.now(),wrong:new Set()}; GAME={pts:0,raw:0,N:1,streak:0,hud:null};
   app.innerHTML="";
   const el=$(`<section><div class="act-head"><button class="iconbtn" id="back">${ICON("left")}<span class="lbl">미션</span></button><h2>${ICON(icon)}<span>${esc(title)}</span></h2><div class="hud" id="hud"></div></div>
-    <div class="progress"><div></div><span></span></div><div class="body"></div></section>`);
+    <div class="progress"><div></div><span></span></div><div class="rulebar" id="rule"></div><div class="body"></div></section>`);
   el.querySelector("#back").onclick=()=>openSet(curSetId);
   app.appendChild(el);
   GAME.hud=el.querySelector("#hud"); hudDraw();
@@ -10725,6 +10856,7 @@ function frame(title,icon){
 function book(){ return BOOK_SETS[curSetId].books[curBook]; }
 function bookWords(){ const b=book(); return b.words.map(w=>Object.assign({vowel:b.vowel},w)); }
 function finish(key,title,pts,score=null,total=null){
+  pts=clamp100(pts);
   const booksBefore=booksDone();
   SAVE.done[key]=true;
   const prev=SAVE.best[key]||0, improved=pts>prev; if(improved) SAVE.best[key]=pts; persist(); refreshTop();
@@ -10743,7 +10875,7 @@ function finish(key,title,pts,score=null,total=null){
   const ready= m.req && reqAll && !SAVE.done[`${setId}-${bi}-quiz`];
   if(ready) kname="flag";
   const bookUp=booksDone()>booksBefore;
-  celebrate(title,pts,()=>{ openSet(curSetId); if(ready) testReady(); else if(bookUp) bookDoneEvent(); },improved,kname);
+  celebrate(title,pts,()=>{ openSet(curSetId); if(ready) testReady(); else if(bookUp) bookDoneEvent(); },improved,kname,{prev,best:SAVE.best[key],setId,bi});
 }
 function testReady(){
   beep("combo"); confetti(); speak("시험 준비 완료!",{lang:"ko"});
@@ -10872,9 +11004,10 @@ function stopRecMic(){ try{ REC_MIC&&REC_MIC.getTracks().forEach(t=>t.stop()); }
 function playUrl(url,onend){ try{ speechSynthesis.cancel(); const a=new Audio(url); a.onended=()=>onend&&onend(); a.play().catch(()=>onend&&onend()); }catch(e){ onend&&onend(); } }
 function gSound(title,key,ic){
   const {body,setProg}=frame(title,ic), b=book(), G=SOUND_GUIDE[b.sound];
-  if(!G){ body.innerHTML=`<p class="sub">이 책은 소리 연습이 없어요</p>`; later(()=>finish(key,title,3),800); return; }
+  if(!G){ body.innerHTML=`<p class="sub">이 책은 소리 연습이 없어요</p>`; GAME.pts=100; later(()=>finish(key,title,100),800); return; }
   const v=b.vowel, long=b.sound.startsWith("long"), words=b.words.filter(w=>markSound(w.en,b.sound).has).slice(0,5), list=words.length?words:b.words.slice(0,5);
   const otherKey=(long?"short-":"short-")+G.vs, O2=SOUND_GUIDE[otherKey];
+  scoreSetup(list.length,`단어 ${list.length}개를 따라 해요 · 한 개에 ${perOf(list.length)}점 · 끝까지 하면 100점!`);
   let reps=0, cam=null;
   const stopCam=()=>{ try{ cam&&cam.getTracks().forEach(t=>t.stop()); }catch(e){} cam=null; stopRecMic(); };
   gSound._stop=stopCam;
@@ -10929,7 +11062,7 @@ function gSound(title,key,ic){
         if(url){ wUrl=url; body.querySelector("#my2").classList.remove("hidden"); body.querySelector("#cmp2").classList.remove("hidden"); playUrl(wUrl); } },1300); };
     body.querySelector("#my2").onclick=()=>wUrl&&playUrl(wUrl);
     body.querySelector("#cmp2").onclick=()=>wUrl&&playUrl(wUrl,()=>later(()=>play(),300));
-    const next=()=>{ turnPage(body.querySelector("#swp"),1); beep("good"); GAME.pts+=1; hudDraw(); step++; if(step>=list.length){ setProg(1,"완료!"); finish(key,title,3); } else word(); };
+    const next=()=>{ turnPage(body.querySelector("#swp"),1); beep("good"); award(1,"",true); step++; if(step>=list.length){ setProg(1,"완료!"); GAME.pts=100; finish(key,title,100); } else word(); };
     body.querySelector("#ok").onclick=next;
     onSwipe(body.querySelector("#swp"),next,()=>{ if(step>0){ turnPage(body.querySelector("#swp"),-1); step--; word(); } });
     later(()=>play(),400);
@@ -10943,6 +11076,7 @@ function gSound(title,key,ic){
 function gFlash(title,key,ic){
   const {body,setProg}=frame(title,ic);
   const ws=bookWords(); let i=0; const seen=new Set(); let run=0;
+  scoreSetup(ws.length,`단어 카드 ${ws.length}장 · 한 장을 볼 때마다 ${perOf(ws.length)}점 · 다 보면 100점!`);
   const skey=`${curSetId}-${curBook}`; SAVE.stars=SAVE.stars||{}; const starred=()=>new Set(SAVE.stars[skey]||[]);
   let starOnly=false, L=ws;
   body.innerHTML=`<div class="sfilter"><button id="fa" class="on">${ICON("book")} 전체 단어</button><button id="fs">${STAR(true)} 별표 단어만 <b id="sc"></b></button></div>
@@ -10962,7 +11096,7 @@ function gFlash(title,key,ic){
   function show(){
     if(!L.length) return; if(i>=L.length) i=0;
     const w=L[i]; run++; fc.classList.remove("flipped");
-    if(!seen.has(w.en)){ seen.add(w.en); addPts(5,"",true); }
+    if(!seen.has(w.en)){ seen.add(w.en); award(1,"",true); }
     fc.querySelector(".front .pv").innerHTML=PIC(w.en); fc.querySelector(".back .pv").innerHTML=PIC(w.en);
     fc.querySelector(".front .word").innerHTML=colorWord(w,w.vowel);
     fc.querySelector(".back .ko").textContent=w.ko; fc.querySelector(".back .hint").textContent=w.note||"";
@@ -11005,7 +11139,7 @@ function gFlash(title,key,ic){
    ========================================================= */
 function gListen(title,key,ic){
   const {body,setProg}=frame(title,ic);
-  const pool=bookWords(), targets=shuffle(pool); let r=0, score=0;
+  const pool=bookWords(), targets=shuffle(pool); let r=0, score=0; scoreSetup(targets.length);
   function round(){
     if(r>=targets.length) return finish(key,`${targets.length}문제 중 ${score}개 한 번에!`,GAME.pts,score,targets.length);
     setProg(r/targets.length,`남은 문제 ${targets.length-r}`);
@@ -11027,12 +11161,12 @@ function gListen(title,key,ic){
 /* =========================================================
    ③ 스펠 학습 : 회색 글자를 보고 키보드로 따라 치기 (시간 제한)
    ========================================================= */
-const TSPEEDS={slow:{name:"느긋하게",ic:"turtle",base:3.5,per:1.6,mult:1,  tip:"천천히 연습"},
-               normal:{name:"보통",ic:"rabbit",base:2.5,per:1.1,mult:1.5,tip:"점수 1.5배"},
-               fast:{name:"번개",ic:"rocket",base:1.8,per:.75,mult:2,tip:"점수 2배!"}};
+const TSPEEDS={slow:{name:"느긋하게",ic:"turtle",base:3.5,per:1.6,mult:1,  tip:"시간이 넉넉해요"},
+               normal:{name:"보통",ic:"rabbit",base:2.5,per:1.1,mult:1.5,tip:"기본 속도"},
+               fast:{name:"번개",ic:"rocket",base:1.8,per:.75,mult:2,tip:"시간이 짧아요 (점수는 같아요)"}};
 function gTypePick(title,key,ic){
   const {body,setProg}=frame(title,ic); setProg(0,"속도를 골라요");
-  body.innerHTML=`<div class="typeintro">${kkTalk("testq","보고 빨리 따라 쳐 봐!<br>빠를수록 점수가 커져!")}</div>
+  body.innerHTML=`<div class="typeintro">${kkTalk("testq","보고 그대로 따라 쳐 봐!<br>실수 없이 치면 만점!")}</div>
     <p class="sub" style="font-size:22px">어떤 속도로 할까요?</p>
     <div class="speedpick">${Object.entries(TSPEEDS).map(([k,v])=>`<button data-k="${k}">${ICON(v.ic)}${v.name}<small>${v.tip}</small></button>`).join("")}</div>`;
   body.querySelectorAll(".speedpick button").forEach(b=>b.onclick=()=>gType(title,key,ic,b.dataset.k));
@@ -11040,6 +11174,7 @@ function gTypePick(title,key,ic){
 function gType(title,key,ic,sk){
   const {body,setProg}=frame(title,ic); const sp=TSPEEDS[sk];
   const ws=shuffle(bookWords()); let r=0, okN=0, pos=0, miss=0, tLeft=0, tAll=0, tick=null, lock=false;
+  scoreSetup(ws.length,`단어 ${ws.length}개 · 한 개에 ${perOf(ws.length)}점 · 실수 없이 치면 ${perOf(ws.length)}점, 실수가 있으면 절반, 시간이 끝나면 0점`);
   const rows=["qwertyuiop","asdfghjkl","zxcvbnm"];
   body.innerHTML=`<div class="typebox">
       <div class="tcard" id="tcard"><div class="mci"><div class="mcf tfront"><div class="tpic" id="tpic"></div><div class="tword en" id="tword"></div></div>
@@ -11077,9 +11212,9 @@ function gType(title,key,ic,sk){
     if(k){ k.classList.remove("down"); void k.offsetWidth; k.classList.add("down"); }
     if(c===want){ pos++; skipSpaces(); paint(); hint();
       if(pos>=w.length){ lock=true; stopTick(); okN++; root.classList.add("done");
-        const ratio=Math.max(0,tLeft/tAll), pts=Math.round((8+ratio*12)*sp.mult)+(miss===0?5:0);
-        GAME.streak++; addPts(pts,"",true); beep(GAME.streak>=3?"combo":"good"); cheer(true); speak(w);
-        msg.innerHTML=`${ICON("check")} ${miss===0?"완벽해요! 실수 없이":"잘했어요!"} <b class="tpts">+${pts}점</b>`; setTimeout(()=>body.querySelector("#tcard").classList.add("flipped"),350); r++; later(round,2300); } }
+        const gain=Math.round(award(miss===0?1:.5,"",true)*10)/10;
+        if(miss===0) GAME.streak++; else GAME.streak=0; hudDraw(); beep(GAME.streak>=3?"combo":"good"); cheer(true); speak(w);
+        msg.innerHTML=`${ICON("check")} ${miss===0?"완벽해요! 실수 없이":"잘했어요! 실수가 있어서 절반"} <b class="tpts">+${gain}점</b>`; setTimeout(()=>body.querySelector("#tcard").classList.add("flipped"),350); r++; later(round,2300); } }
     else { miss++; beep("bad"); root.classList.remove("shake"); void root.offsetWidth; root.classList.add("shake"); if(k){ k.classList.add("bad"); setTimeout(()=>k.classList.remove("bad"),300); } }
   }
   body.querySelectorAll(".key").forEach(k=>k.addEventListener("pointerdown",e=>{ e.preventDefault(); press(k.dataset.k); }));
@@ -11103,7 +11238,7 @@ function gBalloonPick(title,key,ic){
   body.innerHTML=`<p class="sub" style="font-size:22px">${ICON("balloon")} 어떻게 놀까요?</p>
     <div class="modepick">${Object.entries(BMODES).map(([k,v])=>`<button data-m="${k}">${ICON(v.ic)}<b>${v.name}</b><small>${v.desc}</small></button>`).join("")}</div>
     <div id="sp2" class="hidden"><p class="sub" style="font-size:22px;margin-top:18px">어떤 속도로 할까요?</p>
-    <div class="speedpick">${Object.entries(SPEEDS).map(([k,v])=>`<button data-k="${k}">${ICON(v.ic)}${v.name}<small>${k==="fast"?"점수 +5 보너스":k==="slow"?"천천히 연습":"기본 속도"}</small></button>`).join("")}</div></div>`;
+    <div class="speedpick">${Object.entries(SPEEDS).map(([k,v])=>`<button data-k="${k}">${ICON(v.ic)}${v.name}<small>${k==="fast"?"빨라요! (점수는 같아요)":k==="slow"?"천천히 연습":"기본 속도"}</small></button>`).join("")}</div></div>`;
   body.querySelectorAll(".modepick button").forEach(b=>b.onclick=()=>{ mode=b.dataset.m; body.querySelectorAll(".modepick button").forEach(x=>x.classList.toggle("on",x===b)); beep("good");
     const sp=body.querySelector("#sp2"); sp.classList.remove("hidden"); sp.scrollIntoView({behavior:"smooth",block:"center"}); });
   body.querySelectorAll(".speedpick button").forEach(b=>b.onclick=()=>gBalloon(title,key,ic,b.dataset.k,mode||"listen"));
@@ -11111,6 +11246,7 @@ function gBalloonPick(title,key,ic){
 function gBalloon(title,key,ic,speedKey,mode="listen"){
   const {body,setProg}=frame(title,ic); const sp=SPEEDS[speedKey], bm=BMODES[mode];
   const pool=bookWords(), targets=shuffle(pool); let r=0, score=0, lives=3, over=false;
+  scoreSetup(targets.length,`풍선 ${targets.length}개 · 한 개 ${perOf(targets.length)}점 (틀렸다 맞히면 절반) · ${HEART_MINI}×3 = 실수해도 되는 기회 3번 · 황금 풍선 = ${HEART_MINI} +1`);
   const colors=["#FF6B9A","#4DA3FF","#38C47E","#FF9F43","#9B6BFF","#00B8D9"];
   const LIGHT={"#FF6B9A":"#FFB8CF","#4DA3FF":"#A9D3FF","#38C47E":"#9CE8BF","#FF9F43":"#FFD0A1","#9B6BFF":"#D2BDFF","#00B8D9":"#8FE6F5"};
   const DARK={"#FF6B9A":"#D63C70","#4DA3FF":"#2273C9","#38C47E":"#1F9157","#FF9F43":"#D9741A","#9B6BFF":"#6B3FD4","#00B8D9":"#0088A3"};
@@ -11152,10 +11288,10 @@ function gBalloon(title,key,ic,speedKey,mode="listen"){
     const c=$(`<div class="popcard" style="left:${cx}px;top:${cy}px"><div class="mci"><div class="mcf front"><span class="mp">${PIC(w.en)}</span><b class="en">${esc(w.en)}</b></div>
       <div class="mcf back"><span class="mp">${PIC(w.en)}</span><div><b class="en">${esc(w.en)}</b><span class="ko">${esc(w.ko)}</span></div></div></div></div>`);
     sky.appendChild(c); setTimeout(()=>c.classList.add("flipped"),420); };
-  const sayT=t=>{ if(!t) return; mode==="ko2en"? speak(t.ko,{lang:"ko"}) : speak(t.en); };
+  const sayT=t=>{ if(!t) return; mode==="ko2en"? speak(shortKo(t.ko),{lang:"ko"}) : speak(t.en); };
   body.querySelector("#sp").onclick=()=>sayT(targets[r]);
   const heartSvg=on=>`<svg viewBox="0 0 40 36" class="hrt ${on?"":"off"}"><path d="M20 34 C-6 16 2 -4 20 8 C38 -4 46 16 20 34Z" fill="${on?"url(#gRed)":"#D9D3C7"}" stroke="${on?"#9B1C1C":"#B5AE9F"}" stroke-width="2.5"/></svg>`;
-  const drawHearts=()=>{ body.querySelector("#hearts").innerHTML=[0,1,2].map(i=>heartSvg(i<lives)).join(""); };
+  const drawHearts=()=>{ body.querySelector("#hearts").innerHTML=`<div class="hrow">${[0,1,2].map(i=>heartSvg(i<lives)).join("")}</div><small class="hlbl">실수 기회 ${lives}번</small>`; };
   const drawCombo=()=>{ body.querySelector("#cfill").style.height=Math.min(100,GAME.streak/8*100)+"%"; };
   const catDo=c=>{ bcat.classList.remove("jump","shock"); void bcat.offsetWidth; bcat.classList.add(c);
     bcat.innerHTML=c==="shock"?KK("aigoo"):KK(pickOne(["lol","nohw"])); setTimeout(()=>{ bcat.classList.remove(c); bcat.innerHTML=KK("testq"); },900); };
@@ -11168,7 +11304,7 @@ function gBalloon(title,key,ic,speedKey,mode="listen"){
   const loseLife=(msg)=>{ lives--; drawHearts(); catDo("shock"); if(msg) tip(msg);
     if(lives<=0){ over=true; field.innerHTML=""; sky.querySelectorAll(".popcard").forEach(e=>e.remove()); clearTimers(); speechSynthesis.cancel();
       const ov=$(`<div class="bover"><div class="bobox"><div class="kkcele" style="width:170px;margin:0 auto">${KK("home")}</div><h2 style="justify-content:center">괜찮아! 다시 도전!</h2>
-        <p class="sub">하트가 모두 없어졌어요</p><div class="btnrow"><button class="big green" id="cont">${ICON("play")} 이어서 하기</button><button class="big alt" id="again">${ICON("refresh")} 처음부터</button></div></div></div>`);
+        <p class="sub">하트(실수 기회 3번)를 다 썼어요<br>지금까지 모은 점수는 그대로예요!</p><div class="btnrow"><button class="big green" id="cont">${ICON("play")} 이어서 하기</button><button class="big alt" id="again">${ICON("refresh")} 처음부터</button></div></div></div>`);
       sky.appendChild(ov); speak("다시 도전!",{lang:"ko"});
       ov.querySelector("#cont").onclick=()=>{ ov.remove(); lives=3; over=false; drawHearts(); round(); };
       ov.querySelector("#again").onclick=()=>gBalloon(title,key,ic,speedKey,mode);
@@ -11181,23 +11317,23 @@ function gBalloon(title,key,ic,speedKey,mode="listen"){
     const t=targets[r]; let tries=0, done=false;
     const n= r>=targets.length-2 ? 5 : 4;
     const opts=shuffle([t,...pick(pool.filter(w=>w.en!==t.en),n-1)]);
-    const goldIdx= Math.random()<.3 ? Math.floor(Math.random()*n) : -1;
+    const goldIdx= lives<3&&Math.random()<.6 ? Math.floor(Math.random()*n) : -1;   // 황금 풍선 : 하트가 줄었을 때만 나와요 (터뜨리면 하트 +1)
     const pr=body.querySelector("#bprompt");
     pr.innerHTML= mode==="listen" ? `<span class="bph">${ICON("ear")} 들리는 단어를 찾아요</span>`
       : mode==="en2ko" ? `<span class="bph">이 단어의 뜻은?</span><b class="en">${esc(t.en)}</b>`
-      : `<span class="bpp">${PIC(t.en)}</span><span class="bph">이 뜻의 영어는?</span><b>${esc(t.ko)}</b>`;
+      : `<span class="bpp">${PIC(t.en)}</span><span class="bph">이 뜻의 영어는?</span><b>${esc(shortKo(t.ko))}</b>`;
     pr.classList.remove("pin"); void pr.offsetWidth; pr.classList.add("pin");
     const dur=sp.base+Math.max(0,sp.ramp-r*sp.min);
     opts.forEach((o,i)=>{
       const gold=i===goldIdx, scale=(.9+Math.random()*.2).toFixed(2);
       const wrap=$(`<div class="bwrap" style="left:${(1+i*(98/n)).toFixed(1)}%;width:${(98/n).toFixed(1)}%;animation-duration:${(dur+Math.random()*1.2).toFixed(2)}s;animation-delay:${(Math.random()*.6).toFixed(2)}s">
-        <button class="balloon2 ${gold?"gold":""}" style="--c:${colors[(i+r)%colors.length]};--c1:${LIGHT[colors[(i+r)%colors.length]]};--c2:${DARK[colors[(i+r)%colors.length]]};--sc:${scale};animation-duration:${(2+Math.random()*1.2).toFixed(2)}s">${mode==="ko2en"?`<span class="pvb hide">${PIC(o.en)}</span><b class="en bw">${esc(o.en)}</b>`:mode==="en2ko"?`<span class="pvb">${PIC(o.en)}</span><b class="ko">${esc(o.ko)}</b>`:`<span class="pvb">${PIC(o.en)}</span><b class="en">${esc(o.en)}</b>`}${gold?`<span class="gsp">${ICON("sparkle")}</span>`:""}</button><svg class="bstr" viewBox="0 0 20 80"><path d="M10 0 C2 12 18 22 10 34 S2 56 10 80" fill="none" stroke="rgba(80,80,90,.55)" stroke-width="2"/></svg></div>`);
+        <button class="balloon2 ${gold?"gold":""}" style="--c:${colors[(i+r)%colors.length]};--c1:${LIGHT[colors[(i+r)%colors.length]]};--c2:${DARK[colors[(i+r)%colors.length]]};--sc:${scale};animation-duration:${(2+Math.random()*1.2).toFixed(2)}s">${mode==="ko2en"?`<span class="pvb hide">${PIC(o.en)}</span><b class="en bw">${esc(o.en)}</b>`:mode==="en2ko"?`<span class="pvb">${PIC(o.en)}</span><b class="ko">${esc(shortKo(o.ko))}</b>`:`<span class="pvb">${PIC(o.en)}</span><b class="en">${esc(o.en)}</b>`}${gold?`<span class="gsp">${ICON("sparkle")}</span>`:""}</button><svg class="bstr" viewBox="0 0 20 80"><path d="M10 0 C2 12 18 22 10 34 S2 56 10 80" fill="none" stroke="rgba(80,80,90,.55)" stroke-width="2"/></svg></div>`);
       const btn=wrap.querySelector("button");
       btn.onclick=()=>{ if(done||over||btn.disabled) return;
         if(o.en===t.en){ done=true; burst(wrap,gold); showMeaning(t,wrap); wrap.remove(); beep("pop"); if(!tries) score++;
-          const base=(speedKey==="fast"?15:10)*(gold&&!tries?2:1);
-          if(!tries){ GAME.streak++; addPts(base+(GAME.streak>=3?5:0), gold?`${ICON("sparkle")} 황금 ×2`:(GAME.streak>=3?`${ICON("fire")} ${GAME.streak}연속!`:"")); beep(GAME.streak>=3?"combo":"good"); }
-          else { GAME.streak=0; hudDraw(); beep("good"); }
+          let heal=""; if(gold&&lives<3){ lives++; drawHearts(); heal=`${HEART_MINI} 하트 +1`; }
+          if(!tries){ GAME.streak++; award(1,heal||(GAME.streak>=3?`${ICON("fire")} ${GAME.streak}연속!`:"")); beep(GAME.streak>=3?"combo":"good"); }
+          else { GAME.streak=0; hudDraw(); award(.5,heal||"다시 맞혔어요"); beep("good"); }
           if([5,8].includes(GAME.streak)) later(()=>bigPts(0,GAME.streak>=8?"대단해!":"최고야!"),500);
           drawCombo(); catDo("jump"); speak(t.en); r++; later(round,2000); }
         else { tries++; GAME.streak=0; hudDraw(); drawCombo(); noteWrong(t.en); btn.disabled=true; btn.classList.add("bad"); beep("bad"); if(loseLife()) return; } };
@@ -11225,8 +11361,8 @@ function gQuiz(title,key,ic){
   const total=Math.max(1,cf.listen+cf.mc+cf.written);
   const deal=n=>{ let o=[]; while(o.length<n) o=o.concat(shuffle(ws)); return o.slice(0,n); };
   const qs=[...deal(cf.listen).map(w=>({type:"listen",w})),...deal(cf.mc).map(w=>({type:"mean",w})),...deal(cf.written).map(w=>({type:"write",w}))];
-  let r=0, score=0; GAME.pts=0; hudDraw();
-  const per=100/total;
+  let r=0, score=0; const per=100/total;
+  scoreSetup(total,`문제 ${total}개 · 한 문제에 ${perOf(total)}점 · ${cf.pass}점 이상이면 합격!`);
   function end(){
     const pct=Math.round(score/total*100), pass=pct>=cf.pass;
     if(pass) return finish(key,`TEST 합격! ${total}문제 중 ${score}개 (${pct}점)`,pct,score,total);
@@ -11302,8 +11438,9 @@ function gRead(title,key,ic){
   const gloss=Object.assign({a:"한 개의 / 하나의"},b.gloss||{});
   const lookup=c=> vocab[c]? vocab[c] : (c.endsWith("s")&&vocab[c.slice(0,-1)])? vocab[c.slice(0,-1)] : null;
   let p=0, showKo=false, auto=false; const seenP=new Set();
+  scoreSetup(pages.length,`이야기 ${pages.length}쪽 · 한 쪽을 읽을 때마다 ${perOf(pages.length)}점 · 끝까지 읽으면 100점!`);
   function render(){
-    const pg=pages[p]; seenP.add(p); setProg((p+1)/pages.length,`${p+1} / ${pages.length} 쪽`);
+    const pg=pages[p]; if(!seenP.has(p)){ seenP.add(p); award(1,"",true); } setProg((p+1)/pages.length,`${p+1} / ${pages.length} 쪽`);
     const toks=pg.en.split(/\s+/);
     body.innerHTML=`<div class="page">${pg.art?ART(pg.art):""}
       <div class="sent en">${toks.map((t,k)=>{const c=t.toLowerCase().replace(/[^a-z']/g,""); return `<span class="w ${lookup(c)?'vocab':''}" data-c="${c}">${esc(t)}</span>`;}).join(" ")}</div>
@@ -11331,7 +11468,7 @@ function gRead(title,key,ic){
     body.querySelector("#rs").onclick=()=>read(.55);
     body.querySelector("#tr").onclick=()=>{ showKo=!showKo; render(); if(showKo) speak(pg.ko,{lang:"ko"}); };
     body.querySelector("#pv").onclick=()=>{ auto=false; if(p>0){ turnPage(body.querySelector(".page"),-1); p--; render()(.85); } };
-    body.querySelector("#nx").onclick=()=>{ auto=false; if(p<pages.length-1){ turnPage(body.querySelector(".page"),1); p++; const r=render(); later(()=>r(.85),300); } else { addPts(30); finish(key,`${b.title} 읽기 완료!`,GAME.pts); } };
+    body.querySelector("#nx").onclick=()=>{ auto=false; if(p<pages.length-1){ turnPage(body.querySelector(".page"),1); p++; const r=render(); later(()=>r(.85),300); } else { GAME.pts=100; finish(key,`${b.title} 읽기 완료!`,100); } };
     const ab=body.querySelector("#auto"); if(ab) ab.onclick=()=>{ if(auto){ auto=false; clearTimers(); speechSynthesis.cancel(); render(); } else { auto=true; p=0; render()(.85,autoNext); } };
     return read;
   }
@@ -11345,6 +11482,7 @@ function gRead(title,key,ic){
 function gRecord(title,key,ic){
   const {body,setProg}=frame(title,ic); kkShow({img:"hwnow",say:"지금 숙제하는 거야?<br>화이팅!",mode:"grow",fx:"star",ms:1800});
   const b=book(), pages=storyPages(b), recs=pages.map(()=>null);
+  scoreSetup(pages.length,`이야기 ${pages.length}쪽 · 한 쪽을 읽고 녹음하면 ${perOf(pages.length)}점 · 끝까지 하면 100점!`);
   let p=0, rec=null, chunks=[], micOk=null, showKo=false, autoStop=null, starting=false, startedAt=0;
   const mime=(()=>{ const c=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"]; try{ return c.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||""; }catch(e){ return ""; } })();
   async function ensureMic(){ if(MIC) return true; if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){ micOk=false; return false; }
@@ -11376,13 +11514,13 @@ function gRecord(title,key,ic){
       const myP=p, myChunks=chunks=[], myRec=rec;   // 이 녹음이 어느 쪽 것인지 고정
       rec.ondataavailable=e=>{ if(e.data&&e.data.size) myChunks.push(e.data); };
       rec.onstop=()=>{ clearTimeout(autoStop); if(recs[myP]&&recs[myP]!=="read") URL.revokeObjectURL(recs[myP]);
-        const first=!recs[myP]; recs[myP]=URL.createObjectURL(new Blob(myChunks,{type:myRec.mimeType||mime||"audio/webm"})); if(first) addPts(10); beep("good");
+        const first=!recs[myP]; recs[myP]=URL.createObjectURL(new Blob(myChunks,{type:myRec.mimeType||mime||"audio/webm"})); if(first) award(1); beep("good");
         if(p===myP){ render(); body.querySelector("#mm").textContent="잘했어요! 내 목소리를 들어 봐요"; } };
       rec.start(); startedAt=Date.now(); starting=false; rcBtn.classList.add("rec"); rcBtn.innerHTML=`${ICON("stop")} 다 읽었으면 눌러요`; mm.innerHTML=`<span class="reckong">${KK("read")}</span>${ICON("recdot")} 녹음 중... 큰 소리로 읽어요!`;
       autoStop=setTimeout(()=>{ if(recording()) rec.stop(); },20000);
     };
     const pl=body.querySelector("#pl"); if(pl) pl.onclick=()=>{ speechSynthesis.cancel(); stopPlay(); player=new Audio(recs[p]); player.play().catch(()=>{}); };
-    const rd=body.querySelector("#rd"); if(rd) rd.onclick=()=>{ if(!recs[p]) addPts(10); recs[p]="read"; beep("good"); render(); };
+    const rd=body.querySelector("#rd"); if(rd) rd.onclick=()=>{ if(!recs[p]) award(1); recs[p]="read"; beep("good"); render(); };
     body.querySelector("#tr").onclick=()=>{ showKo=!showKo; render(); };
     body.querySelector("#pv").onclick=()=>{ if(recording()||starting) return; if(p>0){ stopPlay(); clearTimers(); p--; render(); } };
     body.querySelector("#nx").onclick=()=>{ if(!recs[p]||recording()||starting) return; stopPlay();
@@ -11400,22 +11538,23 @@ function gRecord(title,key,ic){
 function gSpell(title,key,ic){
   const {body,setProg}=frame(title,ic); kkShow({img:"hwnow",say:"지금 숙제하는 거야?<br>화이팅!",mode:"grow",fx:"star",ms:1800});
   const ws=shuffle(bookWords().filter(w=>w.en.replace(/ /g,"").length>1)); let r=0, perfect=0;
+  scoreSetup(ws.length,`단어 ${ws.length}개 · 한 개에 ${perOf(ws.length)}점 · 틀리지 않고 힌트 없이 맞히면 ${perOf(ws.length)}점, 틀리거나 힌트를 쓰면 절반`);
   function round(){
     if(r>=ws.length) return finish(key,`철자 블록 완성! (${perfect}개 한 번에)`,GAME.pts,perfect,ws.length);
     setProg(r/ws.length,`남은 단어 ${ws.length-r}`);
     const w=ws[r], letters=[...w.en]; let pos=0, miss=0, hints=0;
     const extra=pick([..."abcdefghijklmnopqrstuvwxyz"].filter(c=>!w.en.includes(c)),2);
     const tiles=shuffle(letters.filter(c=>c!==" ").concat(extra));
-    body.innerHTML=`<div class="spell-top">${pv(w)}<div class="ko">${esc(w.ko)}</div><div class="btnrow" style="margin:8px 0"><button class="big" id="sp">${ICON("speaker")} 다시 듣기</button><button class="big alt" id="hint">${ICON("bulb")} 힌트 <small style="font-size:14px;color:#d63c3c">−3점</small></button></div></div>
+    body.innerHTML=`<div class="spell-top">${pv(w)}<div class="ko">${esc(w.ko)}</div><div class="btnrow" style="margin:8px 0"><button class="big" id="sp">${ICON("speaker")} 다시 듣기</button><button class="big alt" id="hint">${ICON("bulb")} 힌트 <small style="font-size:14px;color:#d63c3c">쓰면 절반</small></button></div></div>
       <div class="hintwrap"><div class="hintline en" id="hl">${esc(w.en)}</div><div class="slots"></div></div><div class="tiles"></div>`;
     body.querySelector("#sp").onclick=()=>speak(w.en,{rate:.6});
-    body.querySelector("#hint").onclick=()=>{ const h=body.querySelector("#hl"); if(h.classList.contains("show")) return; hints++; addPts(-3,"힌트"); h.classList.add("show"); speak(w.en,{rate:.6}); later(()=>h.classList.remove("show"),2000); };
+    body.querySelector("#hint").onclick=()=>{ const h=body.querySelector("#hl"); if(h.classList.contains("show")) return; hints++; h.classList.add("show"); speak(w.en,{rate:.6}); later(()=>h.classList.remove("show"),2000); };
     const slots=body.querySelector(".slots"), tl=body.querySelector(".tiles");
     letters.forEach(c=>slots.appendChild($(`<div class="slot en ${c===" "?"space":""}"></div>`)));
     const skip=()=>{ while(letters[pos]===" ") pos++; }; skip();
     tiles.forEach(c=>{ const b=$(`<button class="tile en">${c}</button>`);
       b.onclick=()=>{ if(c===letters[pos]){ const s=slots.children[pos]; s.textContent=c; s.classList.add("fill","pop"); b.classList.add("used"); beep("pop"); pos++; skip();
-          if(pos>=letters.length){ if(!miss&&!hints){ perfect++; right(true,12); } else { addPts(6); right(false); } speak(w.en); r++; later(round,1300); } }
+          if(pos>=letters.length){ if(!miss&&!hints){ perfect++; right(true); } else right(false); speak(w.en); r++; later(round,1300); } }
         else { miss++; noteWrong(w.en); GAME.streak=0; hudDraw(); b.classList.add("shake"); beep("bad"); later(()=>b.classList.remove("shake"),400); } };
       tl.appendChild(b); });
     later(()=>speak(w.en,{rate:.6}),300);
@@ -11433,6 +11572,7 @@ function gBuild(title,key,ic){
   let chosen=[]; const n=Math.min(5,sorted.length); for(let i=0;i<n;i++) chosen.push(sorted[Math.round(i*(sorted.length-1)/Math.max(1,n-1))]);
   chosen=[...new Set(chosen)];
   let r=0, perfect=0;
+  scoreSetup(chosen.length,`문장 ${chosen.length}개 · 한 문장에 ${perOf(chosen.length)}점 · 틀리지 않고 힌트 없이 맞히면 ${perOf(chosen.length)}점, 틀리거나 힌트를 쓰면 절반`);
   function round(){
     if(r>=chosen.length) return finish(key,`문장 ${chosen.length}개 완성! (${perfect}개 한 번에)`,GAME.pts,perfect,chosen.length);
     setProg(r/chosen.length,`남은 문장 ${chosen.length-r}`);
@@ -11440,15 +11580,15 @@ function gBuild(title,key,ic){
     const toks=pg.en.split(/\s+/).map(t=>{ const m=t.match(/^(.*?)([.,!?]*)$/); return {w:m[1],p:m[2]}; });
     let pos=0, miss=0, hints=0;
     body.innerHTML=`<div class="build-art">${pg.art?ART(pg.art):""}</div><div class="build-ko">${esc(pg.ko)}</div>
-      <div class="btnrow" style="margin:6px 0"><button class="big" id="sp">${ICON("speaker")} 문장 듣기</button><button class="big alt" id="hint">${ICON("bulb")} 힌트 <small style="font-size:14px;color:#d63c3c">−3점</small></button></div>
+      <div class="btnrow" style="margin:6px 0"><button class="big" id="sp">${ICON("speaker")} 문장 듣기</button><button class="big alt" id="hint">${ICON("bulb")} 힌트 <small style="font-size:14px;color:#d63c3c">쓰면 절반</small></button></div>
       <div class="hintwrap"><div class="hintline en" id="hl">${esc(pg.en)}</div><div class="slots words">${toks.map(()=>`<div class="slot en"></div>`).join("")}</div></div><div class="tiles words"></div>`;
-    body.querySelector("#hint").onclick=()=>{ const h=body.querySelector("#hl"); if(h.classList.contains("show")) return; hints++; addPts(-3,"힌트"); h.classList.add("show"); body.querySelector("#sp").click(); later(()=>h.classList.remove("show"),2000); };
+    body.querySelector("#hint").onclick=()=>{ const h=body.querySelector("#hl"); if(h.classList.contains("show")) return; hints++; h.classList.add("show"); body.querySelector("#sp").click(); later(()=>h.classList.remove("show"),2000); };
     body.querySelector("#sp").onclick=()=>speak(pg.en===pg.en.toUpperCase()? pg.en[0]+pg.en.slice(1).toLowerCase() : pg.en,{rate:.8});
     const slots=[...body.querySelectorAll(".slot")], tl=body.querySelector(".tiles");
     shuffle(toks.map((t,i)=>({...t,i}))).forEach(t=>{ const btn=$(`<button class="tile en">${esc(t.w)}</button>`);
       btn.onclick=()=>{ const need=toks[pos];
         if(t.w===need.w){ slots[pos].textContent=need.w+need.p; slots[pos].classList.add("fill","pop"); btn.classList.add("used"); beep("pop"); speak(need.w); pos++;
-          if(pos>=toks.length){ const got=Math.max(5,20-5*miss); if(!miss&&!hints) perfect++; GAME.streak=miss?0:GAME.streak+1; addPts(got); cheer(true); beep("good");
+          if(pos>=toks.length){ const clean=!miss&&!hints; if(clean) perfect++; GAME.streak=clean?GAME.streak+1:0; award(clean?1:.5,clean?"":"절반"); cheer(true); beep("good");
             later(()=>speak(pg.en===pg.en.toUpperCase()? pg.en[0]+pg.en.slice(1).toLowerCase() : pg.en,{rate:.85}),400); r++; later(round,2800); } }
         else { miss++; noteWrong(need.w); GAME.streak=0; hudDraw(); btn.classList.add("shake"); beep("bad"); later(()=>btn.classList.remove("shake"),400); } };
       tl.appendChild(btn); });
@@ -11470,11 +11610,13 @@ function showTeacherLogin(){
   if(!SCRIPT_URL){ tp.innerHTML=`<p>기록 저장이 아직 연결되지 않았어요.</p>`; return; }
   tp.innerHTML=`<p>선생님 비밀번호를 입력하세요</p><input class="tinput" type="password" id="tpw" autocomplete="current-password"><div class="btnrow"><button class="big green" id="tgo">들어가기</button></div><div class="msg" id="tmsg"></div><details class="pwhelp"><summary>비밀번호를 잊었어요</summary><p>선생님 비밀번호는 학원 <b>구글 시트</b>의 <b>설정</b> 탭 <b>B1</b> 칸에 적혀 있어요.<br>시트 주인 구글 계정으로 시트를 열어 확인하거나 바꿀 수 있어요.</p></details>`;
   const go=async()=>{ const pw=tp.querySelector("#tpw").value, m=tp.querySelector("#tmsg"); m.style.color="var(--muted)"; m.textContent="불러오는 중...";
-    try{ const res=await api({action:"dashboard",pw}); if(!res.ok){ m.style.color=""; m.textContent="비밀번호가 맞지 않아요"; return; } TEACHER={pw,data:res}; try{ sessionStorage.setItem(TEACHER_KEY,pw); }catch(e){} showHomework(); }
+    try{ const res=await api({action:"dashboard",pw}); if(!res.ok){ m.style.color=""; m.textContent="비밀번호가 맞지 않아요"; return; } TEACHER={pw,data:normDash(res)}; try{ sessionStorage.setItem(TEACHER_KEY,pw); }catch(e){} showHomework(); }
     catch(e){ m.style.color=""; m.textContent="인터넷 연결 또는 웹 앱 주소를 확인해 주세요"; } };
   tp.querySelector("#tgo").onclick=go; tp.querySelector("#tpw").onkeydown=e=>{ if(e.key==="Enter") go(); };
 }
-async function reloadDashboard(c,then){ try{ const res=await api({action:"dashboard",pw:TEACHER.pw}); if(res.ok){ TEACHER.data=res; then? then() : showDashboard(c); } else tip(esc(res.error||"불러오기 실패")); }catch(e){ tip("불러오기 실패"); } }
+/* 예전 기록(활동 만점이 100점이 아니던 때)은 100점까지만 인정해서 보여줘요 */
+function normDash(res){ try{ (res.records||[]).forEach(r=>{ if(r.stars>100) r.stars=100; }); }catch(e){} return res; }
+async function reloadDashboard(c,then){ try{ const res=await api({action:"dashboard",pw:TEACHER.pw}); if(res.ok){ TEACHER.data=normDash(res); then? then() : showDashboard(c); } else tip(esc(res.error||"불러오기 실패")); }catch(e){ tip("불러오기 실패"); } }
 function teacherTabs(on){
   const t=$(`<div class="ttabs">${[["hw","check","숙제 확인"],["rec","board","학생 기록"],["cls","school","클래스 관리"],["asg","kid","학생 배정"],["set","lock","설정"]].map(([k,ic,nm])=>`<button data-k="${k}" class="${k===on?"on":""}">${ICON(ic)} ${nm}</button>`).join("")}
     <span class="sp"></span><button data-k="rf" class="alt">${ICON("refresh")} 새로고침</button><button data-k="ex" class="alt">${ICON("door")} 나가기</button></div>`);
@@ -11825,6 +11967,9 @@ function parseBooks(txt){ const out=[];
     if(m){ let a=+m[1], b=+m[2], w=Math.max(m[1].length,m[2].length); if(b<a) [a,b]=[b,a]; for(let x=a;x<=b&&x-a<300;x++) out.push(String(x).padStart(w,"0")); }
     else if(/^\d+$/.test(t)) out.push(t); });
   return out; }
+/* 시리즈별 책 번호 묶음 (클래스 관리의 "시리즈로 한꺼번에 넣기"용) */
+function seriesMap(){ const m={}; Object.keys(BOOK_SETS).sort().forEach(id=>{ const sr=BOOK_SETS[id].series||"기타"; (m[sr]=m[sr]||[]).push(id); }); return m; }
+function seriesState(names,books){ const sm=seriesMap(), ids=[].concat(...names.map(n=>sm[n]||[])); if(!ids.length) return ""; const n=ids.filter(x=>books.includes(x)).length; return n===ids.length?"on":n?"part":""; }
 function showClasses(sel){
   resetScreen(); document.getElementById("brand").textContent="선생님 모드 · 클래스 관리";
   const C=TEACHER.data.classes||[], S=TEACHER.data.students||[];
@@ -11860,6 +12005,8 @@ function showClasses(sel){
       <ol class="course" id="co">${draft.books.map((id,i)=>`<li class="${BOOK_SETS[id]?"":"soon"}"><span class="no">${i+1}</span><b class="en">${esc(id)}</b><small>${BOOK_SETS[id]?esc(BOOK_SETS[id].books.map(b=>b.title).join(" · ")):"(아직 내용이 없는 책 — 준비 중으로 보여요)"}</small>
         <button data-a="up" data-i="${i}" ${i?"":"disabled"} title="위로">▲</button><button data-a="dn" data-i="${i}" ${i<draft.books.length-1?"":"disabled"} title="아래로">▼</button><button data-a="rm" data-i="${i}" class="rm" title="빼기">×</button></li>`).join("")||`<p class="sub">아직 책이 없어요. 아래에서 넣어 주세요.</p>`}</ol>
       <div class="addrow"><input id="bn" placeholder="책 번호 (여러 개: 2214, 2215 · 범위: 2301~2310)"><button class="big" id="ad">${ICON("plus")} 넣기</button></div>
+      <h3>${ICON("shelf")} 시리즈로 한꺼번에 넣기 <small>(누르면 그 시리즈 책이 전부 들어가고, 다시 누르면 전부 빠져요)</small></h3>
+      <div class="serchips"><button data-s="__vowel" class="pre ${seriesState(VOWEL_SERIES,draft.books)}"><b>★ 파닉스 책장 (사진 속 책)</b><small>${VOWEL_SERIES.join(" · ")}</small></button>${Object.entries(seriesMap()).map(([sr,ids])=>`<button data-s="${esc(sr)}" class="${seriesState([sr],draft.books)}"><b class="en">${esc(sr)}</b><small>${ids.filter(x=>draft.books.includes(x)).length}/${ids.length}권</small></button>`).join("")}</div>
       <h3>${ICON("shelf")} 만들어진 책에서 고르기 <small>(누르면 넣기/빼기)</small></h3>
       <div class="avail">${Object.keys(BOOK_SETS).sort().map(id=>`<button data-id="${id}" class="${draft.books.includes(id)?"on":""}"><span class="covers">${BOOK_SETS[id].books.map(b=>PIC(b.cover)).join("")}</span><b class="en">${id}</b><small>${esc(BOOK_SETS[id].books.map(b=>b.title).join(" · "))}</small></button>`).join("")}</div>
       <div class="btnrow" style="justify-content:flex-start"><button class="big green" id="sv">${ICON("check")} 저장</button><button class="big alt" id="dl" style="color:#d63c3c">클래스 삭제</button></div><div class="msg" id="em" style="text-align:left"></div>`;
@@ -11873,6 +12020,9 @@ function showClasses(sel){
     const add=()=>{ const ids=parseBooks(ed.querySelector("#bn").value); const nw=ids.filter(x=>!draft.books.includes(x));
       if(!ids.length){ ed.querySelector("#em").textContent="책 번호를 숫자로 써 주세요"; return; } draft.books.push(...nw); touch(); };
     ed.querySelector("#ad").onclick=add; ed.querySelector("#bn").onkeydown=e=>{ if(e.key==="Enter") add(); };
+    ed.querySelectorAll(".serchips button").forEach(b=>b.onclick=()=>{ const sm=seriesMap(), names=b.dataset.s==="__vowel"?VOWEL_SERIES:[b.dataset.s];
+      const ids=[].concat(...names.map(n=>sm[n]||[])), B=draft.books, all=ids.every(x=>B.includes(x));
+      if(all) draft.books=B.filter(x=>!ids.includes(x)); else ids.forEach(x=>{ if(!B.includes(x)) B.push(x); }); touch(); });
     ed.querySelectorAll(".avail button").forEach(b=>b.onclick=()=>{ const id=b.dataset.id, B=draft.books; const k=B.indexOf(id); k>=0? B.splice(k,1) : B.push(id); touch(); });
     ed.querySelector("#sv").onclick=async()=>{ const m=ed.querySelector("#em"), name=draft.name.trim(); if(!name){ m.textContent="클래스 이름을 써 주세요"; return; }
       m.style.color="var(--muted)"; m.textContent="저장하는 중...";
@@ -11995,12 +12145,12 @@ function kkAvatar(eq,cls=""){
 function showRoom(){
   resetScreen(); const st=kkState(); let cat="hair";
   const el=$(`<section class="room"><h1>${ICON("sparkle")} 나만의 켈리콩 ${ICON("sparkle")}</h1><div class="roomtop" id="rt"></div><div class="roomgrid"><div id="stage"></div><div class="shop"><div class="cats" id="cats"></div><div class="items" id="items"></div></div></div>
-    <p class="sub" style="text-align:center">책 1권 = 그 책의 TEST + 숙제 2개 끝내기 · 책 10권마다 선물 상자 1개!<br>반짝 아이템은 상자 2개가 필요해요. 모아 두었다가 받아도 돼요.</p></section>`);
+    <p class="sub" style="text-align:center">책 1권 = 그 책의 TEST + 숙제 2개(복습 녹음 · 철자 블록) 끝내기 · 책 10권마다 선물 상자 1개!<br>반짝 아이템은 상자 2개가 필요해요. 모아 두었다가 받아도 돼요.</p></section>`);
   app.appendChild(el);
   const draw=()=>{
     const n=booksDone(), g=giftsLeft(), next=10-(n%10);
     el.querySelector("#rt").innerHTML=`<div class="rstat">${ICON("book")}<b>${n}</b>권 완료</div><div class="rstat gift">${ICON("gift")}선물 상자 <b>${g}</b>개</div>
-      <div class="rnext"><span>다음 선물까지 <b>${next}</b>권</span><div class="rbar"><i style="width:${(n%10)*10}%"></i></div></div>`;
+      <div class="rnext">${giftGauge(0)}</div>`;
     el.querySelector("#stage").innerHTML=kkAvatar(st.equip,"big");
     el.querySelector("#cats").innerHTML=KK_CATS.map(([c,nm])=>`<button data-c="${c}" class="${c===cat?"on":""}">${nm}</button>`).join("");
     el.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ cat=b.dataset.c; draw(); });
@@ -12057,7 +12207,7 @@ showTeacherLogin=function(){ kkShow({img:"talk",say:"체험판에서는<br>선�
   // 선생님 모드였으면 다시 선생님 모드로
   let tpw=null; try{ tpw=sessionStorage.getItem(TEACHER_KEY); }catch(e){}
   if(tpw&&SCRIPT_URL){ app.innerHTML=`<section><div class="kong-load">${KK("coffee")}</div><p class="sub">${ICON("loading")} 선생님 모드 불러오는 중...</p></section>`;
-    api({action:"dashboard",pw:tpw}).then(res=>{ if(res.ok){ TEACHER={pw:tpw,data:res}; showHomework(); } else { try{ sessionStorage.removeItem(TEACHER_KEY); }catch(e){} USER?showHome():showLogin(); } })
+    api({action:"dashboard",pw:tpw}).then(res=>{ if(res.ok){ TEACHER={pw:tpw,data:normDash(res)}; showHomework(); } else { try{ sessionStorage.removeItem(TEACHER_KEY); }catch(e){} USER?showHome():showLogin(); } })
       .catch(()=>{ USER?showHome():showLogin(); }); return; }
   // 보던 책으로 돌아가기
   let last=null; try{ last=JSON.parse(sessionStorage.getItem(PLACE_KEY)); }catch(e){}
