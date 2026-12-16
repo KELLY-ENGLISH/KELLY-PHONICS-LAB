@@ -171,6 +171,11 @@ h2 .ic{width:36px;height:36px}
 .opt .pv{width:120px}
 .opt.right{border-color:var(--green);background:#E3FFF0}
 .opt.wrong{opacity:.35}
+.opt.flipcard{animation:flipcard .45s ease-in-out}
+@keyframes flipcard{0%{transform:perspective(600px) rotateY(0)}49%{transform:perspective(600px) rotateY(90deg)}51%{transform:perspective(600px) rotateY(-90deg)}100%{transform:perspective(600px) rotateY(0)}}
+.opt.flipped{justify-content:center;gap:2px}
+.opt .fen{font-size:24px;color:#2F9E44;line-height:1.1}
+.opt .fko{font-size:34px;font-weight:900;color:var(--ink,#1F2A44);line-height:1.2;word-break:keep-all;text-align:center}
 .speaker{display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:var(--yellow);border-radius:50%;width:116px;height:116px;box-shadow:var(--shadow)}
 .speaker .ic{width:64px;height:64px}
 .qsent{font-size:44px;text-align:center;margin:10px 0}
@@ -297,6 +302,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:55}
   .big .ic{width:22px;height:22px}
   .opts{gap:10px}
   .opt{font-size:28px;padding:8px;border-radius:20px}
+  .opt .fko{font-size:24px}.opt .fen{font-size:18px}
   .opt .pv{width:92px}
   .speaker{width:92px;height:92px} .speaker .ic{width:50px;height:50px}
   .qsent{font-size:34px}
@@ -10989,8 +10995,8 @@ function gQuiz(title,key,ic){
     if(r>=qs.length) return end();
     setProg(r/qs.length,`문제 ${r+1} / ${qs.length} · 통과 ${cf.pass}점`);
     const {type,w}=qs[r];
-    const next=ok=>{ if(ok){ score++; GAME.pts=Math.round(score*per); GAME.streak++; hudDraw(); beep("good"); cheer(true); } else { GAME.streak=0; hudDraw(); wrong(w.en); }
-      later(()=>speak(w.en),250); r++; later(round, ok?1200:2200); };
+    const next=(ok,extra)=>{ if(ok){ score++; GAME.pts=Math.round(score*per); GAME.streak++; hudDraw(); beep("good"); cheer(true); } else { GAME.streak=0; hudDraw(); wrong(w.en); }
+      later(()=>speak(w.en),250); r++; later(round, (ok?1200:2200)+(extra||0)); };
     if(type==="write"){
       let typed="";
       body.innerHTML=`<p class="sub" style="font-size:21px">${ICON("pencil")} 뜻을 보고 영어로 써요</p>
@@ -11017,9 +11023,14 @@ function gQuiz(title,key,ic){
     const box=body.querySelector(".opts"); let answered=false;
     opts.forEach(o=>{ const btn=$(`<button class="opt"><span class="en" style="font-size:42px">${esc(o.en)}</span></button>`);
       btn.onclick=()=>{ if(answered) return; answered=true; const ok=o.en===w.en;
-        if(ok) btn.classList.add("right","pop");
-        else { btn.classList.add("wrong","shake"); [...box.children].forEach((c,i)=>{ if(opts[i].en===w.en) c.classList.add("right"); }); }
-        next(ok); };
+        let rightBtn=btn;
+        if(ok) btn.classList.add("right");
+        else { btn.classList.add("wrong","shake"); [...box.children].forEach((c,i)=>{ if(opts[i].en===w.en){ c.classList.add("right"); rightBtn=c; } }); }
+        if(type==="listen"){ /* 정답 카드를 뒤집어 뜻을 보여줘요 */
+          rightBtn.classList.add("flipcard");
+          later(()=>{ rightBtn.innerHTML=`<span class="en fen">${esc(w.en)}</span><span class="fko">${esc(w.ko)}</span>`; rightBtn.classList.add("flipped"); },220);
+          next(ok,900);
+        } else { if(ok) btn.classList.add("pop"); next(ok); } };
       box.appendChild(btn); });
   }
   round();
