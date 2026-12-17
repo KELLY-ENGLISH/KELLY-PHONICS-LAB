@@ -5363,6 +5363,155 @@ const ART=(()=>{
     fp9:()=>plainV("#FFF6E8",`${pigFP(400,600,1.6,{arms:"face",towel:true})}${[[200,120],[600,110],[640,220]].map(([a,b])=>drop(a,b,1.2)).join("")}`),
     fp10:()=>farmFP(`${pigFP(420,470,1.2,{mood:"shut",arms:"hug"})}${[[200,470],[260,420],[640,460],[620,400],[160,410]].map(([a,b])=>g(`translate(${a} ${b}) scale(.6)`,`<path d="M-60 0 L-50 34 H50 L60 0Z" fill="#7FC8C0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="0" cy="0" rx="60" ry="12" fill="#5E9E98" stroke="${O}" stroke-width="4"/>`)).join("")}`),
   });
+  /* ===== Clifford 2 : The Small Red Puppy (0425) · Cleo and the Box (0408) — 원작 캐릭터 대신 새로 그린 강아지 ===== */
+  const girlRP=(x,y,s=1,pose="stand",mood="joy",flip=false)=>kid({x,y,s,pose,mood,flip,shirt:"#FFB84D",pants:"#5C7CFA",hair:"#6B3F1A",girl:true});
+  /* 새 강아지 : 주황빛 털 + 흰 가슴·주둥이 + 갈색 귀 */
+  const pupRP=(x,y,s=1,o={})=>{ const {mood="happy",flip=false,sit=true}=o, C="#E0703A", E="#8A4B2A";
+    return g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`<path d="M-40 -30 q-30 -10 -24 -40" stroke="${O}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-40 -30 q-30 -10 -24 -40" stroke="${C}" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-6" cy="-36" rx="44" ry="34" fill="${C}" stroke="${O}" stroke-width="4"/>${sit?"":`<rect x="-36" y="-14" width="14" height="16" rx="5" fill="${C}" stroke="${O}" stroke-width="3"/>`}
+      <ellipse cx="22" cy="-30" rx="16" ry="24" fill="#FFF6EA" stroke="${O}" stroke-width="3"/><ellipse cx="10" cy="-2" rx="13" ry="7" fill="#FFF6EA" stroke="${O}" stroke-width="3"/><ellipse cx="34" cy="-2" rx="13" ry="7" fill="#FFF6EA" stroke="${O}" stroke-width="3"/>
+      <circle cx="30" cy="-82" r="34" fill="${C}" stroke="${O}" stroke-width="4"/><path d="M4 -104 Q-14 -96 -8 -62 Q4 -70 10 -86Z" fill="${E}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M54 -106 Q72 -96 66 -64 Q54 -72 50 -88Z" fill="${E}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="34" cy="-66" rx="20" ry="14" fill="#FFF6EA" stroke="${O}" stroke-width="3"/><ellipse cx="34" cy="-74" rx="7" ry="5" fill="${O}"/>
+      ${mood==="sleep"?`<path d="M18 -88 q6 5 12 0 M40 -88 q6 5 12 0" stroke="${O}" stroke-width="3.5" fill="none"/>`:`<circle cx="22" cy="-88" r="4.5" fill="${O}"/><circle cx="46" cy="-88" r="4.5" fill="${O}"/><circle cx="23" cy="-90" r="1.6" fill="#fff"/><circle cx="47" cy="-90" r="1.6" fill="#fff"/>`}
+      ${mood==="sad"||mood==="sick"?`<path d="M26 -56 q8 -7 16 0" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==="sneeze"?`<ellipse cx="34" cy="-56" rx="8" ry="7" fill="#B3263E" stroke="${O}" stroke-width="2.5"/>`:`<path d="M26 -60 q8 7 16 0" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/>`}${mood==="sick"?`<circle cx="22" cy="-88" r="8" fill="none" stroke="#F03E3E" stroke-width="3"/><circle cx="46" cy="-88" r="8" fill="none" stroke="#F03E3E" stroke-width="3"/><path d="M44 -60 l26 10" stroke="#ADB5BD" stroke-width="4"/><circle cx="72" cy="-49" r="4" fill="#F03E3E"/>`:""}${mood==="happy"?`<path d="M30 -58 q4 12 8 0Z" fill="#F06A86" stroke="${O}" stroke-width="2"/>`:""}<rect x="6" y="-54" width="48" height="8" rx="4" fill="#2F9E44" stroke="${O}" stroke-width="2.5"/>`); };
+  /* 아주 커진 강아지 : 화면에 다 안 들어가서 다리와 발만 보여요 */
+  const bigPawRP=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-60 -400 L-60 -40 Q-60 0 -20 0 L60 0 Q96 0 90 -30 Q84 -50 40 -50 L40 -400Z" fill="#E0703A" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M-20 0 v-30 M14 0 v-30 M46 0 v-36" stroke="${O}" stroke-width="4"/><path d="M-40 -300 q20 10 0 30" stroke="#C25A28" stroke-width="5" fill="none"/>`);
+  const roomRP=(inner,o={})=>scene(`<rect width="800" height="520" fill="${o.wall||"#FFF3D9"}"/><rect y="400" width="800" height="120" fill="#E3C38E"/><path d="M0 400 H800" stroke="#B9935A" stroke-width="5"/><rect x="600" y="70" width="140" height="110" rx="8" fill="#CFEFFF" stroke="#B07A44" stroke-width="6"/><path d="M670 70 v110 M600 125 h140" stroke="#B07A44" stroke-width="5"/>${inner}`);
+  const chartRP=(x,y,n)=>g(`translate(${x} ${y})`,`<rect x="-30" y="-330" width="60" height="330" rx="6" fill="#FFF" stroke="${O}" stroke-width="4"/>${[...Array(11)].map((_,i)=>`<path d="M-30 ${-i*30} h${i%2?14:24}" stroke="${O}" stroke-width="3"/>`).join("")}${[...Array(n)].map((_,i)=>`<path d="M-24 ${-30-i*90} h48" stroke="#E8333A" stroke-width="6" stroke-linecap="round"/><text x="36" y="${-24-i*90}" font-family="Arial" font-weight="800" font-size="20" fill="#E8333A">${i+1}</text>`).join("")}`);
+  const bedRP=(inner="")=>scene(`<rect width="800" height="520" fill="#4B3F8C"/><rect x="560" y="60" width="160" height="140" rx="10" fill="#1E2A5A" stroke="#C9B6F2" stroke-width="6"/><path d="M640 92 a26 26 0 1 0 18 44 a20 20 0 1 1 -18 -44Z" fill="#FFE066"/>${[[600,90],[700,170],[590,170]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3" fill="#FFE066"/>`).join("")}<rect y="380" width="800" height="140" fill="#6A5AA8"/><rect x="120" y="250" width="30" height="200" rx="10" fill="#51A33D" stroke="${O}" stroke-width="4"/><rect x="120" y="330" width="520" height="110" rx="16" fill="#51A33D" stroke="${O}" stroke-width="4"/><path d="M150 320 Q400 270 640 320 L640 420 Q400 440 150 420Z" fill="#F08C8C" stroke="${O}" stroke-width="4"/><ellipse cx="240" cy="312" rx="90" ry="40" fill="#E3EEF6" stroke="${O}" stroke-width="4"/>${inner}`);
+  const yardCB=(inner)=>scene(`<rect width="800" height="520" fill="#CFEFFF"/><circle cx="90" cy="70" r="34" fill="#FFE066"/><rect y="270" width="800" height="250" fill="#8CCB5E"/>${[...Array(17)].map((_,i)=>`<path d="M${i*50} 290 V210 l20 -18 l20 18 V290" fill="#FFF6E8" stroke="${O}" stroke-width="3"/>`).join("")}<path d="M0 230 H800 M0 268 H800" stroke="${O}" stroke-width="3"/>${inner}`);
+  /* 하얀 푸들 모양 강아지 (원작과 다르게 흰색 + 파란 리본) */
+  const fluffCB=(x,y,s=1,o={})=>{ const {mood="happy",flip=false}=o, W="#FFFFFF", L="#C9D1D9";
+    return g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`${[[-44,-6],[-20,-6],[24,-6],[46,-6]].map(([a,b])=>`<rect x="${a-6}" y="-40" width="12" height="40" fill="${W}" stroke="${O}" stroke-width="3"/><circle cx="${a}" cy="${b}" r="11" fill="${W}" stroke="${L}" stroke-width="3"/>`).join("")}<circle cx="-62" cy="-70" r="16" fill="${W}" stroke="${L}" stroke-width="3"/><ellipse cx="0" cy="-50" rx="54" ry="26" fill="#F1F3F5" stroke="${O}" stroke-width="3.5"/>${[[-30,-66],[-6,-72],[18,-68],[36,-58]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="16" fill="${W}" stroke="${L}" stroke-width="3"/>`).join("")}<ellipse cx="52" cy="-96" rx="26" ry="22" fill="#F1F3F5" stroke="${O}" stroke-width="3.5"/>${[[38,-118],[56,-124],[72,-114]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="13" fill="${W}" stroke="${L}" stroke-width="3"/>`).join("")}<ellipse cx="32" cy="-92" rx="10" ry="18" fill="${W}" stroke="${L}" stroke-width="3"/><path d="M70 -100 L96 -92 L72 -84Z" fill="#F1F3F5" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="96" cy="-92" r="5" fill="${O}"/><path d="M44 -132 l-14 -8 v14Z M44 -132 l14 -8 v14Z" fill="#4DA3FF" stroke="${O}" stroke-width="2.5"/>${mood==="sad"?`<path d="M54 -104 q6 -5 12 0" stroke="${O}" stroke-width="3" fill="none"/>`:mood==="wow"?`<circle cx="60" cy="-102" r="5" fill="${O}"/><ellipse cx="80" cy="-80" rx="5" ry="6" fill="#B3263E"/>`:`<circle cx="60" cy="-102" r="4.5" fill="${O}"/>`}`); };
+  /* 갈색 아기 강아지 */
+  const pupCB=(x,y,s=1,o={})=>{ const {mood="happy",flip=false,string=false}=o, C=o.col||"#B98552";
+    return g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`<path d="M-44 -40 q-20 -20 -6 -40" stroke="${O}" stroke-width="8" fill="none"/><ellipse cx="0" cy="-36" rx="46" ry="28" fill="${C}" stroke="${O}" stroke-width="4"/>${[-30,-12,18,34].map(a=>`<rect x="${a-6}" y="-20" width="12" height="20" rx="4" fill="${C}" stroke="${O}" stroke-width="3"/>`).join("")}<circle cx="44" cy="-74" r="28" fill="${C}" stroke="${O}" stroke-width="4"/><path d="M26 -94 Q8 -80 18 -52 Q30 -62 32 -84Z" fill="#6B4423" stroke="${O}" stroke-width="3"/><ellipse cx="66" cy="-64" rx="14" ry="10" fill="#E9C9A0" stroke="${O}" stroke-width="3"/><circle cx="76" cy="-68" r="5" fill="${O}"/>${mood==="sad"?`<path d="M44 -84 q6 -5 12 0" stroke="${O}" stroke-width="3" fill="none"/>`:`<circle cx="50" cy="-82" r="4.5" fill="${O}"/>`}${mood==="happy"?`<path d="M58 -54 q8 6 14 -2" stroke="${O}" stroke-width="3" fill="none"/>`:""}<rect x="26" y="-52" width="34" height="7" rx="3" fill="#4C6EF5" stroke="${O}" stroke-width="2"/>`); };
+  const boxCB=(x,y,s=1,open=false)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-60 0 V-60 H60 V0Z" fill="#FFD43B" stroke="${O}" stroke-width="4"/><path d="M-60 -60 L-40 -80 H80 L60 -60" fill="#FFE57A" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M60 0 L80 -20 V-80" fill="#F2B82E" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${open?`<path d="M-60 -60 L-90 -110 L-40 -80Z M60 -60 L100 -100 L80 -80Z" fill="#FFE57A" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`:`<path d="M10 -80 L-10 -60" stroke="#C99A1A" stroke-width="6"/>`}`);
+  const ballCB=(x,y,r=36,popped=false)=>popped? g(`translate(${x} ${y})`,`<path d="M-50 10 Q-20 -30 0 -6 Q20 -40 50 6 Q30 24 0 16 Q-30 26 -50 10Z" fill="#E8590C" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-30 6 Q0 -6 30 4" stroke="#5C3BC4" stroke-width="8" fill="none"/>`) : `<circle cx="${x}" cy="${y}" r="${r}" fill="#E8590C" stroke="${O}" stroke-width="4"/><path d="M${x-r} ${y} Q${x} ${y-r*.8} ${x+r} ${y}" stroke="#5C3BC4" stroke-width="${r*.35}" fill="none"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.18}" fill="#fff" opacity=".6"/>`;
+  const voiceCB=(t,x=560,y=30,w=220)=>`${bubble(x,y,t,w)}`;
+
+  Object.assign(S,{
+    /* ---- The Small Red Puppy ---- */
+    rp1:()=>roomRP(`<rect x="80" y="240" width="300" height="160" rx="20" fill="#7FA8E0" stroke="${O}" stroke-width="4"/><rect x="60" y="300" width="340" height="80" rx="18" fill="#9BC0F0" stroke="${O}" stroke-width="4"/>${girlRP(520,470,1.3,"reach","joy")}<ellipse cx="620" cy="470" rx="60" ry="14" fill="#94D82D" stroke="${O}" stroke-width="3"/>${pupRP(610,470,.55)}`),
+    rp2:()=>roomRP(`<rect x="300" y="360" width="240" height="40" rx="8" fill="#C4813E" stroke="${O}" stroke-width="4"/>${[[350,358,"#4DA3FF"],[470,358,"#FF8FB1"]].map(([a,b,c])=>`<rect x="${a-26}" y="${b-60}" width="52" height="60" rx="8" fill="${c}" stroke="${O}" stroke-width="3"/>`).join("")}<rect x="384" y="276" width="44" height="82" rx="20" fill="#FFD43B" stroke="${O}" stroke-width="3"/>${pupRP(405,360,.38)}${girlRP(160,470,1.1,"point","joy")}`),
+    rp3:()=>bedRP(`${g("translate(240 290) scale(.9)",kidHead({mood:"joy",hair:"#6B3F1A",girl:true}))}${pupRP(340,318,.4)}${bubble(380,40,"I hope you grow.",300)}`),
+    rp4:()=>bedRP(`${g("translate(240 290) scale(.9)",kidHead({mood:"sleep",hair:"#6B3F1A",girl:true}))}${pupRP(310,330,.4,{mood:"sleep"})}${heart(320,230,1)}${heart(360,190,.7)}`),
+    rp5:()=>roomRP(`${chartRP(140,400,1)}${girlRP(360,470,1.15,"point","joy")}${pupRP(560,470,1.1)}<circle cx="560" cy="380" r="0"/><rect x="620" y="448" width="70" height="22" rx="6" fill="#FFD43B" stroke="${O}" stroke-width="3"/>`),
+    rp6:()=>roomRP(`${chartRP(140,400,2)}${girlRP(300,470,1,"up","wow")}${pupRP(520,470,2.4)}`),
+    rp7:()=>roomRP(`${chartRP(140,400,3)}${girlRP(300,470,.8,"up","wow")}${bigPawRP(560,500,1.1)}${bigPawRP(720,500,1.1)}${[[420,150],[460,110]].map(([a,b])=>`<text x="${a}" y="${b}" font-size="40" font-weight="900" fill="#E8590C" font-family="Arial">!</text>`).join("")}`),
+    rp8:()=>scene(`<rect width="800" height="520" fill="#CFEFFF"/><rect y="380" width="800" height="140" fill="#8CCB5E"/>${tree(110,400,1)}${girlRP(230,470,.8,"wave","talk")}${bigPawRP(470,520,1.2)}${bigPawRP(650,520,1.2)}${bubble(40,30,"Stop!",160)}`),
+    rp9:()=>scene(`<rect width="800" height="520" fill="#CFEFFF"/><rect y="380" width="800" height="140" fill="#8CCB5E"/>${tree(110,400,1)}${girlRP(230,470,.8,"proud","joy")}${bigPawRP(470,520,1.2)}${bigPawRP(650,520,1.2)}${[[300,150],[380,100],[200,130]].map(([a,b])=>sparkle(a,b,1)).join("")}${heart(330,250,1.1)}`),
+    /* ---- Cleo and the Box ---- */
+    cx1:()=>yardCB(`${boxCB(470,450,1.2)}${fluffCB(250,470,1.2)}${voiceCB("No, no!")}<path d="M320 340 q60 -40 110 -10" stroke="${O}" stroke-width="3" fill="none" stroke-dasharray="6 8"/>`),
+    cx2:()=>yardCB(`${boxCB(450,450,1.2,true)}${fluffCB(300,460,1.1,{flip:false})}${bubble(40,30,"Yes! Yes!",220)}`),
+    cx3:()=>yardCB(`${boxCB(560,460,1,true)}${ballCB(420,230,44)}${fluffCB(240,460,1.1,{mood:"wow"})}${voiceCB("No, no!",520,30,220)}`),
+    cx4:()=>yardCB(`${ballCB(470,300,0,true)}${[[-60,-30],[40,-50],[70,10],[-40,40]].map(([a,b])=>`<path d="M${470+a*.5} ${300+b*.5} L${470+a*1.5} ${300+b*1.5}" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`).join("")}${fluffCB(260,470,1.1,{mood:"wow"})}${bubble(560,40,"POP!",160)}`),
+    cx5:()=>yardCB(`${ballCB(380,440,0,true)}${fluffCB(230,470,1,{mood:"sad"})}${voiceCB("Oh, no!",520,30,200)}`),
+    cx6:()=>yardCB(`${ballCB(360,450,0,true)}${fluffCB(200,470,1,{mood:"sad"})}${pupCB(560,470,1.2,{mood:"wow"})}${bubble(40,30,"Here is Rex.",250)}`),
+    cx7:()=>yardCB(`${ballCB(400,450,0,true)}${fluffCB(220,470,1,{mood:"sad"})}${pupCB(570,470,1.2,{mood:"happy",flip:true})}${bubble(470,30,"I like it!",230)}`),
+    cx8:()=>yardCB(`<path d="M330 400 L470 400" stroke="#8A5A2B" stroke-width="6"/>${ballCB(400,404,0,true)}${fluffCB(260,470,1.05)}${pupCB(560,470,1.15,{flip:true})}${heart(400,200,1.3)}${[[300,140],[500,140]].map(([a,b])=>sparkle(a,b,1)).join("")}`),
+  });
+  /* ===== Clifford 2 : The Vet's Visit (0427) · Get the Nuts! (0418) ===== */
+  const vetVV=(x,y,s=1,pose="stand",mood="joy",flip=false)=>g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`${kid({x:0,y:0,s:1,pose,mood,shirt:"#FFFFFF",pants:"#7048E8",hair:"#2B2B2B",girl:true})}<path d="M-16 -104 Q-22 -70 0 -64 Q22 -70 16 -104" stroke="#495057" stroke-width="4" fill="none"/><circle cx="0" cy="-62" r="6" fill="#ADB5BD" stroke="${O}" stroke-width="2"/>`);
+  const vanVV=(x,y,s=1,c="#F1F3F5",t="")=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-160 -20 V-130 Q-160 -150 -140 -150 H80 Q100 -150 112 -130 L150 -80 Q160 -70 160 -50 V-20Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M90 -138 L136 -82 H90Z" fill="#CFEFFF" stroke="${O}" stroke-width="4"/><rect x="-130" y="-130" width="70" height="44" rx="6" fill="#CFEFFF" stroke="${O}" stroke-width="4"/>${t?`<text x="10" y="-90" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#E8333A">${t}</text>`:""}${[-100,100].map(a=>`<circle cx="${a}" cy="-16" r="28" fill="#343A40" stroke="${O}" stroke-width="4"/><circle cx="${a}" cy="-16" r="10" fill="#CED4DA"/>`).join("")}`);
+  const nutVV=(x,y,s=1,r=0)=>g(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`<path d="M-14 -6 Q-16 -16 -6 -14 Q0 -10 6 -14 Q16 -16 14 -6 Q16 6 6 8 Q0 4 -6 8 Q-16 6 -14 -6Z" fill="#D9A55B" stroke="${O}" stroke-width="2.5"/>`);
+  const nutsVV=(n,x0,x1,y0,y1,seed=3)=>{ let r=seed*977+7; const R=()=>{ r=(r*7919+13)%10007; return r/10007; }; return [...Array(n)].map(()=>nutVV(Math.round(x0+R()*(x1-x0)),Math.round(y0+R()*(y1-y0)),.9,Math.round(R()*180))).join(""); };
+  const sackVV=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-50 0 Q-66 -60 -26 -90 L-14 -104 Q0 -112 14 -104 L26 -90 Q66 -60 50 0Z" fill="#A8743E" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-20 -96 Q0 -86 20 -96" stroke="#6B4423" stroke-width="5" fill="none"/>${[[-20,-40],[12,-56],[24,-24],[-6,-18]].map(([a,b])=>`<path d="M${a} ${b} q6 -6 12 0" stroke="#7A5230" stroke-width="3" fill="none"/>`).join("")}`);
+  const houseVV=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-120 0 V-160 L0 -250 L120 -160 V0Z" fill="#FFE8A3" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M-140 -150 L0 -262 L140 -150" stroke="#5C7CFA" stroke-width="16" fill="none" stroke-linejoin="round"/><path d="M-70 0 V-110 Q0 -170 70 -110 V0Z" fill="#495057" stroke="${O}" stroke-width="4"/>`);
+  const streetVV=(inner)=>scene(`<rect width="800" height="520" fill="#CFEFFF"/>${tree(110,330,.9)}${tree(690,320,.8)}<rect y="320" width="800" height="200" fill="#ADB5BD"/><rect y="310" width="800" height="16" fill="#E9ECEF" stroke="${O}" stroke-width="3"/>${[60,260,460,660].map(a=>`<rect x="${a}" y="418" width="90" height="10" rx="4" fill="#fff"/>`).join("")}${inner}`);
+  const DOGY="#F5C542";
+
+  Object.assign(S,{
+    /* ---- The Vet's Visit ---- */
+    vv1:()=>yardCB(`${houseVV(420,460,1.3)}${pupRP(410,480,2.1,{mood:"sad"})}`),
+    vv2:()=>yardCB(`${houseVV(560,460,1)}${pupRP(560,480,1.6,{mood:"sad"})}${girlRP(220,470,1.1,"reach","joy")}${bubble(30,30,"Why are you so sad?",400)}`),
+    vv3:()=>scene(`<rect width="800" height="520" fill="#E5DBFF"/><rect y="380" width="800" height="140" fill="#748FFC"/>${pupRP(330,560,3.4,{mood:"sick"})}<path d="M520 120 h80 v-30 h40 v30 h80 v40 h-80 v30 h-40 v-30 h-80Z" fill="#fff" stroke="#E8333A" stroke-width="5"/>`),
+    vv4:()=>roomRP(`<rect x="120" y="300" width="120" height="16" fill="#8C5A2B" stroke="${O}" stroke-width="3"/><path d="M140 316 V400 M220 316 V400" stroke="#8C5A2B" stroke-width="8"/><rect x="150" y="270" width="60" height="32" rx="6" fill="#343A40" stroke="${O}" stroke-width="3"/><path d="M200 280 C260 250 280 330 330 300" stroke="${O}" stroke-width="3" fill="none"/>${girlRP(380,470,1.2,"wave","talk")}${bubble(470,30,"She can help!",250)}`),
+    vv5:()=>yardCB(`${vanVV(170,470,.9,"#F8F9FA","VET")}${pupRP(560,480,1.9,{mood:"sick"})}${vetVV(400,470,.9,"reach","joy")}`),
+    vv6:()=>yardCB(`${vanVV(150,470,.8,"#F8F9FA","VET")}${pupRP(580,480,1.9,{mood:"sneeze"})}${[0,1,2,3].map(i=>`<path d="M${500-i*10} ${330+i*14} L${330-i*20} ${300+i*40}" stroke="#74C0FC" stroke-width="6" stroke-linecap="round"/>`).join("")}${vetVV(300,430,.8,"up","wow",false).replace('translate(300 430)','translate(300 430) rotate(-25)')}${girlRP(120,480,.7,"up","wow")}${bubble(450,20,"Ah-chooooo!",260)}`),
+    vv7:()=>yardCB(`${houseVV(560,460,1.1)}${pupRP(560,480,1.8,{mood:"happy"})}${vetVV(320,470,.95,"point","joy")}<rect x="370" y="350" width="40" height="56" rx="8" fill="#FFD43B" stroke="${O}" stroke-width="3"/>`),
+    vv8:()=>yardCB(`${pupRP(520,500,2.4,{mood:"happy"})}${vetVV(300,470,1,"wave","joy")}${heart(420,140,1.3)}${heart(480,90,.8)}`),
+    /* ---- Get the Nuts! ---- */
+    gn1:()=>streetVV(`${vanVV(380,450,1.1,"#FFE066","DAN'S")}${kid({x:560,y:500,s:.7,pose:"stand",mood:"wow",shirt:"#fff",pants:"#63E6BE",hair:"#2B2B2B"})}${nutsVV(22,520,760,380,500,4)}${sackVV(600,470,.7)}${pupRP(110,500,1.3,{mood:"wow"})}`),
+    gn2:()=>streetVV(`${nutsVV(26,40,760,370,505,5)}${pupRP(420,500,2,{mood:"wow"})}${fluffCB(170,500,.7,{mood:"wow"})}${pupCB(640,500,.8,{col:DOGY,mood:"wow"})}${bubble(30,20,"We must help Dan!",380)}`),
+    gn3:()=>streetVV(`${nutsVV(20,40,760,380,505,6)}${pupRP(560,500,1.9)}${fluffCB(180,500,.8)}${pupCB(330,500,.9,{col:DOGY})}${sackVV(470,500,.6)}`),
+    gn4:()=>scene(`<rect width="800" height="520" fill="#CFEFFF"/><rect y="300" width="800" height="220" fill="#8CCB5E"/><rect x="430" y="40" width="120" height="400" fill="#8C6A4A" stroke="${O}" stroke-width="4"/><circle cx="490" cy="40" r="140" fill="#51A33D" stroke="${O}" stroke-width="4"/>${[[380,470],[420,460],[340,480],[560,470],[600,480]].map(([a,b])=>nutVV(a,b,1.1)).join("")}${pupCB(200,480,1.5,{col:DOGY,mood:"happy"})}${sackVV(680,490,.9)}${bubble(30,20,"I see nuts!",210)}`),
+    gn5:()=>streetVV(`${pupRP(440,500,2.1,{mood:"happy"})}${sackVV(530,330,.9)}${fluffCB(200,500,.8)}${pupCB(320,500,.8,{col:DOGY})}${bubble(30,20,"Hop up!",170)}`),
+    gn6:()=>streetVV(`${vanVV(620,450,.8,"#FFE066","DAN'S")}${g("translate(300 500) rotate(-6)",pupRP(0,0,1.9,{sit:false}))}${sackVV(380,360,.8)}${fluffCB(260,300,.35)}${pupCB(220,320,.35,{col:DOGY})}${[0,1,2].map(i=>`<path d="M${120-i*10} ${380+i*30} h-70" stroke="${O}" stroke-width="5" stroke-linecap="round" opacity=".5"/>`).join("")}`),
+    gn7:()=>streetVV(`${vanVV(380,450,1.1,"#FFE066","DAN'S")}${sackVV(560,470,1)}${kid({x:680,y:500,s:.7,pose:"up",mood:"joy",shirt:"#fff",pants:"#63E6BE",hair:"#2B2B2B"})}${pupRP(110,500,1.5)}${[[300,120],[460,100],[620,140]].map(([a,b])=>sparkle(a,b,1)).join("")}`),
+    gn8:()=>streetVV(`${vanVV(600,450,.8,"#FFE066","DAN'S")}${pupRP(260,500,2.1)}${kid({x:470,y:470,s:.9,pose:"hold",mood:"joy",shirt:"#fff",pants:"#63E6BE",hair:"#2B2B2B"})}<path d="M420 350 h100 M410 340 a16 16 0 1 0 0 20 M530 340 a16 16 0 1 1 0 20" stroke="#C08040" stroke-width="16" fill="none" stroke-linecap="round"/>${bubble(420,20,"Thank you!",230)}`),
+  });
+  /* ===== Clifford 2 : Clifford and the Big Ship (0410) · A Kiss for Cleo (0406) ===== */
+  const willBS=(x,y,s=1,pose="stand",mood="joy",flip=false)=>g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`${kid({x:0,y:0,s:1,pose,mood,shirt:"#FFD43B",pants:"#2F9E44",hair:"#2B2B2B"})}<path d="M-34 -184 Q0 -214 34 -184 L36 -176 H-34Z" fill="#4C6EF5" stroke="${O}" stroke-width="3"/><path d="M30 -180 h28 v8 h-30Z" fill="#4C6EF5" stroke="${O}" stroke-width="3"/>`);
+  const beachBS=(inner)=>scene(`<rect width="800" height="520" fill="#FFF3BF"/><circle cx="700" cy="70" r="36" fill="#FFE066" stroke="#FAB005" stroke-width="4"/><rect y="200" width="800" height="90" fill="#74C0FC"/>${[[80,230],[300,250],[540,236]].map(([a,b])=>`<path d="M${a} ${b} q16 -12 32 0 t32 0" stroke="#fff" stroke-width="4" fill="none"/>`).join("")}<path d="M0 290 Q400 270 800 290 V520 H0Z" fill="#F2D27A"/>${inner}`);
+  const shellBS=(x,y,s=1,c="#FFC9C9")=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M0 0 L-16 -20 Q0 -34 16 -20Z" fill="${c}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 0 L-8 -26 M0 0 V-30 M0 0 L8 -26" stroke="${O}" stroke-width="1.5"/>`);
+  const shellsBS=(n,x0,x1,y0,y1)=>{ let r=31; const R=()=>{ r=(r*7919+13)%10007; return r/10007; }; const cs=["#FFC9C9","#FFE8A3","#D0BFFF","#99E9F2"]; return [...Array(n)].map((_,i)=>shellBS(Math.round(x0+R()*(x1-x0)),Math.round(y0+R()*(y1-y0)),.9,cs[i%4])).join(""); };
+  const pailBS=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-30 -46 Q0 -80 30 -46" stroke="#868E96" stroke-width="4" fill="none"/><path d="M-32 -46 H32 L24 0 H-24Z" fill="#4DABF7" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${shellBS(-8,-44,.8)}${shellBS(10,-46,.8,"#FFE8A3")}`);
+  const castleBS=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-80 0 V-60 H-60 V-74 H-44 V-60 H-20 V-100 H20 V-60 H44 V-74 H60 V-60 H80 V0Z" fill="#E9C46A" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M0 -100 V-140" stroke="${O}" stroke-width="4"/><path d="M0 -140 L30 -128 L0 -116Z" fill="#E8333A" stroke="${O}" stroke-width="3"/>`);
+  const linerBS=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-120" y="-190" width="44" height="70" fill="#E8333A" stroke="${O}" stroke-width="4"/><rect x="-40" y="-190" width="44" height="70" fill="#E8333A" stroke="${O}" stroke-width="4"/><path d="M-98 -196 q-10 -30 20 -40 q30 -10 40 -40" stroke="#ADB5BD" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/><rect x="-200" y="-124" width="360" height="54" fill="#fff" stroke="${O}" stroke-width="4"/>${[...Array(8)].map((_,i)=>`<circle cx="${-176+i*44}" cy="-97" r="9" fill="#A5D8FF" stroke="${O}" stroke-width="3"/>`).join("")}<path d="M-240 -70 H240 L200 0 H-200Z" fill="#364FC7" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`);
+  const dockBS=(x,y,w=300)=>`<rect x="${x}" y="${y}" width="${w}" height="24" fill="#A0703A" stroke="${O}" stroke-width="4"/>${[0,1,2,3].map(i=>`<rect x="${x+10+i*(w-30)/3}" y="${y+24}" width="16" height="70" fill="#8C5A2B" stroke="${O}" stroke-width="3"/>`).join("")}`;
+  const burgerBS=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-30 -10 Q0 -44 30 -10Z" fill="#E0A04A" stroke="${O}" stroke-width="3"/><rect x="-32" y="-12" width="64" height="10" rx="5" fill="#F4E3B5" stroke="${O}" stroke-width="2.5"/><rect x="-30" y="-2" width="60" height="12" rx="6" fill="#E0A04A" stroke="${O}" stroke-width="3"/>`);
+  const kipKC=(x,y,s=1,pose="stand",mood="joy",flip=false)=>kid({x,y,s,pose,mood,flip,shirt:"#40C057",pants:"#364FC7",hair:"#C2410C"});
+  const kitKC=(x,y,s=1,c="#FFB84D",o={})=>g(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,`<path d="M30 -20 q30 -6 26 -36" stroke="${O}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30 -20 q30 -6 26 -36" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="6" cy="-20" rx="30" ry="20" fill="${c}" stroke="${O}" stroke-width="3.5"/><circle cx="-24" cy="-48" r="22" fill="${c}" stroke="${O}" stroke-width="3.5"/><path d="M-40 -62 L-38 -84 L-24 -68Z M-10 -64 L-8 -86 L-22 -70Z" fill="${c}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>${o.wet?`<path d="M-32 -50 l6 4 l-6 4 M-14 -50 l-6 4 l6 4" stroke="${O}" stroke-width="2.5" fill="none"/>`:`<circle cx="-30" cy="-50" r="3" fill="${O}"/><circle cx="-16" cy="-50" r="3" fill="${O}"/>`}<path d="M-26 -40 q3 3 6 0" stroke="${O}" stroke-width="2" fill="none"/><path d="M-44 -44 h-12 M-4 -44 h12" stroke="${O}" stroke-width="1.5"/>`);
+  const parkKC=(inner,lake=false)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(100,330,1)}${tree(700,320,.9)}<rect y="300" width="800" height="220" fill="#94D82D"/>${lake?`<ellipse cx="560" cy="420" rx="260" ry="70" fill="#4DABF7" stroke="#1C7ED6" stroke-width="4"/><path d="M420 410 q16 -10 32 0 t32 0 M560 440 q16 -10 32 0 t32 0" stroke="#fff" stroke-width="4" fill="none"/>`:""}${inner}`);
+  const kissKC=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-16 0 Q-8 -12 0 -4 Q8 -12 16 0 Q8 10 0 6 Q-8 10 -16 0Z" fill="#F06595" stroke="${O}" stroke-width="2"/>`);
+
+  Object.assign(S,{
+    /* ---- Clifford and the Big Ship ---- */
+    bs1:()=>beachBS(`${castleBS(160,440,1)}${willBS(300,470,.8,"wave")}${pupCB(420,470,.8,{col:"#F5C542"})}${ballCB(520,330,30)}${fluffCB(600,470,.7)}${pupRP(700,480,1.3)}`),
+    bs2:()=>scene(`<rect width="800" height="520" fill="#FFF3BF"/><circle cx="700" cy="70" r="36" fill="#FFE066"/><rect y="220" width="800" height="300" fill="#74C0FC"/>${linerBS(560,250,1)}${dockBS(20,300,240)}<path d="M240 440 H520 L490 480 H270Z" fill="#FCC419" stroke="${O}" stroke-width="4"/>${[290,350,410,470].map((a,i)=>g(`translate(${a} 440) scale(.4)`,kidHead({mood:"joy",hair:i===2?"#2B2B2B":"#495057",girl:i===1}))).join("")}${bubble(20,20,"Look! A big ship.",320)}`),
+    bs3:()=>beachBS(`${pupRP(560,500,2.1,{mood:"happy"})}${willBS(250,480,1,"hold")}${pailBS(330,480,1)}${shellsBS(8,100,460,330,500)}`),
+    bs4:()=>scene(`<rect width="800" height="520" fill="#FFF9DB"/><rect y="330" width="800" height="190" fill="#C08A4A"/><rect x="60" y="290" width="520" height="30" rx="6" fill="#F8F9FA" stroke="${O}" stroke-width="4"/>${kid({x:180,y:440,s:1,pose:"hold",mood:"joy",shirt:"#fff",pants:"#4DABF7",hair:"#2B2B2B"})}${burgerBS(180,390,.8)}${willBS(400,440,.85,"hold")}${burgerBS(400,400,.7)}${pupCB(660,480,1.2,{col:"#F5C542"})}<ellipse cx="660" cy="490" rx="56" ry="12" fill="#E9ECEF" stroke="${O}" stroke-width="3"/>${bubble(500,30,"Yum!",150)}`),
+    bs5:()=>beachBS(`<ellipse cx="300" cy="420" rx="140" ry="40" fill="#C8A06A" stroke="${O}" stroke-width="3"/>${shellsBS(12,180,420,390,440)}${willBS(160,490,.9,"point")}${pailBS(90,500,.8)}${pupRP(620,500,1.9,{mood:"happy"})}`),
+    bs6:()=>scene(`<rect width="800" height="520" fill="#FFF3BF"/><rect y="200" width="800" height="110" fill="#74C0FC"/>${linerBS(600,290,.7)}<path d="M0 310 H800 V520 H0Z" fill="#F2D27A"/>${dockBS(0,300,800)}${pupRP(220,500,1.8,{mood:"wow"})}${kid({x:460,y:470,s:.85,pose:"point",mood:"joy",shirt:"#fff",pants:"#4DABF7",hair:"#2B2B2B"})}${kid({x:560,y:470,s:.85,pose:"hold",mood:"joy",shirt:"#F783AC",pants:"#7048E8",hair:"#2B2B2B",girl:true})}${willBS(680,470,.8,"reach")}${bubble(500,20,"Woo! Woo!",200)}`),
+    bs7:()=>scene(`<rect width="800" height="520" fill="#FFF3BF"/><rect y="260" width="800" height="260" fill="#74C0FC"/>${linerBS(560,300,.9)}${dockBS(0,300,260)}${willBS(260,350,.85,"up","wow").replace('translate(260 350)','translate(260 350) rotate(20)')}<path d="M330 340 q40 60 0 120" stroke="${O}" stroke-width="3" fill="none" stroke-dasharray="8 8"/>${bubble(20,20,"Oh, no!",160)}`),
+    bs8:()=>scene(`<rect width="800" height="520" fill="#FFF3BF"/><rect y="230" width="800" height="290" fill="#74C0FC"/>${linerBS(560,300,1)}${pupRP(240,520,2.2,{mood:"happy"})}${willBS(380,230,.6,"up")}${[[600,120],[680,160],[520,150]].map(([a,b])=>sparkle(a,b,1)).join("")}${bubble(20,20,"Hooray!",170)}`),
+    /* ---- A Kiss for Cleo ---- */
+    kc1:()=>parkKC(`<rect x="430" y="150" width="220" height="180" fill="#FFE8A3" stroke="${O}" stroke-width="5"/><path d="M410 160 L540 70 L670 160Z" fill="#E8590C" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><rect x="520" y="240" width="44" height="90" fill="#8C5A2B" stroke="${O}" stroke-width="4"/>${[[455,180],[590,180]].map(([a,b])=>`<rect x="${a}" y="${b}" width="40" height="36" fill="#A5D8FF" stroke="${O}" stroke-width="3"/>`).join("")}${kipKC(330,470,1.05,"wave")}${fluffCB(150,480,1)}${heart(220,330,1)}`),
+    kc2:()=>parkKC(`${kipKC(480,470,1.1,"point","angry")}${fluffCB(240,480,1,{mood:"sad"})}${bubble(450,20,"Go!",130)}`),
+    kc3:()=>parkKC(`${kipKC(420,470,1.1,"hold","joy")}${kitKC(400,370,.8)}${kitKC(450,360,.8,"#FFE066",{flip:true})}${kissKC(420,300,1)}${fluffCB(150,480,.8,{mood:"sad"})}`),
+    kc4:()=>parkKC(`${kipKC(300,470,1.05,"hold","joy")}${kitKC(560,480,.8)}${kitKC(660,470,.8,"#FFE066")}${motionV(520,440,3,50)}${fluffCB(140,480,.7)}`),
+    kc5:()=>parkKC(`${kitKC(500,420,.7,"#FFB84D",{wet:true})}${kitKC(600,430,.7,"#FFE066",{wet:true})}${[[480,380],[620,390]].map(([a,b])=>drop(a,b,.8)).join("")}${kipKC(200,480,1,"up","wow")}${bubble(20,20,"Help! Help!",230)}`,true),
+    kc6:()=>parkKC(`${fluffCB(540,450,1.1)}${kitKC(560,320,.6,"#FFB84D",{wet:true})}${kitKC(640,350,.6,"#FFE066",{wet:true})}${kipKC(180,480,.9,"up","wow")}`,true),
+    kc7:()=>parkKC(`${kipKC(460,480,1.05,"hug","joy")}${fluffCB(320,470,.95)}${kissKC(380,330,1.2)}${kitKC(220,480,.7)}${kitKC(150,480,.7,"#FFE066")}${heart(400,200,1.2)}`),
+    kc8:()=>parkKC(`${fluffCB(380,480,1.4)}${[[260,200,1],[520,180,1.3],[430,120,.8]].map(([a,b,k])=>heart(a,b,k)).join("")}${[[160,140],[640,140]].map(([a,b])=>sparkle(a,b,1)).join("")}`),
+  });
+  /* ===== Clifford 2 : Fizz (0416) · Clifford and the Bath (0409) ===== */
+  const vazFZ=(x,y,s=1,pose="stand",mood="joy",flip=false)=>kid({x,y,s,pose,mood,flip,shirt:"#E8590C",pants:"#364FC7",hair:"#2B2B2B"});
+  const samFZ=(x,y,s=1,pose="stand",mood="joy",flip=false)=>g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`${kid({x:0,y:0,s:1,pose,mood,shirt:"#1971C2",pants:"#495057",hair:"#2B2B2B",skin:"#A0673C"})}<path d="M-26 -100 H26 L30 -40 H-30Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M-36 -188 Q0 -214 36 -188 L34 -176 H-34Z" fill="#FFD43B" stroke="${O}" stroke-width="3"/><path d="M-34 -182 H34" stroke="#2F9E44" stroke-width="5"/>`);
+  const dinerFZ=(inner)=>scene(`<rect width="800" height="520" fill="#E6FCF5"/><rect x="560" y="60" width="160" height="120" rx="8" fill="#D0EBFF" stroke="#7048E8" stroke-width="6"/><rect x="60" y="70" width="120" height="70" rx="6" fill="#FFF3BF" stroke="${O}" stroke-width="3"/><text x="120" y="114" text-anchor="middle" font-family="Arial" font-weight="900" font-size="20" fill="#E8590C">SODA</text><rect y="320" width="800" height="200" fill="#9775FA"/><rect y="300" width="800" height="28" fill="#B197FC" stroke="${O}" stroke-width="4"/>${inner}`);
+  const cupFZ=(x,y,s=1,o={})=>{ const {c="#63E6BE",bub=0,fly=false,fancy=false}=o; const bubbles=[...Array(bub)].map((_,i)=>`<circle cx="${-14+(i*11)%30}" cy="${-20-(i*17)%60}" r="${3+(i%3)}" fill="#fff" opacity=".85"/>`).join("")+(bub>6?[...Array(6)].map((_,i)=>`<circle cx="${-20+i*8}" cy="${-96-(i%2)*14}" r="4" fill="#fff" stroke="#74C0FC" stroke-width="2"/>`).join(""):"");
+    const body= fancy? `<path d="M-30 -84 Q-30 -40 -8 -30 V-8 H-20 V0 H20 V-8 H8 V-30 Q30 -40 30 -84Z" fill="#D0EBFF" fill-opacity=".6" stroke="${O}" stroke-width="4"/><path d="M-26 -74 Q-26 -42 0 -36 Q26 -42 26 -74Z" fill="${c}"/>` : `<path d="M-26 -84 L-20 0 H20 L26 -84Z" fill="#D0EBFF" fill-opacity=".6" stroke="${O}" stroke-width="4"/><path d="M-23 -64 L-19 -4 H19 L23 -64Z" fill="${c}"/>`;
+    return g(`translate(${x} ${y}) scale(${s})`,`${body}${bubbles}${fly?`<g transform="translate(40 -100)"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#2F9E44" stroke="${O}" stroke-width="2.5"/><ellipse cx="-6" cy="-12" rx="8" ry="12" fill="#E7F5FF" fill-opacity=".8" stroke="${O}" stroke-width="2"/><ellipse cx="8" cy="-12" rx="8" ry="12" fill="#E7F5FF" fill-opacity=".8" stroke="${O}" stroke-width="2"/><circle cx="10" cy="-2" r="4" fill="#C2410C"/></g>`:""}`); };
+  const buzzFZ=(x,y,s=1)=>`<text x="${x}" y="${y}" font-family="Arial Black,Arial" font-weight="900" font-size="${40*s}" fill="#FFD43B" stroke="${O}" stroke-width="2">BUZZ</text>`;
+  const washCB=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/><rect y="400" width="800" height="120" fill="#ADB5BD"/><rect x="200" y="90" width="440" height="330" fill="#FFE8A3" stroke="${O}" stroke-width="5"/><rect x="250" y="160" width="340" height="260" fill="#495057" stroke="${O}" stroke-width="4"/><rect x="300" y="40" width="240" height="56" rx="26" fill="#FCC2D7" stroke="${O}" stroke-width="4"/><text x="420" y="78" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${O}">CAR WASH</text>${inner}`);
+  const brushCB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M0 -110 V110" stroke="#868E96" stroke-width="10"/>${[...Array(12)].map((_,i)=>`<path d="M0 ${-100+i*18} h-34 M0 ${-100+i*18} h34" stroke="#C08A4A" stroke-width="10" stroke-linecap="round"/>`).join("")}`);
+  const mudCB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="0" rx="130" ry="36" fill="#7A4B24" stroke="${O}" stroke-width="4"/>${[[-60,-30],[20,-44],[70,-26]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="10" fill="#7A4B24" stroke="${O}" stroke-width="3"/>`).join("")}`);
+  const sandCB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-150 0 L-120 -70 H120 L150 0Z" fill="#B07A44" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M-128 -10 L-104 -60 H104 L128 -10Z" fill="#F2D27A"/>`);
+  const rockCB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-150 0 Q-140 -160 -40 -220 Q60 -250 110 -160 Q160 -80 150 0Z" fill="#ADB5BD" stroke="${O}" stroke-width="5"/><path d="M-60 -150 q30 -20 60 -8 M40 -90 q30 -10 50 10" stroke="#868E96" stroke-width="5" fill="none"/>`);
+  const parkCB=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(90,320,1)}${tree(720,310,.9)}<rect y="300" width="800" height="220" fill="#8CCB5E"/>${inner}`);
+  const TBY={col:"#F5C542"};
+
+  Object.assign(S,{
+    /* ---- Fizz ---- */
+    fz1:()=>dinerFZ(`${samFZ(560,300,1,"wave")}${vazFZ(230,470,1.1,"wave")}<rect x="100" y="400" width="14" height="80" fill="#FFA94D" stroke="${O}" stroke-width="3"/><ellipse cx="107" cy="398" rx="36" ry="10" fill="#FFA94D" stroke="${O}" stroke-width="3"/>${bubble(20,20,"Hi!",110)}${bubble(610,190,"Hi!",110)}`),
+    fz2:()=>dinerFZ(`${vazFZ(400,470,1.3,"hold")}<rect x="320" y="300" width="160" height="110" rx="6" fill="#FFD43B" stroke="${O}" stroke-width="4"/><text x="400" y="364" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="${O}">MENU</text>${cupFZ(640,300,1,{c:"#E8333A",bub:10})}${bubble(20,20,"Soda pop with fizz!",360)}`),
+    fz3:()=>dinerFZ(`${samFZ(520,300,1,"reach")}${cupFZ(400,300,.9)}${vazFZ(230,470,1.1,"up")}`),
+    fz4:()=>dinerFZ(`${vazFZ(380,480,1.4,"hold","sad")}${cupFZ(380,320,.9)}${bubble(20,20,"No, no, no!",230)}<text x="560" y="250" font-family="Arial" font-weight="900" font-size="36" fill="#868E96">flat...</text>`),
+    fz5:()=>dinerFZ(`${samFZ(560,300,1,"reach")}${cupFZ(420,300,.9,{c:"#845EF7",fancy:true,fly:true})}${buzzFZ(470,170,1)}${vazFZ(220,470,1.1,"stand","angry")}`),
+    fz6:()=>dinerFZ(`${cupFZ(400,420,2.4,{c:"#845EF7",fancy:true,fly:true})}${buzzFZ(560,130,1.4)}${buzzFZ(80,200,1)}`),
+    fz7:()=>dinerFZ(`${samFZ(560,300,1,"hold")}${vazFZ(260,470,1.1,"hold","joy")}${cupFZ(260,370,.8,{c:"#845EF7",fancy:true,bub:14})}`),
+    fz8:()=>dinerFZ(`${samFZ(600,300,.9,"wave")}${vazFZ(330,480,1.4,"up","joy")}${cupFZ(470,240,.8,{c:"#845EF7",fancy:true,bub:14})}${[[160,140],[560,120]].map(([a,b])=>sparkle(a,b,1)).join("")}${bubble(20,20,"Fine!",140)}`),
+    /* ---- Clifford and the Bath ---- */
+    cb1:()=>parkCB(`${pupRP(520,500,2.2)}${girlRP(220,480,1,"wave","talk")}${bubble(20,20,"Come with me!",290)}`),
+    cb2:()=>washCB(`${pupRP(420,420,1.9,{mood:"shut"})}${brushCB(290,290,1)}${brushCB(560,290,1)}${bubFM([[330,200,16],[520,180,20],[420,150,14],[600,240,12]])}${girlRP(110,470,.8,"up","wow")}`),
+    cb3:()=>parkCB(`${pupRP(560,500,2)}${girlRP(330,480,1,"wave")}${fluffCB(170,490,.9)}`),
+    cb4:()=>parkCB(`${mudCB(230,460,1.2)}${fluffCB(230,440,.8)}${pupRP(580,500,2,{mood:"wow"})}${bubble(20,20,"Play in the mud?",320)}`),
+    cb5:()=>parkCB(`${sandCB(240,480,1.2)}${fluffCB(240,440,.8)}${pupRP(580,500,2,{mood:"wow"})}${bubble(20,20,"Play in the sand?",330)}`),
+    cb6:()=>parkCB(`${sandCB(170,480,.8)}${mudCB(380,470,1)}${g("translate(560 500) rotate(-6)",pupRP(0,0,1.9,{sit:false}))}${motionV(300,400,3,60)}${bubble(20,20,"Help, Clifford!",290)}`),
+    cb7:()=>parkCB(`${rockCB(560,480,1.2)}${pupCB(570,220,.7,TBY)}${pupRP(220,500,1.9,{mood:"wow"})}${bubble(430,20,"I can't get down!",320)}`),
+    cb8:()=>parkCB(`${sandCB(400,480,1.6)}${pupRP(620,500,1.8,{mood:"happy"})}${fluffCB(320,420,.7)}${pupCB(460,420,.7,TBY)}${[[200,140],[420,110],[600,150]].map(([a,b])=>sparkle(a,b,1)).join("")}`),
+  });
   /*@@ART3 END@@*/
   const artFn = key => S[key] ? S[key]() : "";
   const CARDC=["#FFE3EC","#E3F3FF","#E6F7D8","#FFF4CC","#EDE6FF","#FFE8DC"];
@@ -7336,8 +7485,17 @@ const BOOK_SETS = {
           {en:"like", ko:"좋아하다", p:false}
         ],
         blank: {"before": "She wants to kiss", "after": ".", "answer": "him", "ko": "그녀는 그에게 뽀뽀하고 싶어한다.", "choices": ["they", "his", "him"]},
-        story: [],
-        gloss: {"new": "새로운", "him": "그에게, 그를", "kitten": "새끼 고양이", "lake": "호수", "fall": "~에 빠지다", "in": "~에 빠지다", "fall in": "~에 빠지다", "kiss": "뽀뽀하다", "want": "원하다", "said": "말했다", "they": "그들이, 그들은", "like": "좋아하다", "clifford": "클리포드 (큰 개 이름)", "cleo": "클레오 (강아지 이름)", "she": "그녀는", "wants": "원하다", "to": "~하는 것", "a": "하나의", "for": "~를 위한"}
+        story: [
+          {en:"Kip is a new kid. Cleo likes Kip. She wants to kiss him.", ko:"킵은 새로 온 아이예요. 클레오는 킵이 좋아요. 클레오는 킵에게 뽀뽀하고 싶어요.", art:"kc1"},
+          {en:"But Kip does not like dogs. And Kip does not like Cleo. “Go!” said Kip. Cleo is sad.", ko:"하지만 킵은 개를 좋아하지 않아요. 그리고 킵은 클레오도 좋아하지 않아요. “저리 가!” 킵이 말했어요. 클레오는 슬퍼요.", art:"kc2"},
+          {en:"Kip likes kittens. The kittens kiss Kip.", ko:"킵은 아기 고양이를 좋아해요. 아기 고양이들이 킵에게 뽀뽀해요.", art:"kc3"},
+          {en:"Kip kisses the kittens. The kittens run.", ko:"킵이 아기 고양이들에게 뽀뽀해요. 아기 고양이들이 달려가요.", art:"kc4"},
+          {en:"Oh, no! They fall in the lake! “Help! Help!”", ko:"이런! 아기 고양이들이 호수에 빠졌어요! “도와줘! 도와줘!”", art:"kc5"},
+          {en:"Cleo runs. She helps the kittens.", ko:"클레오가 달려가요. 클레오가 아기 고양이들을 구해 줘요.", art:"kc6"},
+          {en:"The kittens kiss Cleo. Kip kisses Cleo.", ko:"아기 고양이들이 클레오에게 뽀뽀해요. 킵도 클레오에게 뽀뽀해요.", art:"kc7"},
+          {en:"Cleo is happy!", ko:"클레오는 행복해요!", art:"kc8"}
+        ],
+        gloss: {"kip":"킵 (이름)", "kid":"아이", "likes":"좋아해요", "but":"하지만", "does":"(부정문에 쓰는 말)", "not":"~않다", "dogs":"개들", "go":"가!", "sad":"슬픈", "kittens":"아기 고양이들", "kisses":"뽀뽀해요", "run":"달리다", "oh":"오", "no":"안 돼", "help":"도와줘", "runs":"달려요", "helps":"도와줘요", "happy":"행복한", "new": "새로운", "him": "그에게, 그를", "kitten": "새끼 고양이", "lake": "호수", "fall": "~에 빠지다", "in": "~에 빠지다", "fall in": "~에 빠지다", "kiss": "뽀뽀하다", "want": "원하다", "said": "말했다", "they": "그들이, 그들은", "like": "좋아하다", "clifford": "클리포드 (큰 개 이름)", "cleo": "클레오 (강아지 이름)", "she": "그녀는", "wants": "원하다", "to": "~하는 것", "a": "하나의", "for": "~를 위한"}
       }
     ]
   },
@@ -7566,8 +7724,17 @@ const BOOK_SETS = {
           {en:"here", ko:"여기", p:false}
         ],
         blank: {"before": "The box is for Rex. This is", "after": ".", "answer": "his", "ko": "그 상자는 렉스를 위한 것이야. 이것은 그의 것이야.", "choices": ["it", "he's", "his"]},
-        story: [],
-        gloss: {"want": "원하다", "for": "~를 위한", "what": "무엇", "with": "~를 가지고, ~와 함께", "his": "그의, 그의 것", "will": "~할 것이다", "mad": "화가 난", "this": "이것", "ball": "공", "here": "여기", "clifford": "클리포드 (큰 개 이름)", "box": "상자", "rex": "렉스 (강아지 이름)", "cleo": "클레오 (강아지 이름)", "the": "그", "is": "~이다"}
+        story: [
+          {en:"“I want to see what is in the box,” said Cleo. “No, no, Cleo,” said Clifford. “The box is for Rex. This is his.”", ko:"“상자 안에 뭐가 있는지 보고 싶어.” 클레오가 말했어요. “안 돼, 안 돼, 클레오.” 클리포드가 말했어요. “그 상자는 렉스 거야. 이건 렉스 거야.”", art:"cx1"},
+          {en:"“Yes! Yes! I will see!” said Cleo.", ko:"“볼래! 볼래! 내가 볼 거야!” 클레오가 말했어요.", art:"cx2"},
+          {en:"It is a ball. “I will play with it!” said Cleo. “No, no, Cleo,” said Clifford. “The ball is for Rex. This is his.”", ko:"공이에요. “이걸 가지고 놀 거야!” 클레오가 말했어요. “안 돼, 안 돼, 클레오.” 클리포드가 말했어요. “그 공은 렉스 거야. 이건 렉스 거야.”", art:"cx3"},
+          {en:"“Yes, yes!” said Cleo. “I will play with it.” POP!", ko:"“놀 거야, 놀 거야!” 클레오가 말했어요. “이걸 가지고 놀 거야.” 펑!", art:"cx4"},
+          {en:"“Oh, no!” said Clifford. “Rex will be sad.”", ko:"“이런!” 클리포드가 말했어요. “렉스가 슬퍼할 거야.”", art:"cx5"},
+          {en:"“Here is Rex. Rex will be mad,” said Cleo.", ko:"“렉스가 왔어. 렉스가 화낼 거야.” 클레오가 말했어요.", art:"cx6"},
+          {en:"“I am sorry, Rex,” said Cleo. “It was a ball. It was for you.” “I like it as it is!” said Rex.", ko:"“미안해, 렉스.” 클레오가 말했어요. “그건 공이었어. 너한테 줄 거였어.” “나는 지금 이대로가 좋아!” 렉스가 말했어요.", art:"cx7"},
+          {en:"“We can play with it.”", ko:"“우리 이걸로 같이 놀 수 있어.”", art:"cx8"}
+        ],
+        gloss: {"i":"나", "see":"보다", "in":"~안에", "said":"말했다", "no":"안 돼", "yes":"응", "it":"그것", "play":"놀다", "pop":"펑!", "oh":"오", "be":"~이 되다", "sad":"슬픈", "am":"~이다", "sorry":"미안한", "was":"~였다", "you":"너", "like":"좋아하다", "as":"~대로", "we":"우리", "can":"~할 수 있다", "want": "원하다", "for": "~를 위한", "what": "무엇", "with": "~를 가지고, ~와 함께", "his": "그의, 그의 것", "will": "~할 것이다", "mad": "화가 난", "this": "이것", "ball": "공", "here": "여기", "clifford": "클리포드 (큰 개 이름)", "box": "상자", "rex": "렉스 (강아지 이름)", "cleo": "클레오 (강아지 이름)", "the": "그", "is": "~이다"}
       }
     ]
   },
@@ -7612,8 +7779,17 @@ const BOOK_SETS = {
           {en:"get", ko:"가져다주다, 얻다, 넣다", p:false}
         ],
         blank: {"before": "I can get", "after": "into the sack.", "answer": "them", "ko": "나는 그것들을 자루에 넣을 수 있어요.", "choices": ["them", "it", "we"]},
-        story: [],
-        gloss: {"nut": "견과", "sell": "팔다", "shop": "가게", "them": "그들을, 그것들을", "help": "돕다", "look": "찾다", "for": "찾다", "look for": "찾다", "sack": "자루, 봉지", "must": "~해야 한다", "these": "이것들", "get": "가져다주다, 얻다, 넣다", "clifford": "클리포드 (큰 개 이름)", "nuts": "견과들", "i": "나는", "can": "~할 수 있다", "into": "~안으로", "the": "그"}
+        story: [
+          {en:"Dan has nuts in his van. He will sell the nuts in his shop. Oh, no! The nuts fall.", ko:"댄의 승합차에 견과류가 있어요. 댄은 가게에서 견과류를 팔 거예요. 이런! 견과류가 떨어져요.", art:"gn1"},
+          {en:"“We must help Dan,” said Clifford. “But how can we get all the nuts?”", ko:"“우리가 댄을 도와야 해.” 클리포드가 말했어요. “그런데 견과류를 어떻게 다 모으지?”", art:"gn2"},
+          {en:"Clifford, Cleo, and T-Bone look for nuts.", ko:"클리포드, 클레오, 티본이 견과류를 찾아요.", art:"gn3"},
+          {en:"“I see nuts,” said T-Bone. “I can get them into the sack.”", ko:"“견과류가 보여.” 티본이 말했어요. “내가 자루에 담을 수 있어.”", art:"gn4"},
+          {en:"“We must get these to Dan.” “Hop up!” said Cleo.", ko:"“이걸 댄에게 가져다줘야 해.” “올라타!” 클레오가 말했어요.", art:"gn5"},
+          {en:"Clifford runs. Clifford gets the nuts to Dan.", ko:"클리포드가 달려요. 클리포드가 견과류를 댄에게 가져다줘요.", art:"gn6"},
+          {en:"All the nuts are back!", ko:"견과류가 모두 돌아왔어요!", art:"gn7"},
+          {en:"“Thank you for getting the nuts,” said Dan.", ko:"“견과류를 찾아 줘서 고마워.” 댄이 말했어요.", art:"gn8"}
+        ],
+        gloss: {"dan":"댄 (이름)", "cleo":"클레오 (이름)", "t-bone":"티본 (이름)", "has":"가지고 있다", "van":"승합차", "oh":"오", "no":"안 돼", "fall":"떨어지다", "we":"우리", "but":"하지만", "how":"어떻게", "all":"모든", "see":"보다", "hop":"뛰어오르다", "up":"위로", "runs":"달려요", "gets":"가져다줘요", "back":"돌아온", "thank":"고마워하다", "getting":"가져다주기", "nut": "견과", "sell": "팔다", "shop": "가게", "them": "그들을, 그것들을", "help": "돕다", "look": "찾다", "for": "찾다", "look for": "찾다", "sack": "자루, 봉지", "must": "~해야 한다", "these": "이것들", "get": "가져다주다, 얻다, 넣다", "clifford": "클리포드 (큰 개 이름)", "nuts": "견과들", "i": "나는", "can": "~할 수 있다", "into": "~안으로", "the": "그"}
       }
     ]
   },
@@ -7658,8 +7834,17 @@ const BOOK_SETS = {
           {en:"real", ko:"진짜의", p:false}
         ],
         blank: {"before": "", "after": "name was Clifford.", "answer": "His", "ko": "그의 이름은 클리포드였다.", "choices": ["He's", "His", "Him"]},
-        story: [],
-        gloss: {"now": "이제", "than": "~보다", "even": "비록 ~일지라도", "if": "비록 ~일지라도", "even if": "비록 ~일지라도", "hope": "희망한다", "hug": "포옹", "grew": "자랐다", "up": "자랐다", "grew up": "자랐다", "stop": "멈추다", "name": "이름", "him": "그를", "real": "진짜의", "clifford": "클리포드 (큰 개 이름)", "his": "그의", "was": "~였다", "small": "작은", "red": "빨간", "puppy": "강아지"}
+        story: [
+          {en:"Emily Elizabeth had a puppy. His name was Clifford. Clifford the puppy was very, very small. He was smaller than a toy. But he was a real dog.", ko:"에밀리 엘리자베스에게는 강아지가 있었어요. 강아지 이름은 클리포드였어요. 강아지 클리포드는 아주아주 작았어요. 장난감보다도 작았어요. 하지만 진짜 강아지였어요.", art:"rp1"},
+          {en:"“You are too small,” she said. “I hope you grow. But I love you even if you are small.”", ko:"“너는 너무 작구나.” 에밀리가 말했어요. “네가 자라면 좋겠어. 하지만 네가 작아도 나는 너를 사랑해.”", art:"rp3"},
+          {en:"She gave him a hug. Clifford loved Emily Elizabeth, too.", ko:"에밀리는 클리포드를 꼭 안아 주었어요. 클리포드도 에밀리 엘리자베스를 사랑했어요.", art:"rp4"},
+          {en:"Clifford the puppy grew up . . .", ko:"강아지 클리포드는 자라고...", art:"rp5"},
+          {en:"and up . . .", ko:"또 자라고...", art:"rp6"},
+          {en:"and up!", ko:"또 자랐어요!", art:"rp7"},
+          {en:"“You are very, very big now! You can stop,” said Emily Elizabeth.", ko:"“너 이제 아주아주 커졌어! 이제 그만 커도 돼.” 에밀리 엘리자베스가 말했어요.", art:"rp8"},
+          {en:"And he did!", ko:"그리고 정말 그만 컸어요!", art:"rp9"}
+        ],
+        gloss: {"emily":"에밀리 (이름)", "elizabeth":"엘리자베스 (이름)", "had":"가지고 있었다", "very":"아주", "smaller":"더 작은", "he":"그는", "toy":"장난감", "but":"하지만", "dog":"개", "you":"너", "are":"~이다", "too":"너무 / ~도", "she":"그녀는", "said":"말했다", "i":"나", "grow":"자라다", "love":"사랑하다", "gave":"주었다", "loved":"사랑했다", "big":"큰", "can":"~할 수 있다", "did":"했다", "now": "이제", "than": "~보다", "even": "비록 ~일지라도", "if": "비록 ~일지라도", "even if": "비록 ~일지라도", "hope": "희망한다", "hug": "포옹", "grew": "자랐다", "up": "자랐다", "grew up": "자랐다", "stop": "멈추다", "name": "이름", "him": "그를", "real": "진짜의", "clifford": "클리포드 (큰 개 이름)", "his": "그의", "was": "~였다", "small": "작은", "red": "빨간", "puppy": "강아지"}
       }
     ]
   },
@@ -7681,8 +7866,17 @@ const BOOK_SETS = {
           {en:"get well", ko:"나아지다", p:true}
         ],
         blank: {"before": "She", "after": "Clifford.", "answer": "looks at", "ko": "그녀는 클리포드를 본다.", "choices": ["looks for", "looks at", "looks back"]},
-        story: [],
-        gloss: {"vet": "수의사", "visit": "방문", "wet": "젖은", "why": "왜", "look": "~를 보다", "at": "~를 보다", "look at": "~를 보다", "nose": "코", "sick": "아픈", "call": "부르다, 전화하다", "let": "~하자 (Let + us)", "'s": "~하자 (Let + us)", "let's": "~하자 (Let + us)", "get": "나아지다", "well": "나아지다", "get well": "나아지다", "clifford": "클리포드 (큰 개 이름)", "she": "그녀는", "looks": "(looks at) ~를 보다", "vet's": "수의사의"}
+        story: [
+          {en:"Clifford sits and sits. He is sad.", ko:"클리포드가 앉아 있고 또 앉아 있어요. 클리포드는 슬퍼요.", art:"vv1"},
+          {en:"“Hello, Clifford,” said Emily Elizabeth. “Why are you so sad?”", ko:"“안녕, 클리포드.” 에밀리 엘리자베스가 말했어요. “왜 그렇게 슬퍼?”", art:"vv2"},
+          {en:"Clifford’s eyes are red. Clifford’s nose is wet. Clifford is sick!", ko:"클리포드의 눈이 빨개요. 클리포드의 코가 젖었어요. 클리포드가 아파요!", art:"vv3"},
+          {en:"“Let’s call the vet,” said Emily Elizabeth. “She can help!”", ko:"“수의사 선생님을 부르자.” 에밀리 엘리자베스가 말했어요. “선생님이 도와주실 거야!”", art:"vv4"},
+          {en:"The vet comes in a big van. She looks at Clifford.", ko:"수의사 선생님이 큰 승합차를 타고 와요. 선생님이 클리포드를 살펴봐요.", art:"vv5"},
+          {en:"Ah-chooooo!", ko:"에취이이이!", art:"vv6"},
+          {en:"Can the vet help Clifford? Yes! Clifford will get well.", ko:"수의사 선생님이 클리포드를 도와줄 수 있을까요? 네! 클리포드는 다 나을 거예요.", art:"vv7"},
+          {en:"Clifford likes the vet!", ko:"클리포드는 수의사 선생님이 좋아요!", art:"vv8"}
+        ],
+        gloss: {"clifford's":"클리포드의", "emily":"에밀리 (이름)", "elizabeth":"엘리자베스 (이름)", "sits":"앉아 있어요", "he":"그는", "hello":"안녕", "so":"그렇게", "eyes":"눈", "red":"빨간", "help":"돕다", "comes":"와요", "big":"큰", "van":"승합차", "ah-chooooo":"에취!", "likes":"좋아해요", "vet": "수의사", "visit": "방문", "wet": "젖은", "why": "왜", "look": "~를 보다", "at": "~를 보다", "look at": "~를 보다", "nose": "코", "sick": "아픈", "call": "부르다, 전화하다", "let": "~하자 (Let + us)", "'s": "~하자 (Let + us)", "let's": "~하자 (Let + us)", "get": "나아지다", "well": "나아지다", "get well": "나아지다", "clifford": "클리포드 (큰 개 이름)", "she": "그녀는", "looks": "(looks at) ~를 보다", "vet's": "수의사의"}
       }
     ]
   },
@@ -7704,8 +7898,17 @@ const BOOK_SETS = {
           {en:"then", ko:"그때, 그 다음에", p:false}
         ],
         blank: {"before": "", "after": "he ran in the mud.", "answer": "Then", "ko": "그 다음에 그는 진흙 속을 달렸다.", "choices": ["Than", "Ten", "Then"]},
-        story: [],
-        gloss: {"bath": "목욕", "car": "세차장", "wash": "세차장", "car wash": "세차장", "beach": "해변", "met": "만났다", "can't": "할 수 없다 (can not)", "there": "거기", "park": "공원", "mud": "진흙", "down": "아래로", "then": "그때, 그 다음에", "clifford": "클리포드 (큰 개 이름)", "he": "그는", "ran": "달렸다", "in": "~안에서", "the": "그"}
+        story: [
+          {en:"“Come with me,” said Emily Elizabeth. “You will have a bath.”", ko:"“나랑 같이 가자.” 에밀리 엘리자베스가 말했어요. “너 목욕할 거야.”", art:"cb1"},
+          {en:"Clifford went to the car wash. He had a bath there.", ko:"클리포드는 세차장에 갔어요. 거기서 목욕을 했어요.", art:"cb2"},
+          {en:"Clifford and Emily Elizabeth met Cleo. Then Clifford and Cleo went to the park.", ko:"클리포드와 에밀리 엘리자베스는 클레오를 만났어요. 그다음 클리포드와 클레오는 공원에 갔어요.", art:"cb3"},
+          {en:"“Do you want to play in the mud with me?” said Cleo. “I can’t,” said Clifford. “I just had a bath.”", ko:"“나랑 진흙에서 놀래?” 클레오가 말했어요. “안 돼.” 클리포드가 말했어요. “나 방금 목욕했거든.”", art:"cb4"},
+          {en:"“Do you want to play in the sand with me?” said Cleo. “I can’t,” said Clifford. “I just had a bath.”", ko:"“나랑 모래에서 놀래?” 클레오가 말했어요. “안 돼.” 클리포드가 말했어요. “나 방금 목욕했거든.”", art:"cb5"},
+          {en:"Just then, T-Bone called. “Help, Clifford, help!” Clifford ran. He ran in the sand. Then he ran in the mud.", ko:"바로 그때 티본이 불렀어요. “도와줘, 클리포드, 도와줘!” 클리포드가 달려갔어요. 모래 위로 달렸어요. 그다음 진흙 위로 달렸어요.", art:"cb6"},
+          {en:"T-Bone was up on a big, big rock. “I can’t get down,” said T-Bone. “Help me, Clifford!”", ko:"티본은 아주아주 큰 바위 위에 올라가 있었어요. “못 내려가겠어.” 티본이 말했어요. “도와줘, 클리포드!”", art:"cb7"},
+          {en:"Then Clifford, Cleo, and T-Bone all had fun.", ko:"그다음 클리포드, 클레오, 티본은 모두 재미있게 놀았어요.", art:"cb8"}
+        ],
+        gloss: {"come":"오다, 가다", "with":"~와 함께", "me":"나", "said":"말했다", "emily":"에밀리 (이름)", "elizabeth":"엘리자베스 (이름)", "you":"너", "will":"~할 것이다", "have":"하다", "went":"갔다", "had":"했다", "cleo":"클레오 (이름)", "do":"(질문에 쓰는 말)", "want":"원하다", "play":"놀다", "i":"나", "just":"방금 / 바로", "sand":"모래", "t-bone":"티본 (이름)", "called":"불렀다", "help":"도와줘", "was":"~에 있었다", "up":"위에", "big":"큰", "rock":"바위", "get":"~하게 되다", "all":"모두", "fun":"재미", "bath": "목욕", "car": "세차장", "wash": "세차장", "car wash": "세차장", "beach": "해변", "met": "만났다", "can't": "할 수 없다 (can not)", "there": "거기", "park": "공원", "mud": "진흙", "down": "아래로", "then": "그때, 그 다음에", "clifford": "클리포드 (큰 개 이름)", "he": "그는", "ran": "달렸다", "in": "~안에서", "the": "그"}
       }
     ]
   },
@@ -7727,8 +7930,17 @@ const BOOK_SETS = {
           {en:"call", ko:"부르다", p:false}
         ],
         blank: {"before": "Oh, no! Will did not", "after": "the boat!", "answer": "get on", "ko": "오 이런! 윌은 배를 타지 않았다!", "choices": ["get up", "get off", "get on"]},
-        story: [],
-        gloss: {"ship": "배", "the": "태양, 해", "sun": "태양", "the sun": "태양, 해", "get": "(배/차에서) 내리다", "off": "(배/차에서) 내리다", "get off": "(배/차에서) 내리다", "on": "(배/차에) 타다", "get on": "(배/차에) 타다", "shell": "(조개) 껍데기", "look": "~을 찾다", "for": "~을 찾다", "look for": "~을 찾다", "soon": "곧", "bun": "빵", "dish": "접시, 그릇", "call": "부르다", "clifford": "클리포드 (큰 개 이름)", "oh": "오", "no": "이런", "will": "윌 (사람 이름)", "did": "(did not) ~하지 않았다", "not": "~않다", "boat": "배", "big": "큰"}
+        story: [
+          {en:"What a fun day! What a fun day in the sun!", ko:"정말 재미있는 날이에요! 햇볕 아래에서 정말 재미있는 날이에요!", art:"bs1"},
+          {en:"Look! A big ship. Mr. and Mrs. Chen and Will get off the ship.", ko:"봐요! 큰 배예요. 첸 씨 부부와 윌이 배에서 내려요.", art:"bs2"},
+          {en:"Will looks for shells. Clifford helps.", ko:"윌이 조개껍데기를 찾아요. 클리포드가 도와줘요.", art:"bs3"},
+          {en:"Mr. Chen and Will get fish in a bun. T-Bone gets fish in his dish, too! Yum!", ko:"첸 씨와 윌은 빵에 든 생선을 먹어요. 티본도 자기 그릇에 생선을 받아요! 냠!", art:"bs4"},
+          {en:"Will looks for shells. Clifford helps.", ko:"윌이 조개껍데기를 찾아요. 클리포드가 도와줘요.", art:"bs5"},
+          {en:"Woo! Woo! The ship calls. The ship will go soon.", ko:"뿌우! 뿌우! 배가 소리를 내요. 배가 곧 떠날 거예요.", art:"bs6"},
+          {en:"Oh, no! Will did not get on the boat!", ko:"이런! 윌이 배에 타지 못했어요!", art:"bs7"},
+          {en:"Clifford gets Will to the ship! Hooray!", ko:"클리포드가 윌을 배까지 데려다줘요! 만세!", art:"bs8"}
+        ],
+        gloss: {"what":"정말 (감탄)", "fun":"재미있는", "day":"날", "mr.":"~씨 (남자)", "mrs.":"~씨 (부인)", "chen":"첸 (이름)", "looks":"찾아요", "shells":"조개껍데기", "helps":"도와줘요", "fish":"생선", "t-bone":"티본 (이름)", "gets":"받아요, 데려다줘요", "too":"~도", "yum":"냠", "woo":"뿌우 (배 소리)", "calls":"소리를 내요", "go":"가다", "hooray":"만세", "ship": "배", "the": "태양, 해", "sun": "태양", "the sun": "태양, 해", "get": "(배/차에서) 내리다", "off": "(배/차에서) 내리다", "get off": "(배/차에서) 내리다", "on": "(배/차에) 타다", "get on": "(배/차에) 타다", "shell": "(조개) 껍데기", "look": "~을 찾다", "for": "~을 찾다", "look for": "~을 찾다", "soon": "곧", "bun": "빵", "dish": "접시, 그릇", "call": "부르다", "clifford": "클리포드 (큰 개 이름)", "oh": "오", "no": "이런", "will": "윌 (사람 이름)", "did": "(did not) ~하지 않았다", "not": "~않다", "boat": "배", "big": "큰"}
       }
     ]
   },
@@ -7773,8 +7985,17 @@ const BOOK_SETS = {
           {en:"with", ko:"~을 가진, ~와 함께", p:true}
         ],
         blank: {"before": "", "after": "is not pop with fizz.", "answer": "This", "ko": "이것은 탄산이 있는 음료가 아니다.", "choices": ["These", "This", "That"]},
-        story: [],
-        gloss: {"fizz": "(음료의) 거품, 탄산음료", "thank": "감사하다", "soda": "탄산음료", "pop": "탄산음료", "soda pop": "탄산음료", "here": "여기", "flat": "김빠진", "try": "마셔보다, 시도하다", "buzz": "윙윙거림", "fine": "좋은", "this": "이것", "with": "~을 가진, ~와 함께", "clifford": "클리포드 (큰 개 이름)", "is": "~이다", "not": "~않다"}
+        story: [
+          {en:"“Hi, Sam,” said Vaz. “Hi, Vaz,” said Sam.", ko:"“안녕, 샘.” 바즈가 말했어요. “안녕, 바즈.” 샘이 말했어요.", art:"fz1"},
+          {en:"“I will have soda pop with fizz,” said Vaz.", ko:"“거품이 톡톡 나는 탄산음료를 주세요.” 바즈가 말했어요.", art:"fz2"},
+          {en:"“Here it is, Vaz,” said Sam. “Thank you, Sam,” said Vaz.", ko:"“여기 있어, 바즈.” 샘이 말했어요. “고마워, 샘.” 바즈가 말했어요.", art:"fz3"},
+          {en:"“No, no, no!” said Vaz. “This is not pop with fizz. This fizz is flat.”", ko:"“아니, 아니, 아니야!” 바즈가 말했어요. “이건 거품 나는 탄산음료가 아니야. 김이 다 빠졌어.”", art:"fz4"},
+          {en:"“Here, Vaz. Try this,” said Sam. “No, no, no!” said Vaz. “This is not pop with fizz.”", ko:"“자, 바즈. 이걸 마셔 봐.” 샘이 말했어요. “아니, 아니, 아니야!” 바즈가 말했어요. “이건 거품 나는 탄산음료가 아니야.”", art:"fz5"},
+          {en:"“This is pop with buzz!”", ko:"“이건 파리가 윙윙대는 음료잖아!”", art:"fz6"},
+          {en:"“Here, Vaz,” said Sam. “Here is soda pop with fizz.”", ko:"“자, 바즈.” 샘이 말했어요. “여기 거품 나는 탄산음료야.”", art:"fz7"},
+          {en:"“This fizz is fine!” said Vaz.", ko:"“이 거품은 딱 좋아!” 바즈가 말했어요.", art:"fz8"}
+        ],
+        gloss: {"hi":"안녕", "sam":"샘 (이름)", "vaz":"바즈 (이름)", "said":"말했다", "i":"나", "will":"~할 것이다", "have":"먹다, 마시다", "it":"그것", "you":"너", "no":"아니", "fizz": "(음료의) 거품, 탄산음료", "thank": "감사하다", "soda": "탄산음료", "pop": "탄산음료", "soda pop": "탄산음료", "here": "여기", "flat": "김빠진", "try": "마셔보다, 시도하다", "buzz": "윙윙거림", "fine": "좋은", "this": "이것", "with": "~을 가진, ~와 함께", "clifford": "클리포드 (큰 개 이름)", "is": "~이다", "not": "~않다"}
       }
     ]
   },
