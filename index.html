@@ -5512,6 +5512,250 @@ const ART=(()=>{
     cb7:()=>parkCB(`${rockCB(560,480,1.2)}${pupCB(570,220,.7,TBY)}${pupRP(220,500,1.9,{mood:"wow"})}${bubble(430,20,"I can't get down!",320)}`),
     cb8:()=>parkCB(`${sandCB(400,480,1.6)}${pupRP(620,500,1.8,{mood:"happy"})}${fluffCB(320,420,.7)}${pupCB(460,420,.7,TBY)}${[[200,140],[420,110],[600,150]].map(([a,b])=>sparkle(a,b,1)).join("")}`),
   });
+  /* ===== Clifford 2 : Clifford Is Too Big (0413) · The Happy Dogs (0420) ===== */
+  const tentTB=(x,y,s=1,o={})=>{ const {fallen=false}=o; return g(`translate(${x} ${y}) scale(${s})`, fallen
+    ? `<path d="M-220 0 Q-160 -90 -40 -70 Q60 -110 160 -60 Q220 -40 230 0Z" fill="#339AF0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${[-150,-80,0,80,160].map(a=>`<path d="M${a} 0 Q${a+10} -40 ${a+20} -70" stroke="#1C7ED6" stroke-width="4" fill="none"/>`).join("")}<path d="M-220 0 Q0 20 230 0" stroke="#FFD43B" stroke-width="10" fill="none"/>`
+    : `<path d="M-180 0 L-160 -170 L0 -260 L160 -170 L180 0Z" fill="#339AF0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${[-120,-60,0,60,120].map(a=>`<path d="M0 -260 L${a*1.3} 0" stroke="#1C7ED6" stroke-width="4"/>`).join("")}<path d="M-160 -170 ${[...Array(8)].map(()=>"q20 22 40 0").join(" ")}" fill="#FFD43B" stroke="${O}" stroke-width="3"/><path d="M0 -260 V-300" stroke="${O}" stroke-width="5"/><path d="M0 -300 L36 -288 L0 -276Z" fill="#FFD43B" stroke="${O}" stroke-width="3"/><path d="M-40 0 V-90 Q0 -110 40 -90 V0Z" fill="#1864AB" stroke="${O}" stroke-width="4"/>`); };
+  const signTB=(x,y,s=1,t="PET SHOW")=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M0 0 V-60" stroke="#8C5A2B" stroke-width="8"/><rect x="-70" y="-110" width="140" height="56" rx="6" fill="#FFE066" stroke="${O}" stroke-width="4"/><text x="0" y="-74" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="${O}">${t}</text>`);
+  const pigTB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`${[-24,-8,12,28].map(a=>`<rect x="${a-5}" y="-20" width="10" height="20" fill="#F7A8B8" stroke="${O}" stroke-width="3"/>`).join("")}<ellipse cx="0" cy="-34" rx="44" ry="26" fill="#FCC2D7" stroke="${O}" stroke-width="4"/><circle cx="40" cy="-50" r="22" fill="#FCC2D7" stroke="${O}" stroke-width="4"/><ellipse cx="58" cy="-46" rx="10" ry="8" fill="#F7A8B8" stroke="${O}" stroke-width="3"/><circle cx="42" cy="-58" r="3.5" fill="${O}"/><path d="M30 -70 l6 -14 l8 12Z" fill="#FCC2D7" stroke="${O}" stroke-width="3"/><path d="M-44 -40 q-14 -6 -8 -16" stroke="${O}" stroke-width="3" fill="none"/>`);
+  const tankTB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-80" y="-110" width="160" height="110" rx="6" fill="#66D9E8" fill-opacity=".8" stroke="${O}" stroke-width="5"/>${[[-50,-70],[-20,-40],[10,-80],[40,-50],[-40,-20],[20,-20],[50,-90],[-10,-60],[-60,-45],[30,-30]].map(([a,b])=>`<path d="M${a} ${b} q10 -8 20 0 q-10 8 -20 0Z M${a+20} ${b} l8 -6 v12Z" fill="#FFE066" stroke="${O}" stroke-width="2"/>`).join("")}<g transform="translate(40 -110)"><ellipse cx="0" cy="0" rx="20" ry="12" fill="#51CF66" stroke="${O}" stroke-width="3"/><circle cx="-8" cy="-10" r="6" fill="#51CF66" stroke="${O}" stroke-width="2.5"/><circle cx="8" cy="-10" r="6" fill="#51CF66" stroke="${O}" stroke-width="2.5"/><circle cx="-8" cy="-10" r="2.5" fill="${O}"/><circle cx="8" cy="-10" r="2.5" fill="${O}"/></g>`);
+  const fairTB=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(70,330,.9)}${tree(740,320,.8)}<rect y="320" width="800" height="200" fill="#E9C46A"/><path d="M0 320 H800" stroke="#C9A04A" stroke-width="4"/>${inner}`);
+  const windTB=()=>[[60,120],[40,200],[90,280]].map(([a,b])=>`<path d="M${a} ${b} h140 q30 0 30 -24 q0 -20 -20 -20" stroke="#74C0FC" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("");
+  const ribbonTB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-14 10 L-24 60 L0 48 L24 60 L14 10Z" fill="#4C6EF5" stroke="${O}" stroke-width="3"/><circle cx="0" cy="0" r="26" fill="#FFD43B" stroke="${O}" stroke-width="4"/><text x="0" y="9" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${O}">1</text>`);
+  const flatBallHD=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-50 0 Q-50 -26 0 -24 Q50 -26 50 0 Q0 10 -50 0Z" fill="#E8590C" stroke="${O}" stroke-width="4"/><path d="M-36 -8 Q0 -18 36 -8" stroke="#FFD43B" stroke-width="8" fill="none"/>`);
+  const grassHD=(inner)=>scene(`<rect width="800" height="520" fill="#C5E4FF"/><rect y="300" width="800" height="220" fill="#94D82D"/>${[[80,420],[260,470],[520,440],[700,490],[380,500]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="#FFE066" stroke="${O}" stroke-width="2"/>`).join("")}${inner}`);
+  const TBYh={col:"#F5C542"};
+
+  Object.assign(S,{
+    /* ---- Clifford Is Too Big ---- */
+    cg1:()=>fairTB(`${tentTB(420,470,1.2)}${signTB(150,480,1)}${kid({x:660,y:480,s:.6,pose:"wave",mood:"joy",shirt:"#FF8787",pants:"#4DABF7",hair:"#2B2B2B"})}<circle cx="700" cy="250" r="22" fill="#FFD43B" stroke="${O}" stroke-width="3"/><path d="M700 272 L690 360" stroke="${O}" stroke-width="2"/>`),
+    cg2:()=>fairTB(`${signTB(700,470,.9)}${kid({x:220,y:480,s:.85,pose:"hold",mood:"joy",shirt:"#FFD43B",pants:"#364FC7",hair:"#2B2B2B",girl:true})}${pupCB(360,490,.9,{col:"#74C0FC"})}${kid({x:560,y:480,s:.85,pose:"reach",mood:"joy",shirt:"#F783AC",pants:"#7048E8",hair:"#2B2B2B",girl:true})}${pigTB(460,490,1)}`),
+    cg3:()=>fairTB(`${kid({x:400,y:490,s:1.1,pose:"hold",mood:"joy",shirt:"#FFD43B",pants:"#364FC7",hair:"#2B2B2B",skin:"#A0673C"})}${tankTB(400,470,.9)}`),
+    cg4:()=>fairTB(`${tentTB(260,470,1)}${fluffCB(420,480,.6)}${pupCB(500,480,.6,TBYh)}${pupRP(660,500,1.9,{mood:"sad"})}${bubble(560,20,"Why not?",190)}`),
+    cg5:()=>fairTB(`${pupRP(560,500,2,{mood:"sad"})}${kid({x:240,y:480,s:1,pose:"point",mood:"talk",shirt:"#20C997",pants:"#364FC7",hair:"#2B2B2B",girl:true})}${bubble(20,20,"Too big!",180)}`),
+    cg6:()=>fairTB(`${windTB()}${tentTB(460,470,1.2,{fallen:true})}${signTB(680,400,.8).replace('translate(680 400)','translate(680 400) rotate(30)')}${pigTB(300,490,.7)}${pupRP(120,500,1.2,{mood:"wow"})}`),
+    cg7:()=>fairTB(`${girlRP(400,490,1.4,"wave","talk")}${bubble(20,20,"Let Clifford help!",320)}`),
+    cg8:()=>fairTB(`<path d="M120 470 Q160 220 420 200 Q680 220 720 470Z" fill="#339AF0" stroke="${O}" stroke-width="5"/>${pupRP(420,480,2,{mood:"happy"})}${ribbonTB(430,400,1)}${[[200,120],[640,120],[420,80]].map(([a,b])=>sparkle(a,b,1)).join("")}${bubble(20,20,"The best pet!",250)}`),
+    /* ---- The Happy Dogs ---- */
+    hp1:()=>grassHD(`${pupRP(560,500,2.1)}${pupCB(220,490,.9,TBYh)}${fluffCB(360,490,.8)}`),
+    hp2:()=>grassHD(`${pupRP(420,500,2.4,{mood:"happy"})}${heart(600,150,1.1)}${heart(240,170,.8)}`),
+    hp3:()=>grassHD(`${pupRP(540,500,2.2,{mood:"happy"})}${pupCB(200,490,.8,TBYh)}${fluffCB(340,490,.75)}${bubble(20,20,"We can play ball!",320)}`),
+    hp4:()=>grassHD(`${flatBallHD(400,470,1.3)}${pupRP(620,500,1.8,{mood:"sad"})}${pupCB(200,490,.8,{...TBYh,mood:"sad"})}${fluffCB(300,490,.7,{mood:"sad"})}`),
+    hp5:()=>grassHD(`${boxCB(300,480,1.5,true)}${pupCB(260,385,.6,TBYh)}${fluffCB(330,378,.55)}${pupRP(600,500,2,{mood:"wow"})}`),
+    hp6:()=>grassHD(`${boxCB(200,480,1,true)}${pupRP(560,500,1.9)}${fluffCB(330,490,.75)}${pupCB(420,490,.75,TBYh)}${bubble(20,20,"I know! Come with me!",420)}`),
+    hp7:()=>scene(`<rect width="800" height="520" fill="#C5E4FF"/><rect y="260" width="800" height="70" fill="#74C0FC"/><rect y="330" width="800" height="190" fill="#F2D27A"/>${g("translate(560 500) rotate(-6)",pupRP(0,0,1.8,{sit:false}))}${fluffCB(320,490,.7)}${pupCB(140,490,.75,TBYh)}${motionV(80,420,3,50)}${motionV(270,420,3,50)}`),
+    hp8:()=>scene(`<rect width="800" height="520" fill="#C5E4FF"/><rect y="260" width="800" height="70" fill="#74C0FC"/><rect y="330" width="800" height="190" fill="#F2D27A"/>${pupRP(520,510,2,{mood:"happy"})}${fluffCB(260,490,.75)}${pupCB(360,490,.75,TBYh)}${[[160,140],[420,100],[680,140]].map(([a,b])=>sparkle(a,b,1)).join("")}${heart(300,200,1)}`),
+  });
+  /* ===== Clifford 2 : Quick Clifford (0424) · Clifford's Trick (0415) ===== */
+  const duckQK=(x,y,s=1,o={})=>{ const {hurt=false,flip=false,swim=false}=o; return g(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,`${swim?`<ellipse cx="0" cy="4" rx="64" ry="12" fill="#fff" opacity=".7"/>`:""}<path d="M-50 -20 Q-60 -60 -30 -50 Q0 -70 30 -40 Q50 -10 20 0 H-40 Q-60 0 -50 -20Z" fill="#FFD43B" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-30 -36 Q-10 -46 10 -30" stroke="#F2B82E" stroke-width="5" fill="none"/><circle cx="34" cy="-60" r="22" fill="#FFD43B" stroke="${O}" stroke-width="4"/><path d="M52 -60 L76 -54 L52 -48Z" fill="#FF922B" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="-66" r="4" fill="${O}"/>${hurt?`<path d="M-26 -30 l20 -10 M-26 -40 l20 10" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-26 -30 l20 -10 M-26 -40 l20 10" stroke="#ADB5BD" stroke-width="2" stroke-linecap="round" fill="none"/>`:""}`); };
+  const quiltQK=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-160 0 L-120 -70 H140 L180 0Z" fill="#D0BFFF" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${[...Array(6)].map((_,i)=>`<path d="M${-150+i*56} 0 L${-112+i*44} -70" stroke="#fff" stroke-width="6"/>`).join("")}<path d="M-140 -36 H160" stroke="#fff" stroke-width="6"/>`);
+  const crackQK=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-24" y="-34" width="48" height="34" rx="4" fill="#FFD43B" stroke="${O}" stroke-width="3"/>${[[-30,-44],[-14,-54],[2,-48]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#E0A04A" stroke="${O}" stroke-width="2"/>`).join("")}`);
+  const basketQK=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-30 -36 Q0 -70 30 -36" stroke="#8C5A2B" stroke-width="6" fill="none"/><path d="M-36 -36 H36 L28 0 H-28Z" fill="#C08A4A" stroke="${O}" stroke-width="4"/><path d="M-30 -18 H30 M-12 -36 V0 M12 -36 V0" stroke="#8C5A2B" stroke-width="3"/>`);
+  const yardCK=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/><rect x="560" y="80" width="200" height="220" fill="#E8333A" stroke="${O}" stroke-width="5"/><path d="M540 90 L660 10 L780 90Z" fill="#fff" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${[[590,130],[680,130],[590,210],[680,210]].map(([a,b])=>`<rect x="${a}" y="${b}" width="50" height="50" fill="#A5D8FF" stroke="${O}" stroke-width="3"/>`).join("")}<rect y="290" width="800" height="230" fill="#94D82D"/>${inner}`);
+  const kennelCK=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-70 0 V-70 L0 -130 L70 -70 V0Z" fill="#E9C46A" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-84 -64 L0 -140 L84 -64" stroke="#4C6EF5" stroke-width="14" fill="none" stroke-linejoin="round"/><path d="M-30 0 V-50 Q0 -80 30 -50 V0Z" fill="#5C3B1E"/>`);
+  const pawsCK=(n,seed=5)=>{ let r=seed; const R=()=>{ r=(r*7919+13)%10007; return r/10007; }; return [...Array(n)].map((_,i)=>{ const x=60+i*(680/n)+R()*30, y=330+R()*160; return g(`translate(${x} ${y}) scale(1.2)`,`<ellipse cx="0" cy="0" rx="20" ry="16" fill="#8C5A2B"/>${[[-18,-20],[-6,-28],[8,-28],[20,-20]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="#8C5A2B"/>`).join("")}`); }).join(""); };
+
+  Object.assign(S,{
+    /* ---- Quick Clifford ---- */
+    qk1:()=>beachBS(`${quiltQK(320,480,1.1)}${basketQK(260,430,1)}${crackQK(360,440,.9)}${girlRP(400,460,.8,"hold","joy")}${pupRP(640,500,1.9)}`),
+    qk2:()=>beachBS(`${quiltQK(260,490,.9)}${basketQK(220,450,.8)}${girlRP(380,480,.9,"stand","wow")}${pupRP(620,500,1.9,{mood:"wow"})}${bubble(20,20,"Quack! Quack!",280)}`),
+    qk3:()=>beachBS(`${duckQK(250,260,1.3,{hurt:true,swim:true})}${girlRP(400,480,.9,"point","wow")}${pupRP(620,500,1.8)}${bubble(460,20,"Quick, Clifford!",310)}`),
+    qk4:()=>beachBS(`${duckQK(180,250,.9,{hurt:true,swim:true,flip:true})}${motionV(260,230,3,40)}${pupRP(520,500,2,{mood:"sad"})}${bubble(20,20,"Quack!",150)}`),
+    qk5:()=>beachBS(`${quiltQK(220,490,.9)}${crackQK(400,420,1.3)}${pupRP(580,500,2,{mood:"happy"})}<circle cx="430" cy="300" r="0"/>${bubble(440,20,"I have a plan!",260)}`),
+    qk6:()=>scene(`<rect width="800" height="520" fill="#C5E4FF"/><rect y="200" width="800" height="320" fill="#74C0FC"/>${pupRP(520,520,2.2,{mood:"happy"})}${crackQK(330,330,.9)}${[[300,380],[260,400],[220,410]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#E0A04A" stroke="${O}" stroke-width="2"/>`).join("")}${duckQK(150,430,.8,{hurt:true,swim:true})}`),
+    qk7:()=>beachBS(`${pupRP(520,500,2.1,{mood:"happy"})}${girlRP(300,480,.9,"hold","talk")}${duckQK(320,370,.5,{hurt:true})}${bubble(20,20,"To Dr. Dihn!",240)}`),
+    qk8:()=>scene(`<rect width="800" height="520" fill="#F3D9FA"/><rect y="400" width="800" height="120" fill="#E5DBFF"/><rect x="220" y="320" width="300" height="24" fill="#CED4DA" stroke="${O}" stroke-width="4"/><path d="M240 344 V440 M500 344 V440" stroke="#868E96" stroke-width="8"/>${quiltQK(370,320,.8)}${duckQK(370,300,.8)}${vetVV(580,470,1,"reach","joy")}${girlRP(150,470,.9,"up","joy")}${bubble(260,20,"Quack!",150)}`),
+    /* ---- Clifford's Trick ---- */
+    ck1:()=>yardCK(`${kennelCK(420,400,1)}${pupCB(200,490,1,{col:"#F5C542"})}${fluffCB(360,500,.9)}${pupRP(640,500,1.6)}${bubble(20,20,"T-Bone is It!",230)}`),
+    ck2:()=>yardCK(`${tree(250,440,1.3)}${kennelCK(470,420,.9)}${pupCB(240,500,.8,{col:"#F5C542",mood:"sad"})}<text x="40" y="70" font-family="Arial" font-weight="900" font-size="34" fill="#E8590C">1, 2, 3 ... 10!</text>`),
+    ck3:()=>yardCK(`${pupCB(400,490,1.4,{col:"#F5C542",mood:"wow"})}<text x="330" y="200" font-family="Arial" font-weight="900" font-size="90" fill="#E8590C">?</text>`),
+    ck4:()=>yardCK(`${rockCB(250,480,.5)}<rect x="360" y="460" width="160" height="16" rx="6" fill="#8C5A2B" stroke="${O}" stroke-width="3" transform="rotate(-12 440 468)"/>${pupCB(600,490,1.2,{col:"#F5C542",mood:"wow",flip:true})}`),
+    ck5:()=>yardCK(`${fluffCB(260,490,1)}${pupCB(420,490,1,{col:"#F5C542",mood:"happy",flip:true})}${heart(340,330,.9)}${bubble(20,20,"Where is Clifford?",350)}`),
+    ck6:()=>yardCK(`${pawsCK(9)}${pupCB(260,490,1,{col:"#F5C542",mood:"happy"})}${bubble(20,20,"What luck!",200)}`),
+    ck7:()=>yardCK(`${pawsCK(6,9)}${fluffCB(240,490,.9)}${pupCB(420,490,.9,{col:"#F5C542",mood:"wow",flip:true})}${bubble(20,20,"As red as brick!",300)}`),
+    ck8:()=>scene(`<rect width="800" height="520" fill="#D0EBFF"/><rect y="290" width="800" height="230" fill="#94D82D"/>${pupRP(690,340,2)}<rect x="500" y="180" width="200" height="160" fill="#E8333A" stroke="${O}" stroke-width="5"/><path d="M480 190 L600 110 L720 190Z" fill="#fff" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${[[530,220],[620,220]].map(([a,b])=>`<rect x="${a}" y="${b}" width="50" height="50" fill="#A5D8FF" stroke="${O}" stroke-width="3"/>`).join("")}${pupCB(240,490,1,{col:"#F5C542",mood:"wow"})}${fluffCB(380,490,.9)}${bubble(20,20,"What a good trick!",350)}`),
+  });
+  /* ===== Little Critter 1 : Skating Day (1177) · Country Fair (1172) ===== */
+  const iceSK=(inner)=>scene(`<rect width="800" height="520" fill="#DCEFFF"/>${[[90,60],[250,110],[480,50],[650,100],[740,40],[380,150]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#fff"/>`).join("")}<path d="M0 260 Q200 220 400 250 T800 240 V300 H0Z" fill="#fff"/>${[[80,270],[700,262]].map(([a,b])=>`<path d="M${a} ${b} l-40 0 l40 -110 l40 110Z" fill="#2F7F6A" stroke="${O}" stroke-width="3"/><path d="M${a-26} ${b-40} h52 M${a-16} ${b-75} h32" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`).join("")}<ellipse cx="400" cy="420" rx="430" ry="150" fill="#BFE3F7" stroke="#7FB6DC" stroke-width="5"/>${[[200,380,90],[520,450,120],[380,500,80],[620,370,70]].map(([a,b,w])=>`<path d="M${a} ${b} q${w/2} -14 ${w} 0" stroke="#fff" stroke-width="4" fill="none"/>`).join("")}${inner}`);
+  const skaterSK=(x,y,s,shirt,hat,o={})=>g(`translate(${x} ${y})`,`${kid({x:0,y:0,s,pose:o.pose||"wave",mood:o.mood||"joy",shirt,pants:o.pants||"#364FC7",hair:o.hair||"#6B3F1A",girl:!!o.girl,flip:!!o.flip,skin:o.skin})}<path d="M${-34*s} ${4*s} h${28*s} M${8*s} ${4*s} h${28*s}" stroke="#ADB5BD" stroke-width="${5*s}" stroke-linecap="round"/><path d="M${-30*s} ${-196*s} Q0 ${-236*s} ${30*s} ${-196*s}Z" fill="${hat}" stroke="${O}" stroke-width="3"/><circle cx="0" cy="${-226*s}" r="${9*s}" fill="#fff" stroke="${O}" stroke-width="2"/>`);
+  const tigerSK=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`${kid({x:0,y:0,s:1,pose:"up",mood:"joy",shirt:"#51CF66",pants:"#1971C2",hair:"#F59F00",skin:"#FFC078"})}${[[-14,-196],[0,-200],[14,-196]].map(([a,b])=>`<path d="M${a} ${b} v14" stroke="${O}" stroke-width="4"/>`).join("")}<circle cx="-30" cy="-200" r="12" fill="#FFC078" stroke="${O}" stroke-width="3"/><circle cx="30" cy="-200" r="12" fill="#FFC078" stroke="${O}" stroke-width="3"/>`);
+  const gatorSK=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`${kid({x:0,y:0,s:1,pose:"hold",mood:"joy",shirt:"#FF922B",pants:"#5F3DC4",hair:"#2B8A3E",skin:"#8CE99A"})}<path d="M30 -20 q50 10 70 -10" stroke="#2B8A3E" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M40 -90 L90 -10" stroke="#8C5A2B" stroke-width="8" stroke-linecap="round"/><path d="M90 -10 h30" stroke="#8C5A2B" stroke-width="10" stroke-linecap="round"/>`);
+  const puckSK=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="7" fill="#212529"/>`;
+  const fairCY=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/><rect y="330" width="800" height="190" fill="#E9C46A"/><path d="M0 330 H800" stroke="#C9A04A" stroke-width="4"/>${inner}`);
+  const ferrisCY=(x,y,r=170)=>g(`translate(${x} ${y})`,`<path d="M-80 ${r+90} L0 0 L80 ${r+90}" stroke="#495057" stroke-width="10" fill="none"/><circle r="${r}" fill="none" stroke="#4C6EF5" stroke-width="10"/><circle r="${r*.6}" fill="none" stroke="#748FFC" stroke-width="5"/>${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4,cx=Math.cos(a)*r,cy=Math.sin(a)*r;return `<path d="M0 0 L${cx} ${cy}" stroke="#748FFC" stroke-width="4"/><rect x="${cx-20}" y="${cy}" width="40" height="30" rx="6" fill="${["#FF6B6B","#FFD43B","#51CF66","#CC5DE8"][i%4]}" stroke="${O}" stroke-width="3"/>`;}).join("")}<circle r="16" fill="#FFD43B" stroke="${O}" stroke-width="3"/>`);
+  const tractorCY=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-80" y="-120" width="130" height="80" rx="8" fill="#2F9E44" stroke="${O}" stroke-width="5"/><rect x="20" y="-200" width="70" height="90" rx="6" fill="#2F9E44" stroke="${O}" stroke-width="5"/><rect x="30" y="-190" width="50" height="50" fill="#D0EBFF" stroke="${O}" stroke-width="3"/><rect x="-60" y="-170" width="14" height="50" fill="#868E96" stroke="${O}" stroke-width="3"/><circle cx="50" cy="-20" r="56" fill="#343A40" stroke="${O}" stroke-width="5"/><circle cx="50" cy="-20" r="22" fill="#FFD43B" stroke="${O}" stroke-width="3"/><circle cx="-60" cy="-14" r="34" fill="#343A40" stroke="${O}" stroke-width="5"/><circle cx="-60" cy="-14" r="13" fill="#FFD43B"/>${[[-50,-200,14],[-30,-236,18],[0,-260,22]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#fff" stroke="#CED4DA" stroke-width="3"/>`).join("")}`);
+  const soundCY=(x,y)=>[30,55,80].map(r=>`<path d="M${x} ${y-r} q${r*.6} ${r} 0 ${r*2}" stroke="#E8590C" stroke-width="6" fill="none" stroke-linecap="round"/>`).join("");
+  const cottonCY=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M0 0 L0 -80" stroke="#E9C46A" stroke-width="8"/>${[[0,-110,34],[-24,-96,24],[24,-96,24],[-14,-134,22],[16,-132,22]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#FCC2D7" stroke="#E64980" stroke-width="2"/>`).join("")}`);
+  const popCY=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`${[...Array(9)].map((_,i)=>`<circle cx="${-30+(i%5)*15}" cy="${-70-Math.floor(i/5)*16}" r="12" fill="#FFF9DB" stroke="#E9C46A" stroke-width="2"/>`).join("")}<path d="M-40 -64 H40 L30 0 H-30Z" fill="#fff" stroke="${O}" stroke-width="4"/>${[-24,-4,16].map(a=>`<path d="M${a} -64 L${a+2} 0" stroke="#E8333A" stroke-width="10"/>`).join("")}`);
+  const teddyCY=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<circle cx="-30" cy="-120" r="16" fill="#C08A4A" stroke="${O}" stroke-width="3"/><circle cx="30" cy="-120" r="16" fill="#C08A4A" stroke="${O}" stroke-width="3"/><ellipse cx="0" cy="-40" rx="44" ry="46" fill="#C08A4A" stroke="${O}" stroke-width="4"/><circle cx="0" cy="-104" r="38" fill="#C08A4A" stroke="${O}" stroke-width="4"/><ellipse cx="0" cy="-92" rx="16" ry="12" fill="#E9C9A0"/><circle cx="0" cy="-96" r="5" fill="${O}"/><circle cx="-14" cy="-112" r="4" fill="${O}"/><circle cx="14" cy="-112" r="4" fill="${O}"/><path d="M-12 -70 l12 8 l12 -8 l-12 -8Z" fill="#E8333A" stroke="${O}" stroke-width="2"/>`);
+  const boyCY=(x,y,s=1,pose="wave",mood="joy")=>g(`translate(${x} ${y})`,`${kid({x:0,y:0,s,pose,mood,shirt:"#FFD43B",pants:"#4C6EF5",hair:"#6B3F1A"})}<path d="M${-34*s} ${-196*s} Q0 ${-230*s} ${34*s} ${-196*s} L${60*s} ${-190*s} L${30*s} ${-186*s}Z" fill="#fff" stroke="${O}" stroke-width="3"/>`);
+
+  Object.assign(S,{
+    /* ---- Skating Day ---- */
+    sk1:()=>iceSK(`${skaterSK(260,470,1,"#4C6EF5","#E8333A",{pose:"hold"})}${skaterSK(420,470,.85,"#F783AC","#FFD43B",{girl:true,pose:"wave"})}${skaterSK(560,470,1.1,"#9775FA","#F783AC",{pose:"stand",girl:true})}${bubble(20,20,"Let's go!",180)}`),
+    sk2:()=>iceSK(`${skaterSK(230,480,1.15,"#9775FA","#F783AC",{girl:true,pose:"hug"})}${skaterSK(400,480,.85,"#4C6EF5","#E8333A",{pose:"up"})}${skaterSK(570,480,1.2,"#ADB5BD","#2F9E44",{pose:"hug",flip:true})}${motionV(130,380,3,60)}`),
+    sk3:()=>iceSK(`${skaterSK(330,480,1,"#4C6EF5","#E8333A",{pose:"up"})}${skaterSK(470,480,.85,"#F783AC","#FFD43B",{girl:true,pose:"up",flip:true})}${[260,320,380].map(r=>`<ellipse cx="400" cy="480" rx="${r}" ry="${r*.18}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="20 14"/>`).join("")}`),
+    sk4:()=>iceSK(`${skaterSK(300,480,1,"#4C6EF5","#E8333A",{pose:"point"})}${tigerSK(520,480,1)}${motionV(200,380,3,70)}${motionV(420,380,3,70)}`),
+    sk5:()=>iceSK(`${skaterSK(260,480,1,"#4C6EF5","#E8333A",{pose:"hold"})}${gatorSK(520,480,1)}${puckSK(400,486)}<rect x="660" y="390" width="90" height="70" fill="none" stroke="#E8333A" stroke-width="6"/>${[[0,0],[0,1]].map(()=>"").join("")}`),
+    sk6:()=>iceSK(`${g("translate(0 -60)",skaterSK(300,480,1,"#4C6EF5","#E8333A",{pose:"up"}))}${g("translate(0 -60)",skaterSK(480,480,1,"#B2F2BB","#D0BFFF",{girl:true,pose:"up",flip:true}))}${[[300,470],[480,470]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="40" ry="8" fill="#A5D8FF" opacity=".7"/>`).join("")}`),
+    sk7:()=>iceSK(`${skaterSK(120,480,.95,"#ADB5BD","#2F9E44",{pose:"wave"})}${skaterSK(230,480,.95,"#9775FA","#F783AC",{girl:true})}${skaterSK(330,480,.75,"#F783AC","#FFD43B",{girl:true})}${skaterSK(420,480,.8,"#4C6EF5","#E8333A",{pose:"up"})}${tigerSK(530,480,.8)}${gatorSK(640,480,.8)}${skaterSK(730,480,.75,"#B2F2BB","#D0BFFF",{girl:true,flip:true})}${heart(400,160,1.3)}`),
+    /* ---- Country Fair ---- */
+    cy1:()=>fairCY(`<rect x="60" y="40" width="680" height="70" rx="12" fill="#fff" stroke="${O}" stroke-width="4"/><text x="400" y="90" text-anchor="middle" font-family="Arial" font-weight="900" font-size="40" fill="#E8333A">COUNTRY FAIR</text>${boyCY(300,480,1.1,"up")}${kid({x:450,y:480,s:.9,pose:"wave",mood:"joy",shirt:"#F783AC",pants:"#F783AC",hair:"#6B3F1A",girl:true})}${pigTB(600,490,1)}`),
+    cy2:()=>fairCY(`${ferrisCY(560,230,170)}${boyCY(220,490,1.2,"point","wow")}`),
+    cy3:()=>fairCY(`${tractorCY(480,470,1.2)}${soundCY(640,330)}${boyCY(150,490,1,"up","wow")}`),
+    cy4:()=>fairCY(`<path d="M0 360 H800 M0 400 H800" stroke="#8C5A2B" stroke-width="10"/>${horseB(560,470,2.2,"#C08A4A","#F5D06F")}${boyCY(250,490,1.1,"reach")}`),
+    cy5:()=>fairCY(`<rect x="440" y="140" width="300" height="200" fill="#FCC2D7" stroke="${O}" stroke-width="5"/><path d="M420 150 L590 70 L760 150Z" fill="#E64980" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${cottonCY(560,320,1.2)}${cottonCY(640,320,1)}${boyCY(240,490,1.1,"hold")}${cottonCY(320,420,.8)}${[0,1,2].map(i=>`<path d="M${330+i*20} 200 q-12 -20 0 -40" stroke="#E64980" stroke-width="4" fill="none"/>`).join("")}`),
+    cy6:()=>fairCY(`${popCY(400,470,1.4)}${boyCY(240,490,1.1,"hold")}${kid({x:560,y:490,s:.9,pose:"hold",mood:"joy",shirt:"#F783AC",pants:"#F783AC",hair:"#6B3F1A",girl:true})}${[[380,250],[430,230],[350,270]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="10" fill="#FFF9DB" stroke="#E9C46A" stroke-width="2"/>`).join("")}`),
+    cy7:()=>fairCY(`<rect x="400" y="80" width="360" height="260" fill="#74C0FC" stroke="${O}" stroke-width="5"/><text x="580" y="140" text-anchor="middle" font-family="Arial" font-weight="900" font-size="40" fill="#E8590C">RING TOSS</text>${[480,560,640].map(a=>teddyCY(a,320,.7)).join("")}${boyCY(260,490,1.1,"hold")}${teddyCY(320,430,.9)}${[[160,120],[300,90]].map(([a,b])=>sparkle(a,b,1)).join("")}`),
+  });
+  /* ===== Little Critter 1 : Snow Day (1178) · Show and Tell (1176) ===== */
+  const snowSW=(inner,fall=true)=>scene(`<rect width="800" height="520" fill="#D6ECFA"/>${fall?[...Array(30)].map((_,i)=>`<circle cx="${(i*97)%790+5}" cy="${(i*61)%300+10}" r="${3+i%3}" fill="#fff"/>`).join(""):""}<path d="M0 300 Q200 270 400 300 T800 290 V520 H0Z" fill="#fff" stroke="#BFD7EA" stroke-width="4"/>${tree(90,320,.8)}${inner}`);
+  const flakeSW=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`${[0,60,120].map(a=>`<path d="M0 -30 V30 M0 -20 l-8 -8 M0 -20 l8 -8 M0 20 l-8 8 M0 20 l8 8" transform="rotate(${a})" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join("")}`);
+  const critSW=(x,y,s=1,pose="wave",mood="joy",flip=false)=>g(`translate(${x} ${y})`,`${kid({x:0,y:0,s,pose,mood,flip,shirt:"#4C6EF5",pants:"#364FC7",hair:"#8C5A2B"})}<path d="M${-34*s} ${-196*s} Q0 ${-240*s} ${34*s} ${-196*s}Z" fill="#E8333A" stroke="${O}" stroke-width="3"/><path d="M${-36*s} ${-196*s} h${72*s}" stroke="#fff" stroke-width="${8*s}"/><circle cx="${30*s}" cy="${-232*s}" r="${10*s}" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M${-28*s} ${-112*s} h${56*s}" stroke="#94D82D" stroke-width="${12*s}"/>`);
+  const snowmanSW=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<circle cx="0" cy="-60" r="70" fill="#fff" stroke="#9AB8CF" stroke-width="4"/><circle cx="0" cy="-170" r="52" fill="#fff" stroke="#9AB8CF" stroke-width="4"/><circle cx="0" cy="-255" r="40" fill="#fff" stroke="#9AB8CF" stroke-width="4"/><path d="M0 -252 l36 8 l-36 6Z" fill="#FF922B" stroke="${O}" stroke-width="2"/><circle cx="-14" cy="-266" r="5" fill="${O}"/><circle cx="14" cy="-266" r="5" fill="${O}"/>${[-190,-160].map(b=>`<circle cx="0" cy="${b}" r="6" fill="${O}"/>`).join("")}<path d="M-40 -215 Q0 -195 40 -215" stroke="#CC5DE8" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M-48 -170 L-110 -220 M48 -170 L110 -210" stroke="#8C5A2B" stroke-width="7" stroke-linecap="round"/><rect x="-36" y="-330" width="72" height="44" fill="#212529"/><rect x="-52" y="-292" width="104" height="10" fill="#212529"/>`);
+  const fortSW=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`${[...Array(3)].map((_,r)=>[...Array(6-r)].map((_,c)=>`<rect x="${-180+r*30+c*60}" y="${-50-r*44}" width="58" height="42" rx="14" fill="#fff" stroke="#9AB8CF" stroke-width="4"/>`).join("")).join("")}<path d="M120 -180 V-260" stroke="#8C5A2B" stroke-width="6"/><path d="M120 -260 L170 -244 L120 -228Z" fill="#FFD43B" stroke="${O}" stroke-width="3"/>`);
+  const ballsSW=(pts)=>pts.map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#fff" stroke="#9AB8CF" stroke-width="3"/>`).join("");
+  const homeSW=(inner)=>scene(`<rect width="800" height="520" fill="#FFE8CC"/><rect y="380" width="800" height="140" fill="#C08A4A"/><rect x="520" y="140" width="220" height="250" fill="#ADB5BD" stroke="${O}" stroke-width="5"/><rect x="550" y="250" width="160" height="140" fill="#343A40"/>${fireTT(630,390,.8)}<rect x="60" y="70" width="170" height="130" fill="#D6ECFA" stroke="#8C5A2B" stroke-width="8"/>${[...Array(8)].map((_,i)=>`<circle cx="${80+(i*37)%140}" cy="${90+(i*23)%90}" r="4" fill="#fff"/>`).join("")}${inner}`);
+  const mugSW=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-24" y="-44" width="48" height="44" rx="6" fill="#E8333A" stroke="${O}" stroke-width="4"/><path d="M24 -34 q20 0 18 14 q-2 12 -18 10" stroke="${O}" stroke-width="4" fill="none"/>${[-8,8].map(a=>`<path d="M${a} -54 q-8 -12 2 -24" stroke="#ADB5BD" stroke-width="3" fill="none"/>`).join("")}`);
+  /* Show and Tell */
+  const classST=(inner)=>scene(`<rect width="800" height="520" fill="#E6FCF5"/><rect x="420" y="40" width="340" height="190" fill="#2B2F36" stroke="#8C5A2B" stroke-width="10"/><path d="M460 90 h120 M460 130 h180" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>${[[60,60],[180,60]].map(([a,b])=>`<rect x="${a}" y="${b}" width="90" height="70" fill="#fff" stroke="${O}" stroke-width="3"/>`).join("")}<rect y="400" width="800" height="120" fill="#C5A27A"/>${inner}`);
+  const teachST=(x,y,s=1,pose="stand",mood="joy")=>g(`translate(${x} ${y})`,`${kid({x:0,y:0,s,pose,mood,shirt:"#E64980",pants:"#7048E8",hair:"#DEE2E6",girl:true})}<path d="M${-14*s} ${-104*s} l${14*s} ${10*s} l${14*s} ${-10*s} l${-14*s} ${-10*s}Z" fill="#74C0FC" stroke="${O}" stroke-width="2"/>`);
+  const boyST=(x,y,s=1,pose="wave",mood="joy",flip=false)=>kid({x,y,s,pose,mood,flip,shirt:"#FFD43B",pants:"#4C6EF5",hair:"#8C5A2B"});
+  const turtleST=(x,y,s=1,hide=false)=>g(`translate(${x} ${y}) scale(${s})`,`${hide?"":`<circle cx="56" cy="-24" r="16" fill="#94D82D" stroke="${O}" stroke-width="3"/><circle cx="62" cy="-28" r="3" fill="${O}"/>${[[-40,-4],[30,-4]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="12" ry="8" fill="#94D82D" stroke="${O}" stroke-width="3"/>`).join("")}`}<path d="M-56 -10 Q-50 -70 0 -70 Q50 -70 56 -10Z" fill="#5C940D" stroke="${O}" stroke-width="4"/><path d="M-30 -14 L-20 -54 M0 -12 V-66 M30 -14 L20 -54 M-50 -34 H50" stroke="#2B8A3E" stroke-width="3"/>`);
+  const kitST=(x,y,s=1)=>kitKC(x,y,s,"#E9B97A");
+  const birdST=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="0" rx="36" ry="28" fill="#868E96" stroke="${O}" stroke-width="4"/><circle cx="30" cy="-26" r="20" fill="#868E96" stroke="${O}" stroke-width="4"/><path d="M46 -26 L72 -20 L46 -14Z" fill="#FFD43B" stroke="${O}" stroke-width="3"/><circle cx="34" cy="-32" r="4" fill="${O}"/><path d="M-20 -10 Q-60 -40 -50 0Z" fill="#495057" stroke="${O}" stroke-width="3"/><path d="M-30 20 l-30 10 M-30 14 l-30 0" stroke="${O}" stroke-width="4"/>`);
+  const notesST=(x,y)=>[[0,0],[40,-30],[80,-10]].map(([a,b])=>`<text x="${x+a}" y="${y+b}" font-size="38" fill="#7048E8" font-family="Arial">♪</text>`).join("");
+  const hamST=(x,y,s=1,ball=false)=>g(`translate(${x} ${y}) scale(${s})`,`${ball?`<circle cx="0" cy="-60" r="70" fill="#E7F5FF" fill-opacity=".6" stroke="#74C0FC" stroke-width="5"/>`:""}<ellipse cx="0" cy="-40" rx="40" ry="30" fill="#F4C07A" stroke="${O}" stroke-width="4"/><ellipse cx="10" cy="-30" rx="22" ry="16" fill="#fff"/><circle cx="-22" cy="-66" r="9" fill="#F4C07A" stroke="${O}" stroke-width="3"/><circle cx="20" cy="-66" r="9" fill="#F4C07A" stroke="${O}" stroke-width="3"/><circle cx="-10" cy="-48" r="4" fill="${O}"/><circle cx="10" cy="-48" r="4" fill="${O}"/><circle cx="0" cy="-40" r="3" fill="#F06595"/>`);
+
+  Object.assign(S,{
+    /* ---- Snow Day ---- */
+    sw1:()=>homeSW(`${critSW(340,480,1.2,"point","wow")}<text x="80" y="260" font-family="Arial" font-weight="900" font-size="30" fill="#E8333A">NO SCHOOL</text>${bubble(380,20,"What can I do?",280)}`),
+    sw2:()=>snowSW(`${critSW(380,480,1.3,"up","joy")}${[[300,120,1],[460,100,1.3],[380,60,.8],[540,180,.9]].map(([a,b,k])=>flakeSW(a,b,k)).join("")}`),
+    sw3:()=>snowSW(`${snowmanSW(520,470,1)}${critSW(260,480,1.1,"reach")}`),
+    sw4:()=>snowSW(`${fortSW(470,470,1.1)}${critSW(240,480,1,"up")}`),
+    sw5:()=>snowSW(`${critSW(330,480,1.2,"hold")}${ballsSW([[520,450,30],[580,460,26],[550,410,28],[630,450,24],[420,400,22]])}`),
+    sw6:()=>snowSW(`${critSW(400,490,1.3,"hug","wow")}${[[240,200],[560,200],[260,320],[540,320]].map(([a,b])=>`<path d="M${a} ${b} l20 -10 M${a} ${b+14} l20 0" stroke="#74C0FC" stroke-width="5" stroke-linecap="round"/>`).join("")}${bubble(20,20,"Brrr!",150)}`),
+    sw7:()=>homeSW(`${critSW(300,480,1.2,"hold","joy")}${mugSW(300,420,.9)}<path d="M180 440 Q300 380 420 440 L430 490 H170Z" fill="#74C0FC" stroke="${O}" stroke-width="4"/>`),
+    /* ---- Show and Tell ---- */
+    st1:()=>classST(`${teachST(620,480,1.1)}${boyST(260,480,1.1,"wave")}<rect x="340" y="420" width="140" height="50" rx="8" fill="#E8333A" stroke="${O}" stroke-width="4"/><circle cx="360" cy="480" r="14" fill="#495057"/><circle cx="460" cy="480" r="14" fill="#495057"/>${bubble(20,20,"Show and tell!",260)}`),
+    st2:()=>classST(`${teachST(640,480,1.05,"up","wow")}${boyST(220,480,1,"hold")}${pupCB(430,490,1.1,{col:"#F1F3F5"})}<path d="M490 420 q40 -60 80 -40" stroke="#ADB5BD" stroke-width="6" fill="none"/>${[[520,380],[560,360],[600,390]].map(([a,b])=>`<rect x="${a}" y="${b}" width="20" height="14" fill="#FFD43B" stroke="${O}" stroke-width="2" transform="rotate(25 ${a} ${b})"/>`).join("")}`),
+    st3:()=>classST(`${boyST(260,480,1.1,"point","joy")}${turtleST(480,460,1.3,true)}${bubble(520,250,"Hide!",130)}`),
+    st4:()=>classST(`${boyST(250,480,1.1,"point","joy")}${kitST(500,470,1.2)}${ballCB(600,440,24)}`),
+    st5:()=>classST(`${boyST(240,480,1.1,"up","joy")}${birdST(480,300,1.3)}${notesST(560,260)}`),
+    st6:()=>classST(`${boyST(250,480,1.1,"point","joy")}${hamST(500,470,1.2,true)}${motionV(400,420,3,50)}`),
+    st7:()=>classST(`${teachST(640,480,1,"up","wow")}${boyST(300,480,1.1,"up","wow")}${pupCB(120,490,.6,{col:"#F1F3F5"})}${turtleST(470,480,.6)}${kitST(560,300,.6)}${birdST(160,170,.7)}${hamST(420,320,.6,true)}${bubble(20,20,"Oh, no!",160)}`),
+  });
+  /* ===== Little Critter 1 : My Trip to the Zoo (1173) · Beach Day (1170) ===== */
+  const zooZO=(inner)=>scene(`<rect width="800" height="520" fill="#D3F9D8"/>${tree(80,330,1)}${tree(730,320,.9)}<rect y="320" width="800" height="200" fill="#C9B38A"/><path d="M0 330 H800" stroke="#8C5A2B" stroke-width="8"/>${[...Array(17)].map((_,i)=>`<path d="M${i*50} 300 V360" stroke="#8C5A2B" stroke-width="6"/>`).join("")}${inner}`);
+  const capZO=(x,y,s=1,pose="wave",mood="joy")=>g(`translate(${x} ${y})`,`${kid({x:0,y:0,s,pose,mood,shirt:"#FFD43B",pants:"#4C6EF5",hair:"#8C5A2B"})}<path d="M${-34*s} ${-196*s} Q0 ${-230*s} ${34*s} ${-196*s} L${60*s} ${-190*s} L${30*s} ${-186*s}Z" fill="#fff" stroke="${O}" stroke-width="3"/>`);
+  const roarZO=(x,y)=>[0,1,2].map(i=>`<path d="M${x+i*24} ${y-30-i*10} q30 ${30+i*10} 0 ${60+i*20}" stroke="#E8590C" stroke-width="6" fill="none" stroke-linecap="round"/>`).join("");
+  const ballBH=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M${x} ${y-r} Q${x-r*.6} ${y} ${x} ${y+r} M${x} ${y-r} Q${x+r*.6} ${y} ${x} ${y+r}" stroke="${O}" stroke-width="3" fill="none"/><path d="M${x} ${y-r} Q${x-r*.6} ${y} ${x} ${y+r} A${r} ${r} 0 0 1 ${x} ${y-r}Z" fill="#E8333A" opacity=".85"/><path d="M${x} ${y-r} Q${x+r*.6} ${y} ${x} ${y+r} A${r} ${r} 0 0 0 ${x} ${y-r}Z" fill="#4DABF7" opacity=".85"/>`;
+  const towelBH=(x,y,s=1,c="#FFD43B")=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-120 0 L-80 -60 H120 L80 0Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${[-60,-20,20,60].map(a=>`<path d="M${a} 0 L${a+20} -60" stroke="#fff" stroke-width="10"/>`).join("")}`);
+  const umbBH=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M0 0 V-200" stroke="#868E96" stroke-width="8"/><path d="M-130 -190 Q0 -300 130 -190Z" fill="#FFD43B" stroke="${O}" stroke-width="4"/><path d="M-44 -190 Q0 -290 44 -190" fill="#E8333A" stroke="${O}" stroke-width="3"/>`);
+  const crabBH=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="0" rx="34" ry="22" fill="#FF6B6B" stroke="${O}" stroke-width="4"/>${[-1,1].map(k=>`<path d="M${k*30} -6 l${k*24} -24" stroke="${O}" stroke-width="5"/><circle cx="${k*58}" cy="-34" r="12" fill="#FF6B6B" stroke="${O}" stroke-width="3"/><path d="M${k*10} -18 v-16" stroke="${O}" stroke-width="3"/><circle cx="${k*10}" cy="-38" r="6" fill="#fff" stroke="${O}" stroke-width="2"/><circle cx="${k*10}" cy="-38" r="2.5" fill="${O}"/>${[0,1,2].map(i=>`<path d="M${k*20} ${8+i*4} l${k*20} ${10+i*4}" stroke="${O}" stroke-width="3"/>`).join("")}`).join("")}`);
+  const finBH=(x,y,rot=0)=>`<path d="M${x} ${y} l40 -10 l10 30 l-40 4Z" fill="#7048E8" stroke="${O}" stroke-width="3" transform="rotate(${rot} ${x} ${y})"/>`;
+  const sunBH=()=>`<circle cx="700" cy="70" r="38" fill="#FFE066" stroke="#FAB005" stroke-width="4"/>`;
+
+  Object.assign(S,{
+    /* ---- My Trip to the Zoo ---- */
+    zo1:()=>scene(`<rect width="800" height="520" fill="#D3F9D8"/><rect y="340" width="800" height="180" fill="#E9C46A"/><path d="M160 340 V140 Q400 40 640 140 V340" stroke="#8C5A2B" stroke-width="20" fill="none"/><text x="400" y="140" text-anchor="middle" font-family="Arial" font-weight="900" font-size="56" fill="#E8333A">ZOO</text>${kid({x:250,y:480,s:1.1,pose:"hold",mood:"joy",shirt:"#74C0FC",pants:"#7048E8",hair:"#8C5A2B"})}${kid({x:560,y:480,s:1.1,pose:"wave",mood:"joy",shirt:"#FFD43B",pants:"#5C940D",hair:"#8C5A2B",girl:true})}${capZO(400,490,.85,"up")}${kid({x:470,y:490,s:.7,pose:"wave",mood:"joy",shirt:"#F783AC",pants:"#F783AC",hair:"#8C5A2B",girl:true})}`),
+    zo2:()=>zooZO(`${tree(520,420,1.6)}${monkeyL(470,180,1)}${monkeyL(600,240,.8)}${capZO(220,490,1,"point")}`),
+    zo3:()=>zooZO(`${kangaL(480,470,1.2)}${kangaL(640,420,.8)}${motionV(560,280,3,0)}${capZO(200,490,1,"up","wow")}`),
+    zo4:()=>zooZO(`${elephantL(540,470,2.4)}<path d="M440 300 q-60 -60 -120 -20" stroke="#74C0FC" stroke-width="12" fill="none" stroke-linecap="round"/>${[[300,290],[320,320],[290,330]].map(([a,b])=>drop(a,b,.8)).join("")}${capZO(160,490,.9,"up","wow")}`),
+    zo5:()=>zooZO(`<ellipse cx="500" cy="430" rx="260" ry="60" fill="#74C0FC" stroke="#1C7ED6" stroke-width="4"/>${sealB(460,410,1)}${splashTD(620,420,.9)}${capZO(180,490,.9,"point")}`),
+    zo6:()=>zooZO(`${lionFN(560,330,2.6)}${roarZO(640,240)}${capZO(180,490,.9,"hug","wow")}${bubble(440,20,"ROAR!",170)}`),
+    zo7:()=>zooZO(`<rect x="460" y="160" width="280" height="200" fill="#FCC2D7" stroke="${O}" stroke-width="5"/><text x="600" y="210" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#C2255C">ICE CREAM</text>${capZO(300,490,1.2,"hold","joy")}<g transform="translate(330 350)"><path d="M-18 0 L0 50 L18 0Z" fill="#E9B97A" stroke="${O}" stroke-width="3"/><circle cx="0" cy="-10" r="22" fill="#FFF3BF" stroke="${O}" stroke-width="3"/><circle cx="0" cy="-36" r="18" fill="#FCC2D7" stroke="${O}" stroke-width="3"/></g>${bubble(20,20,"Yum!",130)}`),
+    /* ---- Beach Day ---- */
+    bh1:()=>beachBS(`${sunBH()}${kid({x:520,y:480,s:1.2,pose:"hold",mood:"joy",shirt:"#A5D8FF",pants:"#7048E8",hair:"#8C5A2B"})}${boyST(320,490,1,"up","joy")}${kid({x:200,y:490,s:.8,pose:"up",mood:"joy",shirt:"#F783AC",pants:"#F783AC",hair:"#8C5A2B",girl:true})}${bubble(20,20,"Hooray!",170)}`),
+    bh2:()=>beachBS(`${sunBH()}${umbBH(620,470,1)}${towelBH(380,470,1.3)}${towelBH(220,500,1,"#F783AC")}${boyST(500,490,.8,"reach")}`),
+    bh3:()=>scene(`<rect width="800" height="520" fill="#C5E4FF"/>${sunBH()}<rect y="180" width="800" height="340" fill="#4DABF7"/>${[[80,260],[300,300],[560,280],[200,420],[620,440]].map(([a,b])=>`<path d="M${a} ${b} q16 -12 32 0 t32 0" stroke="#fff" stroke-width="4" fill="none"/>`).join("")}${g("translate(380 360) rotate(-80)",boyST(0,0,.9,"up","joy"))}${finBH(220,330,-20)}${finBH(240,370,-10)}${splashTD(180,350,.7)}`),
+    bh4:()=>beachBS(`${sunBH()}${castleBS(400,470,1.6)}${boyST(200,490,1,"hold")}${pailBS(580,490,1)}`),
+    bh5:()=>beachBS(`${sunBH()}${ballBH(400,200,50)}${boyST(220,490,1,"up","joy")}${kid({x:600,y:490,s:.9,pose:"up",mood:"joy",shirt:"#F783AC",pants:"#F783AC",hair:"#8C5A2B",girl:true})}`),
+    bh6:()=>beachBS(`${sunBH()}${shellsBS(14,100,700,330,500)}${boyST(260,490,1,"hold")}${pailBS(380,490,.9)}${kid({x:560,y:490,s:.9,pose:"reach",mood:"joy",shirt:"#F783AC",pants:"#F783AC",hair:"#8C5A2B",girl:true})}`),
+    bh7:()=>beachBS(`${sunBH()}${pailBS(360,470,1.3)}${crabBH(360,380,1)}${boyST(220,490,1.1,"hold","joy")}${kid({x:560,y:490,s:1.1,pose:"wave",mood:"joy",shirt:"#A5D8FF",pants:"#7048E8",hair:"#8C5A2B"})}${bubble(20,20,"Bye, crab!",210)}`),
+  });
+  /* ===== Little Critter 1 : We Love You, Little Critter (1179) · Play Ball (1175) ===== */
+  const yardWL=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(90,330,1)}<rect y="320" width="800" height="200" fill="#94D82D"/>${[...Array(9)].map((_,i)=>`<rect x="${470+i*36}" y="250" width="26" height="90" fill="#fff" stroke="${O}" stroke-width="2"/>`).join("")}${inner}`);
+  const meWL=(x,y,s=1,pose="wave",mood="joy",flip=false)=>kid({x,y,s,pose,mood,flip,shirt:"#FFD43B",pants:"#4C6EF5",hair:"#8C5A2B"});
+  const dadWL=(x,y,s=1,pose="stand",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#E9C46A",pants:"#2B8A3E",hair:"#8C5A2B"});
+  const momWL=(x,y,s=1,pose="stand",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#E64980",pants:"#9775FA",hair:"#8C5A2B",girl:true});
+  const sisWL=(x,y,s=1,pose="up",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#F783AC",pants:"#F783AC",hair:"#8C5A2B",girl:true});
+  const granWL=(x,y,s=1,pose="hold",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#FFE066",pants:"#FFE066",hair:"#DEE2E6",girl:true});
+  const grandpaWL=(x,y,s=1,pose="hold",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#FF922B",pants:"#495057",hair:"#DEE2E6"});
+  const hammerWL=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-6" y="-60" width="12" height="60" fill="#8C5A2B" stroke="${O}" stroke-width="3"/><rect x="-24" y="-78" width="48" height="20" rx="4" fill="#868E96" stroke="${O}" stroke-width="3"/>`);
+  const easelWL=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-50 0 L0 -220 L50 0 M0 -220 V0" stroke="#8C5A2B" stroke-width="8"/><rect x="-70" y="-200" width="140" height="120" fill="#fff" stroke="${O}" stroke-width="4"/><circle cx="0" cy="-150" r="26" fill="#FFC078" stroke="${O}" stroke-width="3"/><path d="M-12 -150 h0 M12 -150 h0" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M-10 -138 q10 8 20 0" stroke="${O}" stroke-width="3" fill="none"/>${heart(40,-108,.5)}`);
+  const guitarWL=(x,y,s=1,rot=-30)=>g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`,`<rect x="-6" y="-120" width="12" height="90" fill="#8C5A2B" stroke="${O}" stroke-width="3"/><ellipse cx="0" cy="-10" rx="34" ry="40" fill="#E9B97A" stroke="${O}" stroke-width="4"/><circle cx="0" cy="-14" r="10" fill="${O}"/>`);
+  const rodWL=(x,y)=>`<path d="M${x} ${y} L${x+220} ${y-200}" stroke="#495057" stroke-width="6"/><path d="M${x+220} ${y-200} Q${x+260} ${y-60} ${x+250} ${y+40}" stroke="#ADB5BD" stroke-width="2" fill="none"/>`;
+  const dogWL=(x,y,s=1,o={})=>pupCB(x,y,s,{col:"#F1F3F5",...o});
+  const fieldPB=(inner,house=true)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(720,330,1)}<rect y="300" width="800" height="220" fill="#94D82D"/>${[...Array(10)].map((_,i)=>`<rect x="${20+i*40}" y="240" width="28" height="80" fill="#fff" stroke="${O}" stroke-width="2"/>`).join("")}${inner}`);
+  const footPB=(x,y,s=1,rot=-20)=>g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`,`<ellipse cx="0" cy="0" rx="40" ry="24" fill="#A0522D" stroke="${O}" stroke-width="4"/><path d="M-16 0 h32 M-10 -6 v12 M0 -6 v12 M10 -6 v12" stroke="#fff" stroke-width="3"/>`);
+  const soccerPB=(x,y,r=30)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M${x} ${y-r*.35} l${r*.33} ${r*.24} l${-r*.13} ${r*.4} h${-r*.4} l${-r*.13} ${-r*.4}Z" fill="${O}"/>`;
+  const baseballPB=(x,y,r=18)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M${x-r*.6} ${y-r*.6} q${r*.4} ${r*.6} 0 ${r*1.2} M${x+r*.6} ${y-r*.6} q${-r*.4} ${r*.6} 0 ${r*1.2}" stroke="#E8333A" stroke-width="2.5" fill="none"/>`;
+  const bballPB=(x,y,r=34)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F76707" stroke="${O}" stroke-width="4"/><path d="M${x-r} ${y} H${x+r} M${x} ${y-r} V${y+r} M${x-r*.7} ${y-r*.7} Q${x} ${y} ${x-r*.7} ${y+r*.7} M${x+r*.7} ${y-r*.7} Q${x} ${y} ${x+r*.7} ${y+r*.7}" stroke="${O}" stroke-width="2.5" fill="none"/>`;
+  const pinsPB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,[[0,0],[-24,-14],[24,-14],[-48,-28],[0,-28],[48,-28]].map(([a,b])=>`<path d="M${a-10} ${b} Q${a-14} ${b-30} ${a-6} ${b-44} Q${a-10} ${b-60} ${a} ${b-64} Q${a+10} ${b-60} ${a+6} ${b-44} Q${a+14} ${b-30} ${a+10} ${b}Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M${a-7} ${b-46} h14" stroke="#E8333A" stroke-width="4"/>`).join(""));
+  const bowlPB=(x,y,r=30)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#7048E8" stroke="${O}" stroke-width="4"/>${[[-8,-10],[6,-14],[0,2]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="4" fill="${O}"/>`).join("")}`;
+  const racketPB=(x,y,s=1,rot=-30)=>g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`,`<rect x="-5" y="0" width="10" height="60" fill="#343A40"/><ellipse cx="0" cy="-30" rx="26" ry="34" fill="#E9ECEF" fill-opacity=".6" stroke="#7048E8" stroke-width="6"/><path d="M-20 -30 H20 M0 -60 V0 M-14 -50 H14 M-14 -10 H14" stroke="#ADB5BD" stroke-width="2"/>`);
+  const netPB=`<path d="M380 300 V430 M380 320 H620 M620 300 V430" stroke="#495057" stroke-width="6"/>${[...Array(6)].map((_,i)=>`<path d="M${400+i*40} 320 V420" stroke="#ADB5BD" stroke-width="2"/>`).join("")}<path d="M380 370 H620 M380 420 H620" stroke="#ADB5BD" stroke-width="2"/>`;
+  const doghousePB=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-80" y="-110" width="160" height="110" fill="#E8590C" stroke="${O}" stroke-width="4"/><path d="M-100 -100 L0 -180 L100 -100Z" fill="#868E96" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-36 0 V-60 Q0 -90 36 -60 V0Z" fill="#343A40"/><rect x="-36" y="-150" width="72" height="22" fill="#74C0FC" stroke="${O}" stroke-width="2"/><text x="0" y="-133" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${O}">BLUE</text>`);
+
+  Object.assign(S,{
+    /* ---- We Love You, Little Critter ---- */
+    wl1:()=>yardWL(`${dadWL(300,480,1.3,"hold")}${hammerWL(370,360,1)}<rect x="400" y="400" width="220" height="24" fill="#E9C46A" stroke="${O}" stroke-width="3"/>${meWL(560,490,.9,"hold")}${heart(450,180,1)}`),
+    wl2:()=>roomRP(`${easelWL(520,470,1.2)}${meWL(330,480,1,"point")}${momWL(160,480,1.1,"up","wow")}${[[600,450,"#51CF66"],[460,460,"#FF6B6B"]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="10" fill="${c}"/>`).join("")}`),
+    wl3:()=>yardWL(`${meWL(320,480,1.1,"up","joy")}${sisWL(500,480,.95)}${footPB(410,300,1)}${dogWL(660,490,.8)}`),
+    wl4:()=>yardWL(`${granWL(280,480,1.2,"hold")}${guitarWL(300,380,1)}${meWL(500,480,1,"hold","joy")}${guitarWL(500,390,.8,30)}${notesST(380,200)}`),
+    wl5:()=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(720,320,1)}<rect y="300" width="800" height="220" fill="#74C0FC"/><path d="M100 400 L620 400 L580 460 H140Z" fill="#8C5A2B" stroke="${O}" stroke-width="5"/>${grandpaWL(260,410,1.05)}${rodWL(280,330)}${meWL(470,410,.9,"hold")}${rodWL(480,340)}`),
+    wl6:()=>yardWL(`${bucketSM(460,490,1.3)}${dogWL(470,420,1,{mood:"happy"})}${bubFM([[380,300,18],[540,280,22],[460,240,14]])}${meWL(260,490,1.1,"reach")}`),
+    wl7:()=>yardWL(`${dadWL(160,480,1.1,"hug")}${momWL(290,480,1.05,"hug")}${meWL(400,490,.9,"up")}${sisWL(500,490,.8)}${granWL(600,480,1,"hug")}${grandpaWL(710,480,1,"hug")}${heart(400,140,1.4)}${dogWL(470,500,.5)}`),
+    /* ---- Play Ball ---- */
+    pq1:()=>fieldPB(`${dadWL(200,470,1.1,"point")}${footPB(400,260,1)}<path d="M240 330 Q340 220 380 250" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="10 10"/>${meWL(560,490,1.1,"up","joy")}${dogWL(380,490,.7)}`),
+    pq2:()=>fieldPB(`${meWL(260,480,1.1,"up","joy")}${soccerPB(500,260,34)}<path d="M300 470 Q400 300 470 270" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="10 10"/>${dadWL(640,480,1,"stand","wow")}`),
+    pq3:()=>fieldPB(`${meWL(220,480,1.1,"up","joy")}${baseballPB(420,220)}<path d="M260 300 Q340 200 400 220" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="10 10"/>${dadWL(600,480,1.1,"reach")}`),
+    pq4:()=>roomRP(`${meWL(280,480,1.1,"reach")}${bballPB(380,440)}${dadWL(560,480,1.1,"stand","wow")}`),
+    pq5:()=>fieldPB(`${pinsPB(620,460,1.2)}${bowlPB(400,450)}<path d="M200 460 H360" stroke="#fff" stroke-width="5" stroke-dasharray="12 10"/>${meWL(180,480,1,"point")}${dogWL(560,380,.6)}`),
+    pq6:()=>fieldPB(`${netPB}${meWL(250,490,1.1,"hold")}${racketPB(300,370,1)}${dadWL(720,490,1,"hold")}<circle cx="500" cy="220" r="12" fill="#C0EB75" stroke="${O}" stroke-width="3"/>`),
+    pq7:()=>fieldPB(`${doghousePB(560,470,1.2)}${dogWL(560,480,.7)}${footPB(420,470,.7)}${soccerPB(700,480,26)}${baseballPB(470,490,14)}${bballPB(650,420,28)}${meWL(220,480,1,"wave")}`),
+  });
+  /* ===== Little Critter 1 : Camping Out (1171) · No One Can Play (1174) ===== */
+  const nightCQ=(inner)=>scene(`<rect width="800" height="520" fill="#364FC7"/><circle cx="680" cy="80" r="40" fill="#FFF3BF"/>${[[80,60],[220,110],[400,50],[520,130],[760,180],[300,170]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3" fill="#fff"/>`).join("")}${tree(90,330,1)}<rect y="320" width="800" height="200" fill="#2F9E44"/>${inner}`);
+  const tentCQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-150 0 L0 -200 L150 0Z" fill="#339AF0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M-50 0 L0 -130 L50 0Z" fill="#1C3D6B"/><path d="M0 -200 V-220" stroke="${O}" stroke-width="5"/>`);
+  const lampCQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<circle cx="0" cy="-30" r="50" fill="#FFE066" opacity=".35"/><rect x="-16" y="-50" width="32" height="44" rx="6" fill="#FFD43B" stroke="${O}" stroke-width="3"/><path d="M-14 -54 Q0 -76 14 -54" stroke="${O}" stroke-width="3" fill="none"/>`);
+  const meCQ=(x,y,s=1,pose="stand",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#E8590C",pants:"#4C6EF5",hair:"#8C5A2B"});
+  const gatorCQ=(x,y,s=1,pose="stand",mood="joy")=>kid({x,y,s,pose,mood,shirt:"#AE3EC9",pants:"#E8333A",hair:"#2B8A3E",skin:"#8CE99A"});
+  const catCQ=(x,y,s=1)=>kitKC(x,y,s,"#343A40");
+  const cookiesCQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="0" rx="60" ry="14" fill="#E9ECEF" stroke="${O}" stroke-width="3"/>${[[-30,-10],[0,-14],[30,-10],[-14,-22],[16,-22]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="13" fill="#D9A55B" stroke="${O}" stroke-width="2"/><circle cx="${a-4}" cy="${b-2}" r="2" fill="#5C3B1E"/><circle cx="${a+4}" cy="${b+3}" r="2" fill="#5C3B1E"/>`).join("")}`);
+  const canCQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M-50 0 L-44 -110 H44 L50 0Z" fill="#868E96" stroke="${O}" stroke-width="4"/><path d="M-46 -40 H46 M-48 -80 H48" stroke="#495057" stroke-width="3"/><ellipse cx="0" cy="-110" rx="50" ry="12" fill="#ADB5BD" stroke="${O}" stroke-width="4"/>`);
+  const askCQ=(t)=>bubble(20,20,t,Math.max(200,t.length*19+70));
+  const dayNQ=(inner)=>scene(`<rect width="800" height="520" fill="#D0EBFF"/>${tree(720,330,1)}<rect y="320" width="800" height="200" fill="#94D82D"/>${inner}`);
+  const meNQ=(x,y,s=1,pose="stand",mood="joy",flip=false)=>kid({x,y,s,pose,mood,flip,shirt:"#E8333A",pants:"#4C6EF5",hair:"#8C5A2B"});
+  const mouseNQ=(x,y,s=1)=>mouseB(x,y,s);
+  const frogNQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="-20" rx="44" ry="28" fill="#51CF66" stroke="${O}" stroke-width="4"/><ellipse cx="0" cy="-12" rx="26" ry="14" fill="#FFE066"/>${[-1,1].map(k=>`<circle cx="${k*20}" cy="-50" r="13" fill="#51CF66" stroke="${O}" stroke-width="3"/><circle cx="${k*20}" cy="-52" r="5" fill="${O}"/><path d="M${k*36} -10 l${k*30} 20" stroke="${O}" stroke-width="8" stroke-linecap="round"/>`).join("")}<path d="M-14 -24 q14 10 28 0" stroke="${O}" stroke-width="3" fill="none"/>`);
+  const hopperNQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="0" rx="40" ry="12" fill="#82C91E" stroke="${O}" stroke-width="3"/><circle cx="40" cy="-4" r="12" fill="#82C91E" stroke="${O}" stroke-width="3"/><circle cx="44" cy="-8" r="3" fill="${O}"/><path d="M-10 0 L-30 -30 L-50 10 M10 4 L0 26 M44 -14 q10 -30 30 -36" stroke="${O}" stroke-width="3" fill="none"/>`);
+  const leavesNQ=(n=30)=>[...Array(n)].map((_,i)=>`<ellipse cx="${(i*61)%780+10}" cy="${380+(i*37)%120}" rx="20" ry="10" fill="${["#F59F00","#E8590C","#FFD43B"][i%3]}" stroke="${O}" stroke-width="2" transform="rotate(${(i*47)%180} ${(i*61)%780+10} ${380+(i*37)%120})"/>`).join("");
+  const logNQ=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="-160" y="-60" width="320" height="60" rx="30" fill="#8C5A2B" stroke="${O}" stroke-width="4"/><ellipse cx="160" cy="-30" rx="18" ry="30" fill="#D9A55B" stroke="${O}" stroke-width="4"/>`);
+
+  Object.assign(S,{
+    /* ---- Camping Out ---- */
+    cq1:()=>dayNQ(`${tentCQ(560,460,1)}${meCQ(220,480,1.1,"hold")}${gatorCQ(360,480,1.1,"wave")}`),
+    cq2:()=>nightCQ(`${tentCQ(560,460,1)}${meCQ(220,480,1,"hug","wow")}${gatorCQ(350,480,1,"hug","wow")}${lampCQ(300,500,1)}${askCQ("Yowl!")}`),
+    cq3:()=>nightCQ(`${tentCQ(460,460,1.1)}${catCQ(470,450,1.2)}${meCQ(200,480,1,"point")}`),
+    cq4:()=>nightCQ(`${tentCQ(600,460,.8)}${meCQ(250,480,1,"hug","wow")}${gatorCQ(380,480,1,"hug","wow")}${catCQ(260,400,.6)}${askCQ("Hoo! Hoo!")}`),
+    cq5:()=>nightCQ(`${tree(520,460,1.6)}${owlL(540,220,1.3)}${meCQ(200,480,1,"point")}${lampCQ(280,500,1)}`),
+    cq6:()=>nightCQ(`${tentCQ(600,460,.8)}${meCQ(250,480,1,"hug","wow")}${gatorCQ(380,480,1,"hold","wow")}${lampCQ(430,420,.9)}${askCQ("Howl!")}`),
+    cq7:()=>nightCQ(`${doghousePB(500,470,1.1)}${pupCB(500,480,.8,{col:"#F1F3F5"})}${meCQ(230,480,1,"hold")}${lampCQ(260,380,.8)}`),
+    cq8:()=>nightCQ(`${meCQ(300,480,1,"hold","wow")}${gatorCQ(460,480,1,"up","wow")}${catCQ(600,480,.8)}${askCQ("Clank! Clank!")}`),
+    cq9:()=>nightCQ(`<rect x="460" y="180" width="300" height="160" fill="#5C7CFA" stroke="${O}" stroke-width="4"/><rect x="520" y="220" width="70" height="60" fill="#FFE066" stroke="${O}" stroke-width="3"/>${canCQ(420,470,1)}${raccoonL(420,350,1.1)}${meCQ(200,480,.9,"point")}`),
+    cq10:()=>nightCQ(`${tentCQ(560,460,.9)}${meCQ(250,480,1,"hug","wow")}${gatorCQ(390,480,1,"hug","wow")}<path d="M300 400 L120 300 L120 500Z" fill="#FFE066" opacity=".3"/>${askCQ("Crunch! Crunch!")}`),
+    cq11:()=>nightCQ(`${tentCQ(240,460,.9)}${meCQ(160,490,.8,"up","joy")}${gatorCQ(290,490,.8,"up","joy")}${momWL(560,480,1.2,"hold")}${cookiesCQ(560,370,1)}${lampCQ(660,420,.8)}`),
+    /* ---- No One Can Play ---- */
+    nq1:()=>dayNQ(`${meNQ(400,480,1.3,"stand","sad")}<rect x="460" y="300" width="18" height="100" rx="8" fill="#D9A55B" stroke="${O}" stroke-width="3" transform="rotate(30 469 350)"/>${bubble(20,20,"What can I do?",300)}`),
+    nq2:()=>roomRP(`${meNQ(330,480,1.1,"up","joy")}${mouseNQ(520,480,.8)}${motionV(220,400,3,60)}${motionV(470,440,2,40)}`),
+    nq3:()=>dayNQ(`${logNQ(400,480,1.1)}${g("translate(0 -120)",meNQ(330,480,.9,"up","joy"))}${frogNQ(520,300,1)}`),
+    nq4:()=>dayNQ(`${[...Array(12)].map((_,i)=>`<path d="M${30+i*65} 520 q-10 -80 ${10-i%3*10} -120" stroke="#2B8A3E" stroke-width="6" fill="none"/>`).join("")}${g("translate(0 -60)",meNQ(330,480,1,"up","joy"))}${hopperNQ(560,300,1.2)}`),
+    nq5:()=>dayNQ(`${leavesNQ(40)}${meNQ(330,500,1,"reach","joy")}${spiderM(560,380,1)}`),
+    nq6:()=>dayNQ(`${tree(400,480,2)}${meNQ(380,300,.7,"up","joy")}${catCQ(460,220,.7)}`),
+    nq7:()=>dayNQ(`${tree(380,460,1.9)}${meNQ(300,490,.9,"hug","joy")}${pupCB(470,490,.9,{col:"#F1F3F5"})}<ellipse cx="380" cy="490" rx="240" ry="30" fill="#2B8A3E" opacity=".25"/>`),
+  });
   /*@@ART3 END@@*/
   const artFn = key => S[key] ? S[key]() : "";
   const CARDC=["#FFE3EC","#E3F3FF","#E6F7D8","#FFF4CC","#EDE6FF","#FFE8DC"];
@@ -7756,8 +8000,17 @@ const BOOK_SETS = {
           {en:"brick", ko:"벽돌", p:true}
         ],
         blank: {"before": "Where were", "after": "pals?", "answer": "his", "ko": "그의 친구들은 어디에 있었나요?", "choices": ["their", "his", "him"]},
-        story: [],
-        gloss: {"pick": "고르다, 정하다", "hid": "숨었다", "where": "어디", "their": "그들의", "trick": "속임수, 장난", "were": "~이었다", "stick": "막대기", "gave": "주었다", "track": "자국", "brick": "벽돌", "clifford": "클리포드 (큰 개 이름)", "pals": "친구들", "clifford's": "클리포드의"}
+        story: [
+          {en:"“I pick T-Bone to be It,” said Cleo.", ko:"“티본이 술래야.” 클레오가 말했어요.", art:"ck1"},
+          {en:"Clifford hid. Cleo hid. “1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Here I come,” said T-Bone.", ko:"클리포드가 숨었어요. 클레오도 숨었어요. “1, 2, 3, 4, 5, 6, 7, 8, 9, 10. 찾으러 간다!” 티본이 말했어요.", art:"ck2"},
+          {en:"Where were his pals? They were not up. They were not down. Where were they?", ko:"친구들은 어디 있을까요? 위에도 없었어요. 아래에도 없었어요. 친구들은 어디 있었을까요?", art:"ck3"},
+          {en:"T-Bone saw a rock. T-Bone saw a stick.", ko:"티본은 바위를 봤어요. 티본은 막대기를 봤어요.", art:"ck4"},
+          {en:"And T-Bone saw Cleo. He gave her a lick. “Where is Clifford?” said T-Bone. “Clifford is so big.”", ko:"그리고 티본은 클레오를 찾았어요. 티본이 클레오를 핥아 주었어요. “클리포드는 어디 있지?” 티본이 말했어요. “클리포드는 정말 큰데.”", art:"ck5"},
+          {en:"T-Bone saw big tracks. “What luck!” he said.", ko:"티본이 큰 발자국을 봤어요. “운이 좋은걸!” 티본이 말했어요.", art:"ck6"},
+          {en:"But the tracks led T-Bone back. Cleo gave T-Bone a hint. “Clifford is as red as brick.”", ko:"하지만 발자국은 티본을 다시 제자리로 데려왔어요. 클레오가 티본에게 힌트를 주었어요. “클리포드는 벽돌처럼 빨개.”", art:"ck7"},
+          {en:"T-Bone saw Clifford. “What a good trick!” said T-Bone.", ko:"티본이 클리포드를 찾았어요. “정말 멋진 속임수야!” 티본이 말했어요.", art:"ck8"}
+        ],
+        gloss: {"i":"나", "t-bone":"티본 (이름)", "to":"~하도록", "be":"~이 되다", "it":"술래 / 그것", "said":"말했다", "cleo":"클레오 (이름)", "here":"여기", "come":"오다", "his":"그의", "they":"그들은", "not":"~않다", "up":"위에", "down":"아래에", "saw":"봤다", "rock":"바위", "and":"그리고", "he":"그는", "her":"그녀에게", "lick":"핥기", "is":"~이다", "so":"정말", "big":"큰", "tracks":"발자국", "what":"정말 (감탄)", "luck":"행운", "but":"하지만", "led":"이끌었다", "back":"뒤로, 제자리로", "hint":"힌트", "as":"~만큼", "red":"빨간", "good":"좋은", "pick": "고르다, 정하다", "hid": "숨었다", "where": "어디", "their": "그들의", "trick": "속임수, 장난", "were": "~이었다", "stick": "막대기", "gave": "주었다", "track": "자국", "brick": "벽돌", "clifford": "클리포드 (큰 개 이름)", "pals": "친구들", "clifford's": "클리포드의"}
       }
     ]
   },
@@ -7811,8 +8064,17 @@ const BOOK_SETS = {
           {en:"plan", ko:"계획", p:false}
         ],
         blank: {"before": "Clifford does not", "after": ".", "answer": "quit", "ko": "클리포드는 포기하지 않는다. (그만두지 않는다)", "choices": ["quilt", "quick", "quit"]},
-        story: [],
-        gloss: {"quick": "빠른, 빠르게", "quilt": "누비이불, 퀼트", "bring": "가져오다, 데려가다", "hurt": "다친", "must": "~해야 한다", "vet": "수의사", "duck": "오리", "get": "(건강이) 나아지다", "better": "(건강이) 나아지다", "get better": "(건강이) 나아지다", "quit": "그만두다", "plan": "계획", "clifford": "클리포드 (큰 개 이름)", "does": "(does not) ~하지 않는다", "not": "~않다"}
+        story: [
+          {en:"Clifford and Emily Elizabeth sit on a quilt.", ko:"클리포드와 에밀리 엘리자베스가 누비이불 위에 앉아 있어요.", art:"qk1"},
+          {en:"“Quack! Quack!” “What is that?” said Emily Elizabeth. “Quack! Quack!”", ko:"“꽥! 꽥!” “저게 뭐지?” 에밀리 엘리자베스가 말했어요. “꽥! 꽥!”", art:"qk2"},
+          {en:"“Look! A duck!” said Emily Elizabeth. “It is hurt! Quick, Clifford! We must help it.”", ko:"“봐! 오리야!” 에밀리 엘리자베스가 말했어요. “오리가 다쳤어! 빨리, 클리포드! 우리가 도와줘야 해.”", art:"qk3"},
+          {en:"The duck quacks. It will not go to Clifford.", ko:"오리가 꽥꽥 울어요. 오리는 클리포드에게 가려고 하지 않아요.", art:"qk4"},
+          {en:"Clifford does not quit. He has a plan. But he must be quick or the duck will go away.", ko:"클리포드는 포기하지 않아요. 클리포드에게 좋은 생각이 있어요. 하지만 빨리 해야 해요. 안 그러면 오리가 가 버릴 거예요.", art:"qk5"},
+          {en:"Ducks like crackers. The duck comes to Clifford.", ko:"오리는 크래커를 좋아해요. 오리가 클리포드에게 와요.", art:"qk6"},
+          {en:"“Quick, Clifford!” said Emily Elizabeth. “We must bring the duck to Dr. Dihn. She is a vet. She can fix the duck.”", ko:"“빨리, 클리포드!” 에밀리 엘리자베스가 말했어요. “오리를 딘 선생님께 데려가야 해. 선생님은 수의사야. 오리를 고쳐 줄 수 있어.”", art:"qk7"},
+          {en:"Dr. Dihn puts the duck on the quilt. “It will get better,” she said. “Quack!” said the duck.", ko:"딘 선생님이 오리를 누비이불 위에 올려놓아요. “곧 나을 거야.” 선생님이 말했어요. “꽥!” 오리가 말했어요.", art:"qk8"}
+        ],
+        gloss: {"emily":"에밀리 (이름)", "elizabeth":"엘리자베스 (이름)", "sit":"앉다", "quack":"꽥 (오리 소리)", "what":"무엇", "that":"저것", "said":"말했다", "look":"봐!", "it":"그것", "we":"우리", "help":"돕다", "quacks":"꽥꽥 울어요", "will":"~할 것이다", "go":"가다", "he":"그는", "has":"가지고 있다", "but":"하지만", "be":"~이 되다", "or":"그렇지 않으면", "away":"멀리", "ducks":"오리들", "like":"좋아하다", "crackers":"크래커", "comes":"와요", "dr.":"~선생님, 박사", "dihn":"딘 (이름)", "she":"그녀는", "can":"~할 수 있다", "fix":"고치다", "puts":"놓아요", "quick": "빠른, 빠르게", "quilt": "누비이불, 퀼트", "bring": "가져오다, 데려가다", "hurt": "다친", "must": "~해야 한다", "vet": "수의사", "duck": "오리", "get": "(건강이) 나아지다", "better": "(건강이) 나아지다", "get better": "(건강이) 나아지다", "quit": "그만두다", "plan": "계획", "clifford": "클리포드 (큰 개 이름)", "does": "(does not) ~하지 않는다", "not": "~않다"}
       }
     ]
   },
@@ -7962,8 +8224,17 @@ const BOOK_SETS = {
           {en:"from", ko:"~로부터", p:false}
         ],
         blank: {"before": "Dr. Dihn and", "after": "pig went in the tent.", "answer": "her", "ko": "딘 의사 선생님과 그녀의 돼지는 텐트 안으로 갔다.", "choices": ["his", "her", "she's"]},
-        story: [],
-        gloss: {"held": "개최했다, 열었다", "lots": "많은~", "of": "많은~", "lots of": "많은~", "pen": "돼지 우리", "her": "그녀의", "why": "왜", "mess": "엉망", "west": "서쪽", "the": "최고의", "best": "최고의", "the best": "최고의", "let": "~하게 하다", "from": "~로부터", "clifford": "클리포드 (큰 개 이름)", "dr": "~ 의사 선생님", "dihn": "딘 (사람 이름)", "pig": "돼지", "went": "갔다", "tent": "텐트", "too": "너무", "big": "큰"}
+        story: [
+          {en:"The pet show was held in a big tent.", ko:"반려동물 대회가 큰 천막에서 열렸어요.", art:"cg1"},
+          {en:"Lots of pets went in the tent. Mac went in the tent. Jetta had his big bed. Dr. Dihn and her pig went in the tent. The pig went to sit in a pen.", ko:"많은 반려동물이 천막 안으로 들어갔어요. 맥이 천막 안으로 들어갔어요. 제타는 맥의 큰 침대를 들고 있었어요. 딘 선생님과 돼지도 천막 안으로 들어갔어요. 돼지는 우리 안에 앉으러 갔어요.", art:"cg2"},
+          {en:"Charley went in the tent with ten fish and a frog.", ko:"찰리는 물고기 열 마리와 개구리 한 마리를 데리고 천막 안으로 들어갔어요.", art:"cg3"},
+          {en:"T-Bone and Cleo went in the tent. Clifford did not go in the tent. Why not?", ko:"티본과 클레오가 천막 안으로 들어갔어요. 클리포드는 천막 안으로 들어가지 않았어요. 왜일까요?", art:"cg4"},
+          {en:"Jetta said, “Clifford is too big! He will make a mess.” Clifford was sad.", ko:"제타가 말했어요. “클리포드는 너무 커! 엉망으로 만들 거야.” 클리포드는 슬펐어요.", art:"cg5"},
+          {en:"A big wind came from the west. The tent fell on the pet show!", ko:"서쪽에서 큰 바람이 불어왔어요. 천막이 반려동물 대회 위로 무너졌어요!", art:"cg6"},
+          {en:"Emily Elizabeth said, “Let Clifford help. Clifford can be the tent.”", ko:"에밀리 엘리자베스가 말했어요. “클리포드가 돕게 해 주세요. 클리포드가 천막이 될 수 있어요.”", art:"cg7"},
+          {en:"Charley said, “Clifford is not too big. Clifford is the best pet!”", ko:"찰리가 말했어요. “클리포드는 너무 크지 않아. 클리포드는 최고의 반려동물이야!”", art:"cg8"}
+        ],
+        gloss: {"pet":"반려동물", "show":"대회, 쇼", "was":"~였다", "pets":"반려동물들", "mac":"맥 (이름)", "jetta":"제타 (이름)", "had":"가지고 있었다", "his":"그의", "bed":"침대", "dr.":"~선생님, 박사", "sit":"앉다", "charley":"찰리 (이름)", "ten":"열, 10", "fish":"물고기", "frog":"개구리", "t-bone":"티본 (이름)", "cleo":"클레오 (이름)", "did":"했다", "not":"~않다", "go":"가다", "said":"말했다", "he":"그는", "will":"~할 것이다", "make":"만들다", "sad":"슬픈", "wind":"바람", "came":"왔다", "fell":"무너졌다, 떨어졌다", "emily":"에밀리 (이름)", "elizabeth":"엘리자베스 (이름)", "help":"돕다", "can":"~할 수 있다", "be":"~이 되다", "held": "개최했다, 열었다", "lots": "많은~", "of": "많은~", "lots of": "많은~", "pen": "돼지 우리", "her": "그녀의", "why": "왜", "mess": "엉망", "west": "서쪽", "the": "최고의", "best": "최고의", "the best": "최고의", "let": "~하게 하다", "from": "~로부터", "clifford": "클리포드 (큰 개 이름)", "dr": "~ 의사 선생님", "dihn": "딘 (사람 이름)", "pig": "돼지", "went": "갔다", "tent": "텐트", "too": "너무", "big": "큰"}
       }
     ]
   },
@@ -8017,8 +8288,17 @@ const BOOK_SETS = {
           {en:"run after", ko:"~를 따라 달리다", p:false}
         ],
         blank: {"before": "That", "after": "ball is not good to play with.", "answer": "flat", "ko": "저 바람 빠진 공은 갖고 놀기에 좋지 않다.", "choices": ["flat", "fat", "float"]},
-        story: [],
-        gloss: {"me": "나를, 나에게", "them": "그들을, 그들에게", "but": "하지만", "know": "알다", "him": "그를, 그에게", "find": "찾다", "flat": "바람이 빠진", "fit": "맞다", "box": "상자", "run": "~를 따라 달리다", "after": "~를 따라 달리다", "run after": "~를 따라 달리다", "clifford": "클리포드 (큰 개 이름)", "that": "저", "ball": "공", "good": "좋은", "to": "~하기에", "play": "놀다", "with": "~을 가지고", "happy": "행복한", "dogs": "개들"}
+        story: [
+          {en:"T-Bone and Cleo like to play. They are small. They play with Clifford, who is big.", ko:"티본과 클레오는 노는 걸 좋아해요. 둘은 작아요. 둘은 큰 클리포드와 함께 놀아요.", art:"hp1"},
+          {en:"This is okay with Clifford. He likes to play with them. It is okay with him that they are small.", ko:"클리포드는 이게 괜찮아요. 클리포드는 둘과 노는 걸 좋아해요. 둘이 작아도 클리포드는 괜찮아요.", art:"hp2"},
+          {en:"They want to play a game. But what game will they play? “We can play ball!” said Clifford.", ko:"셋은 게임을 하고 싶어요. 그런데 무슨 게임을 할까요? “공놀이를 하자!” 클리포드가 말했어요.", art:"hp3"},
+          {en:"They find a ball that is flat. That flat ball is not good to play with.", ko:"셋은 바람 빠진 공을 찾았어요. 바람 빠진 공은 가지고 놀기 좋지 않아요.", art:"hp4"},
+          {en:"Cleo fits in the box. T-Bone fits in the box. But Clifford is too big. The box is not good for him.", ko:"클레오는 상자에 쏙 들어가요. 티본도 상자에 쏙 들어가요. 하지만 클리포드는 너무 커요. 상자는 클리포드에게 맞지 않아요.", art:"hp5"},
+          {en:"“We want a game we all can play,” said Cleo. “What will we do?” said Clifford. “I know!” said T-Bone. “Come with me!”", ko:"“우리 모두 할 수 있는 게임이 필요해.” 클레오가 말했어요. “우리 뭐 하지?” 클리포드가 말했어요. “나 알아!” 티본이 말했어요. “나를 따라와!”", art:"hp6"},
+          {en:"Clifford runs. Cleo runs after Clifford. T-Bone runs after Cleo. They like to run. It is a fun game.", ko:"클리포드가 달려요. 클레오가 클리포드를 쫓아 달려요. 티본이 클레오를 쫓아 달려요. 셋은 달리기를 좋아해요. 재미있는 게임이에요.", art:"hp7"},
+          {en:"Now they are happy.", ko:"이제 셋은 행복해요.", art:"hp8"}
+        ],
+        gloss: {"t-bone":"티본 (이름)", "cleo":"클레오 (이름)", "like":"좋아하다", "they":"그들은", "are":"~이다", "small":"작은", "who":"~인 (사람·동물)", "big":"큰", "this":"이것", "okay":"괜찮은", "he":"그는", "likes":"좋아해요", "it":"그것", "want":"원하다", "game":"게임", "what":"무엇", "will":"~할 것이다", "we":"우리", "can":"~할 수 있다", "said":"말했다", "not":"~않은", "fits":"들어맞아요", "too":"너무", "for":"~에게", "all":"모두", "do":"하다", "i":"나", "come":"오다", "runs":"달려요", "fun":"재미있는", "now":"이제", "me": "나를, 나에게", "them": "그들을, 그들에게", "but": "하지만", "know": "알다", "him": "그를, 그에게", "find": "찾다", "flat": "바람이 빠진", "fit": "맞다", "box": "상자", "run": "~를 따라 달리다", "after": "~를 따라 달리다", "run after": "~를 따라 달리다", "clifford": "클리포드 (큰 개 이름)", "that": "저", "ball": "공", "good": "좋은", "to": "~하기에", "play": "놀다", "with": "~을 가지고", "happy": "행복한", "dogs": "개들"}
       }
     ]
   },
@@ -8086,8 +8366,16 @@ const BOOK_SETS = {
           {en:"feel", ko:"느끼다", p:true}
         ],
         blank: {"before": "They", "after": "soft.", "answer": "feel", "ko": "그것들은 부드럽게 느껴진다.", "choices": ["feel", "fill", "peel"]},
-        story: [],
-        gloss: {"fair": "축제", "ride": "타다", "hear": "듣다", "smell": "냄새를 맡다", "pet": "쓰다듬다", "soft": "부드러운", "sweet": "달콤한", "look": "~해 보이다", "taste": "맛이 나다", "feel": "느끼다", "they": "그것들은", "country": "시골"}
+        story: [
+          {en:"I love going to the fair!", ko:"나는 박람회에 가는 게 정말 좋아요!", art:"cy1"},
+          {en:"I can ride the ferris wheel. It looks big.", ko:"나는 대관람차를 탈 수 있어요. 아주 커 보여요.", art:"cy2"},
+          {en:"I can hear tractors. They sound loud.", ko:"트랙터 소리가 들려요. 소리가 아주 커요.", art:"cy3"},
+          {en:"I can pet horses. They feel soft.", ko:"나는 말을 쓰다듬을 수 있어요. 부드러워요.", art:"cy4"},
+          {en:"I can smell cotton candy. It smells sweet.", ko:"솜사탕 냄새가 나요. 달콤한 냄새예요.", art:"cy5"},
+          {en:"I can eat popcorn. It tastes salty.", ko:"나는 팝콘을 먹을 수 있어요. 짭짤한 맛이에요.", art:"cy6"},
+          {en:"I can win a teddy bear. I feel happy.", ko:"나는 곰 인형을 탈 수 있어요. 기분이 좋아요.", art:"cy7"}
+        ],
+        gloss: {"i":"나", "love":"정말 좋아하다", "going":"가는 것", "to":"~에", "can":"~할 수 있다", "ferris":"(관람차)", "wheel":"바퀴", "it":"그것", "looks":"~해 보여요", "big":"큰", "tractors":"트랙터들", "sound":"~하게 들리다", "loud":"시끄러운", "horses":"말들", "cotton":"솜", "candy":"사탕", "smells":"냄새가 나요", "eat":"먹다", "popcorn":"팝콘", "tastes":"맛이 나요", "salty":"짠", "win":"타다, 이기다", "teddy":"테디 (곰 인형)", "bear":"곰", "happy":"행복한", "fair": "축제", "ride": "타다", "hear": "듣다", "smell": "냄새를 맡다", "pet": "쓰다듬다", "soft": "부드러운", "sweet": "달콤한", "look": "~해 보이다", "taste": "맛이 나다", "feel": "느끼다", "they": "그것들은", "country": "시골"}
       }
     ]
   },
@@ -8109,8 +8397,16 @@ const BOOK_SETS = {
           {en:"my", ko:"나의", p:false}
         ],
         blank: {"before": "This is", "after": "hamster.", "answer": "my", "ko": "이것은 나의 햄스터이다.", "choices": ["my", "me", "I"]},
-        story: [],
-        gloss: {"show": "보여주다", "tell": "말하다", "brought": "가져왔다", "turtle": "거북이", "dig": "땅 파다", "sing": "노래 부르다", "where": "어디", "these": "이것들", "pet": "애완동물", "my": "나의", "this": "이것", "is": "~이다", "hamster": "햄스터", "and": "그리고"}
+        story: [
+          {en:"Today is show and tell. I brought my pets.", ko:"오늘은 발표하는 날이에요. 나는 내 반려동물들을 데려왔어요.", art:"st1"},
+          {en:"This is my dog, Blue. He likes to dig.", ko:"이건 내 강아지 블루예요. 블루는 땅 파는 걸 좋아해요.", art:"st2"},
+          {en:"This is my turtle. She likes to hide.", ko:"이건 내 거북이에요. 거북이는 숨는 걸 좋아해요.", art:"st3"},
+          {en:"This is my kitten. She likes to play.", ko:"이건 내 아기 고양이에요. 고양이는 노는 걸 좋아해요.", art:"st4"},
+          {en:"This is my bird. He likes to sing.", ko:"이건 내 새예요. 새는 노래하는 걸 좋아해요.", art:"st5"},
+          {en:"This is my hamster. He likes to run.", ko:"이건 내 햄스터예요. 햄스터는 달리는 걸 좋아해요.", art:"st6"},
+          {en:"These are all my pets. Oh, no! Where did they go?", ko:"이게 내 반려동물 전부예요. 이런! 다들 어디 갔지?", art:"st7"}
+        ],
+        gloss: {"today":"오늘", "i":"나", "pets":"반려동물들", "dog":"개", "blue":"블루 (이름)", "he":"그는", "likes":"좋아해요", "to":"~하는 것", "she":"그녀는", "hide":"숨다", "kitten":"아기 고양이", "play":"놀다", "bird":"새", "run":"달리다", "are":"~이다", "all":"모든", "oh":"오", "no":"안 돼", "did":"(과거 질문)", "they":"그들", "go":"가다", "show": "보여주다", "tell": "말하다", "brought": "가져왔다", "turtle": "거북이", "dig": "땅 파다", "sing": "노래 부르다", "where": "어디", "these": "이것들", "pet": "애완동물", "my": "나의", "this": "이것", "is": "~이다", "hamster": "햄스터", "and": "그리고"}
       }
     ]
   },
@@ -8132,8 +8428,16 @@ const BOOK_SETS = {
           {en:"glide", ko:"미끄러지듯이 타다", p:false}
         ],
         blank: {"before": "", "after": "skate with Mom and Dad.", "answer": "I", "ko": "나는 엄마, 아빠와 함께 스케이트 탄다.", "choices": ["my", "we", "I"]},
-        story: [],
-        gloss: {"we": "우리는, 우리가", "race": "경주하다", "skate": "스케이트 타다", "jump": "뛰다", "spin": "돌다", "with": "~와 함께", "love": "사랑한다", "play": "놀다", "i": "내가, 나는", "glide": "미끄러지듯이 타다", "mom": "엄마", "dad": "아빠", "and": "그리고", "skating": "스케이트 타기", "day": "날"}
+        story: [
+          {en:"We are going ice skating.", ko:"우리는 스케이트를 타러 가요.", art:"sk1"},
+          {en:"I skate with Mom and Dad. We glide.", ko:"나는 엄마, 아빠와 스케이트를 타요. 우리는 미끄러지듯 나아가요.", art:"sk2"},
+          {en:"I skate with Little Sister. We spin.", ko:"나는 여동생과 스케이트를 타요. 우리는 빙글빙글 돌아요.", art:"sk3"},
+          {en:"I skate with Tiger. We race.", ko:"나는 타이거와 스케이트를 타요. 우리는 경주해요.", art:"sk4"},
+          {en:"I skate with Gator. We play.", ko:"나는 게이터와 스케이트를 타요. 우리는 놀아요.", art:"sk5"},
+          {en:"I skate with Gabby. We jump.", ko:"나는 개비와 스케이트를 타요. 우리는 점프해요.", art:"sk6"},
+          {en:"We love to skate!", ko:"우리는 스케이트 타는 게 정말 좋아요!", art:"sk7"}
+        ],
+        gloss: {"are":"~이다", "going":"가는 중", "ice":"얼음", "little":"작은, 어린", "sister":"여동생, 언니", "tiger":"타이거 (이름)", "gator":"게이터 (이름)", "gabby":"개비 (이름)", "to":"~하는 것", "we": "우리는, 우리가", "race": "경주하다", "skate": "스케이트 타다", "jump": "뛰다", "spin": "돌다", "with": "~와 함께", "love": "사랑한다", "play": "놀다", "i": "내가, 나는", "glide": "미끄러지듯이 타다", "mom": "엄마", "dad": "아빠", "and": "그리고", "skating": "스케이트 타기", "day": "날"}
       }
     ]
   },
@@ -8155,8 +8459,16 @@ const BOOK_SETS = {
           {en:"can", ko:"할 수 있다", p:true}
         ],
         blank: {"before": "I can make", "after": "warm.", "answer": "myself", "ko": "나는 (나) 스스로를 따뜻하게 만들 수 있어.", "choices": ["me", "myself", "I"]},
-        story: [],
-        gloss: {"today": "오늘", "school": "학교", "do": "하다", "catch": "잡다", "snowman": "눈사람", "fort": "요새", "make": "만들다", "warm": "따뜻한", "myself": "본인 스스로", "can": "할 수 있다", "i": "나는", "snow": "눈", "day": "날"}
+        story: [
+          {en:"Today is a snow day. There is no school. What can I do?", ko:"오늘은 눈 오는 날이에요. 학교에 안 가요. 뭘 할 수 있을까요?", art:"sw1"},
+          {en:"I can catch snowflakes.", ko:"나는 눈송이를 잡을 수 있어요.", art:"sw2"},
+          {en:"I can make a snowman.", ko:"나는 눈사람을 만들 수 있어요.", art:"sw3"},
+          {en:"I can make a snow fort.", ko:"나는 눈 요새를 만들 수 있어요.", art:"sw4"},
+          {en:"I can make snowballs.", ko:"나는 눈덩이를 만들 수 있어요.", art:"sw5"},
+          {en:"I am getting cold!", ko:"점점 추워져요!", art:"sw6"},
+          {en:"I can make myself warm.", ko:"나는 몸을 따뜻하게 할 수 있어요.", art:"sw7"}
+        ],
+        gloss: {"is":"~이다", "a":"하나의", "there":"(~이 있다)", "no":"없는", "what":"무엇", "snowflakes":"눈송이들", "snowballs":"눈덩이들", "am":"~이다", "getting":"~해지는", "cold":"추운", "today": "오늘", "school": "학교", "do": "하다", "catch": "잡다", "snowman": "눈사람", "fort": "요새", "make": "만들다", "warm": "따뜻한", "myself": "본인 스스로", "can": "할 수 있다", "i": "나는", "snow": "눈", "day": "날"}
       }
     ]
   },
@@ -8178,8 +8490,16 @@ const BOOK_SETS = {
           {en:"our", ko:"우리들의", p:false}
         ],
         blank: {"before": "We spread out", "after": "towels.", "answer": "our", "ko": "우리는 우리의 수건을 펼친다.", "choices": ["us", "we", "our"]},
-        story: [],
-        gloss: {"flippers": "오리발", "sandcastle": "모래성", "almost": "거의", "beach": "바닷가", "build": "짓다", "seashell": "조개껍데기", "pick": "줍다", "towel": "수건", "today": "오늘", "our": "우리들의", "we": "우리는", "spread": "(spread out) 펼치다", "out": "(spread out) 펼치다", "towels": "수건들", "day": "날"}
+        story: [
+          {en:"We are going to the beach with Dad today. Hooray!", ko:"오늘 우리는 아빠와 함께 바닷가에 가요. 야호!", art:"bh1"},
+          {en:"We spread out our towels.", ko:"우리는 수건을 펼쳐요.", art:"bh2"},
+          {en:"We swim with flippers.", ko:"우리는 오리발을 끼고 수영해요.", art:"bh3"},
+          {en:"We build a sandcastle.", ko:"우리는 모래성을 쌓아요.", art:"bh4"},
+          {en:"We play with a beach ball.", ko:"우리는 비치볼을 가지고 놀아요.", art:"bh5"},
+          {en:"We pick up seashells.", ko:"우리는 조개껍데기를 주워요.", art:"bh6"},
+          {en:"We almost take home a new friend. What a fun day!", ko:"하마터면 새 친구를 집에 데려갈 뻔했어요. 정말 재미있는 하루예요!", art:"bh7"}
+        ],
+        gloss: {"are":"~이다", "going":"가는 중", "to":"~에", "the":"그", "with":"~와 함께", "dad":"아빠", "hooray":"야호", "swim":"수영하다", "a":"하나의", "play":"놀다", "ball":"공", "up":"위로", "seashells":"조개껍데기들", "take":"데려가다", "home":"집으로", "new":"새로운", "friend":"친구", "what":"정말 (감탄)", "fun":"재미있는", "flippers": "오리발", "sandcastle": "모래성", "almost": "거의", "beach": "바닷가", "build": "짓다", "seashell": "조개껍데기", "pick": "줍다", "towel": "수건", "today": "오늘", "our": "우리들의", "we": "우리는", "spread": "(spread out) 펼치다", "out": "(spread out) 펼치다", "towels": "수건들", "day": "날"}
       }
     ]
   },
@@ -8201,8 +8521,20 @@ const BOOK_SETS = {
           {en:"my", ko:"나의", p:false}
         ],
         blank: {"before": "It is just Mom with some cookies for", "after": ".", "answer": "us", "ko": "우리를 위한 몇 개의 쿠키를 든 엄마일 뿐이야.", "choices": ["my", "us", "it"]},
-        story: [],
-        gloss: {"friend": "친구", "what": "무엇", "just": "단지, 오직", "owl": "부엉이", "raccoon": "너구리", "us": "우리를, 우리에게", "that": "저것", "is": "~이다", "some": "몇 개의", "my": "나의", "it": "그것", "mom": "엄마", "with": "~와 함께", "cookies": "쿠키들", "for": "~를 위한", "camping": "캠핑", "out": "밖에서"}
+        story: [
+          {en:"I like to camp out with my friend, Gator.", ko:"나는 친구 게이터와 캠핑하는 걸 좋아해요.", art:"cq1"},
+          {en:"Yowl! What is that?", ko:"야옹! 저게 뭐지?", art:"cq2"},
+          {en:"It is just the cat.", ko:"그냥 고양이예요.", art:"cq3"},
+          {en:"Hoo! Hoo! What is that?", ko:"부엉! 부엉! 저게 뭐지?", art:"cq4"},
+          {en:"It is just an owl.", ko:"그냥 부엉이예요.", art:"cq5"},
+          {en:"Howl! What is that?", ko:"우우! 저게 뭐지?", art:"cq6"},
+          {en:"It is just the dog.", ko:"그냥 강아지예요.", art:"cq7"},
+          {en:"Clank! Clank! What is that?", ko:"덜컹! 덜컹! 저게 뭐지?", art:"cq8"},
+          {en:"It is just a raccoon.", ko:"그냥 너구리예요.", art:"cq9"},
+          {en:"Crunch! Crunch! What is that?", ko:"바스락! 바스락! 저게 뭐지?", art:"cq10"},
+          {en:"It is just Mom with some cookies for us!", ko:"그냥 우리에게 쿠키를 가져온 엄마예요!", art:"cq11"}
+        ],
+        gloss: {"i":"나", "like":"좋아하다", "to":"~하는 것", "camp":"캠핑하다", "gator":"게이터 (이름)", "yowl":"야옹 (고양이 울음)", "cat":"고양이", "hoo":"부엉 (부엉이 소리)", "an":"하나의", "howl":"우우 (개가 길게 짖는 소리)", "dog":"개", "clank":"덜컹 (쇠붙이 소리)", "crunch":"바스락, 아삭", "friend": "친구", "what": "무엇", "just": "단지, 오직", "owl": "부엉이", "raccoon": "너구리", "us": "우리를, 우리에게", "that": "저것", "is": "~이다", "some": "몇 개의", "my": "나의", "it": "그것", "mom": "엄마", "with": "~와 함께", "cookies": "쿠키들", "for": "~를 위한", "camping": "캠핑", "out": "밖에서"}
       }
     ]
   },
@@ -8224,8 +8556,16 @@ const BOOK_SETS = {
           {en:"see", ko:"보다", p:true}
         ],
         blank: {"before": "I", "after": "monkeys.", "answer": "see", "ko": "나는 원숭이를 본다.", "choices": ["sea", "see", "seal"]},
-        story: [],
-        gloss: {"zoo": "동물원", "everything": "모든 것", "monkey": "원숭이", "seal": "물개", "kangaroo": "캥거루", "elephant": "코끼리", "roar": "으르렁거리다", "eat": "먹다", "dive": "(물속에) 뛰어들다", "see": "보다", "i": "나는", "monkeys": "원숭이들", "trip": "여행", "to": "~로", "the": "그"}
+        story: [
+          {en:"I am going to the zoo with my family. I want to see everything!", ko:"나는 가족과 함께 동물원에 가요. 전부 다 보고 싶어요!", art:"zo1"},
+          {en:"I see monkeys. They climb trees.", ko:"원숭이가 보여요. 원숭이들은 나무에 올라가요.", art:"zo2"},
+          {en:"I see kangaroos. They hop up and down.", ko:"캥거루가 보여요. 캥거루들은 깡충깡충 뛰어요.", art:"zo3"},
+          {en:"I see elephants. They take a bath.", ko:"코끼리가 보여요. 코끼리들은 목욕을 해요.", art:"zo4"},
+          {en:"I see seals. They dive in the water.", ko:"물개가 보여요. 물개들은 물속으로 뛰어들어요.", art:"zo5"},
+          {en:"I see lions. They roar!", ko:"사자가 보여요. 사자들은 어흥 하고 울어요!", art:"zo6"},
+          {en:"I see ice cream. I eat it up. Yum!", ko:"아이스크림이 보여요. 나는 다 먹어요. 냠!", art:"zo7"}
+        ],
+        gloss: {"am":"~이다", "going":"가는 중", "with":"~와 함께", "my":"나의", "family":"가족", "want":"원하다", "they":"그들은", "climb":"오르다", "trees":"나무들", "kangaroos":"캥거루들", "hop":"깡충 뛰다", "up":"위로", "and":"그리고", "down":"아래로", "elephants":"코끼리들", "take":"하다", "a":"하나의", "bath":"목욕", "seals":"물개들", "in":"~안으로", "water":"물", "lions":"사자들", "ice":"얼음", "cream":"크림", "it":"그것", "yum":"냠", "zoo": "동물원", "everything": "모든 것", "monkey": "원숭이", "seal": "물개", "kangaroo": "캥거루", "elephant": "코끼리", "roar": "으르렁거리다", "eat": "먹다", "dive": "(물속에) 뛰어들다", "see": "보다", "i": "나는", "monkeys": "원숭이들", "trip": "여행", "to": "~로", "the": "그"}
       }
     ]
   },
@@ -8247,8 +8587,16 @@ const BOOK_SETS = {
           {en:"grasshopper", ko:"메뚜기", p:false}
         ],
         blank: {"before": "I can leap", "after": "a log with my frog.", "answer": "over", "ko": "나는 나의 개구리와 함께 통나무를 너머 뛸 수 있다.", "choices": ["in", "over", "through"]},
-        story: [],
-        gloss: {"no one": "아무도 ~않다", "no": "아무도 ~않다", "one": "아무도 ~않다", "through": "~를 지나", "leap": "뛰어넘다", "log": "통나무", "crawl": "기어가다", "over": "너머", "climb": "오르다", "rest": "휴식을 취하다", "shade": "그늘", "grasshopper": "메뚜기", "i": "나는", "can": "할 수 있다", "a": "하나의", "with": "~와 함께", "my": "나의", "frog": "개구리", "play": "놀다"}
+        story: [
+          {en:"No one can play today. What can I do?", ko:"오늘은 아무도 놀 수 없어요. 나는 뭘 할 수 있을까요?", art:"nq1"},
+          {en:"I can run through the house with my mouse.", ko:"나는 내 생쥐와 함께 집 안을 뛰어다닐 수 있어요.", art:"nq2"},
+          {en:"I can leap over a log with my frog.", ko:"나는 내 개구리와 함께 통나무를 뛰어넘을 수 있어요.", art:"nq3"},
+          {en:"I can hop in the grass with my grasshopper.", ko:"나는 내 메뚜기와 함께 풀밭에서 깡충 뛸 수 있어요.", art:"nq4"},
+          {en:"I can crawl in the leaves with my spider.", ko:"나는 내 거미와 함께 낙엽 속을 기어다닐 수 있어요.", art:"nq5"},
+          {en:"I can climb up a tree with my kitty.", ko:"나는 내 고양이와 함께 나무에 올라갈 수 있어요.", art:"nq6"},
+          {en:"I can rest in the shade with my dog, Blue!", ko:"나는 내 강아지 블루와 함께 그늘에서 쉴 수 있어요!", art:"nq7"}
+        ],
+        gloss: {"today":"오늘", "what":"무엇", "do":"하다", "run":"달리다", "house":"집", "mouse":"생쥐", "hop":"깡충 뛰다", "in":"~안에서", "grass":"풀밭", "leaves":"나뭇잎들", "spider":"거미", "up":"위로", "tree":"나무", "kitty":"고양이", "dog":"개", "blue":"블루 (이름)", "no one": "아무도 ~않다", "no": "아무도 ~않다", "one": "아무도 ~않다", "through": "~를 지나", "leap": "뛰어넘다", "log": "통나무", "crawl": "기어가다", "over": "너머", "climb": "오르다", "rest": "휴식을 취하다", "shade": "그늘", "grasshopper": "메뚜기", "i": "나는", "can": "할 수 있다", "a": "하나의", "with": "~와 함께", "my": "나의", "frog": "개구리", "play": "놀다"}
       }
     ]
   },
@@ -8270,8 +8618,16 @@ const BOOK_SETS = {
           {en:"catch", ko:"잡다", p:false}
         ],
         blank: {"before": "I can", "after": "the ball.", "answer": "throw", "ko": "나는 공을 던질 수 있다.", "choices": ["throw", "catch", "roll"]},
-        story: [],
-        gloss: {"can": "할 수 있다", "soccer": "축구", "throw": "던지다", "basketball": "농구", "tennis": "테니스", "kind": "종류", "kick": "(발로) 차다", "bowling": "볼링", "roll": "구르다, 굴리다", "catch": "잡다", "i": "나는", "the": "그", "ball": "공", "play": "하다, 놀다"}
+        story: [
+          {en:"I like football. I can catch the ball.", ko:"나는 미식축구를 좋아해요. 나는 공을 잡을 수 있어요.", art:"pq1"},
+          {en:"I like soccer. I can kick the ball.", ko:"나는 축구를 좋아해요. 나는 공을 찰 수 있어요.", art:"pq2"},
+          {en:"I like baseball. I can throw the ball.", ko:"나는 야구를 좋아해요. 나는 공을 던질 수 있어요.", art:"pq3"},
+          {en:"I like basketball. I can dribble the ball.", ko:"나는 농구를 좋아해요. 나는 공을 드리블할 수 있어요.", art:"pq4"},
+          {en:"I like bowling. I can roll the ball.", ko:"나는 볼링을 좋아해요. 나는 공을 굴릴 수 있어요.", art:"pq5"},
+          {en:"I like tennis. I can hit the ball.", ko:"나는 테니스를 좋아해요. 나는 공을 칠 수 있어요.", art:"pq6"},
+          {en:"I like to play all kinds of ball. Blue does too.", ko:"나는 온갖 공놀이를 다 좋아해요. 블루도 그래요.", art:"pq7"}
+        ],
+        gloss: {"like":"좋아하다", "football":"미식축구", "baseball":"야구", "dribble":"드리블하다", "hit":"치다", "to":"~하는 것", "all":"모든", "kinds":"종류들", "of":"~의", "blue":"블루 (이름)", "does":"그렇다 (앞의 말 대신)", "too":"~도", "can": "할 수 있다", "soccer": "축구", "throw": "던지다", "basketball": "농구", "tennis": "테니스", "kind": "종류", "kick": "(발로) 차다", "bowling": "볼링", "roll": "구르다, 굴리다", "catch": "잡다", "i": "나는", "the": "그", "ball": "공", "play": "하다, 놀다"}
       }
     ]
   },
@@ -8293,8 +8649,16 @@ const BOOK_SETS = {
           {en:"grandma", ko:"할머니", p:false}
         ],
         blank: {"before": "I take care of", "after": ".", "answer": "him", "ko": "나는 그를 돌본다.", "choices": ["her", "us", "him"]},
-        story: [],
-        gloss: {"thing": "물건, 것", "fix": "고치다", "picture": "그림, 사진", "grandpa": "할아버지", "him": "그를, 그에게", "together": "다 같이", "take care of": "~를 돌보다", "take": "~를 돌보다", "care": "~를 돌보다", "of": "~를 돌보다", "whole": "전체, 전부", "family": "가족", "grandma": "할머니", "i": "나는", "we": "우리는", "love": "사랑하다", "you": "너를", "little": "작은", "critter": "크리터 (이름)"}
+        story: [
+          {en:"I love my dad. I help him fix things.", ko:"나는 아빠를 사랑해요. 나는 아빠가 물건 고치는 걸 도와요.", art:"wl1"},
+          {en:"I love my mom. I paint pictures for her.", ko:"나는 엄마를 사랑해요. 나는 엄마에게 그림을 그려 드려요.", art:"wl2"},
+          {en:"I love my little sister. We play.", ko:"나는 여동생을 사랑해요. 우리는 같이 놀아요.", art:"wl3"},
+          {en:"I love my grandma. I sing songs to her.", ko:"나는 할머니를 사랑해요. 나는 할머니께 노래를 불러 드려요.", art:"wl4"},
+          {en:"I love my grandpa. We go fishing together.", ko:"나는 할아버지를 사랑해요. 우리는 같이 낚시하러 가요.", art:"wl5"},
+          {en:"I love my dog. I take care of him.", ko:"나는 내 강아지를 사랑해요. 나는 강아지를 돌봐요.", art:"wl6"},
+          {en:"I love my whole family. And they love me, too!", ko:"나는 우리 가족 모두를 사랑해요. 그리고 가족들도 나를 사랑해요!", art:"wl7"}
+        ],
+        gloss: {"my":"나의", "dad":"아빠", "help":"돕다", "things":"물건들", "mom":"엄마", "paint":"그리다, 칠하다", "pictures":"그림들", "for":"~을 위해", "her":"그녀를, 그녀에게", "sister":"여동생", "play":"놀다", "sing":"노래하다", "songs":"노래들", "to":"~에게", "go":"가다", "fishing":"낚시", "dog":"개", "and":"그리고", "they":"그들은", "me":"나를", "too":"~도", "thing": "물건, 것", "fix": "고치다", "picture": "그림, 사진", "grandpa": "할아버지", "him": "그를, 그에게", "together": "다 같이", "take care of": "~를 돌보다", "take": "~를 돌보다", "care": "~를 돌보다", "of": "~를 돌보다", "whole": "전체, 전부", "family": "가족", "grandma": "할머니", "i": "나는", "we": "우리는", "love": "사랑하다", "you": "너를", "little": "작은", "critter": "크리터 (이름)"}
       }
     ]
   },
