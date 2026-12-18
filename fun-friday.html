@@ -154,7 +154,7 @@ section.scr.on{display:flex;flex-direction:column}
 @keyframes ring{40%{transform:scale(1.025)}}
 .side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*1.4);text-align:center}
 .side .wait{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4)}
-.side .wait .stk{width:calc(var(--u)*17);height:calc(var(--u)*17)}
+.side .wait .stk{width:calc(var(--u)*10.5);height:calc(var(--u)*10.5)}
 .side .wait p{font-weight:800;font-size:calc(var(--u)*1.7);margin:0}
 .ipa{display:flex;align-items:center;gap:calc(var(--u)*.9)}
 .ipa .sym{font:700 calc(var(--u)*5.2)/1 var(--kr);color:var(--g-i);background:var(--g-l);border-radius:calc(var(--u)*1.2);padding:.12em .3em}
@@ -1023,14 +1023,15 @@ function pRender() {
   const ls = [...sel]; pI = (pI % ls.length + ls.length) % ls.length; const c = ls[pI]; pOpen = false;
   $('#pUp').textContent = c.toUpperCase(); $('#pLo').textContent = c; $('#pUp').className = $('#pLo').className = vcl(c);
   $('#pCount').textContent = `${pI + 1} / ${ls.length}`;
-  $('#pWait').hidden = false; ['#pIpa', '#pTip', '#pKw'].forEach(s => { $(s).hidden = true; });
+  $('#pWait').hidden = false; ['#pIpa', '#pTip'].forEach(s => { $(s).hidden = true; });
+  /* 단어 그림 2개는 처음부터 보여요(소리 공개 전에도) */
+  const L0 = LET[c]; $('#pKw').innerHTML = [[L0.w, L0.p], [L0.w2, L0.p2]].map(k => `<button data-w="${esc(k[0])}">${pic(k[1])}<span class="w">${hi(k[0], c)}</span></button>`).join(''); $('#pKw').hidden = false;
   $('#pShow').firstChild.textContent = '소리 공개 '; note('#pNote', '먼저 아이들이 소리를 말해 보고, 그다음에 공개해요.');
   $('#pStrip').innerHTML = ls.map((x, i) => `<button class="${vcl(x)}${i === pI ? ' on' : ''}${pSeen.has(x) ? ' done' : ''}" data-i="${i}" aria-label="${x}">${x}</button>`).join('');
 }
 function pOpenUp() {
   const c = [...sel][pI], L = LET[c]; if (pOpen) return; pOpen = true; pSeen.add(c);
   $('#pSym').textContent = '/' + L.ipa + '/'; $('#pKo').firstChild ? $('#pKo').textContent = L.ko : $('#pKo').textContent = L.ko; $('#pTip').textContent = L.tip;
-  $('#pKw').innerHTML = [[L.w, L.p], [L.w2, L.p2]].map(k => `<button data-w="${esc(k[0])}">${pic(k[1])}<span class="w">${hi(k[0], c)}</span></button>`).join('');
   $('#pWait').hidden = true; ['#pIpa', '#pTip', '#pKw'].forEach(s => { $(s).hidden = false; });
   $('#pShow').firstChild.textContent = '소리 다시 듣기 ';
   const b = $('#pStrip').children[pI]; if (b) b.classList.add('done');
