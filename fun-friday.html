@@ -176,6 +176,10 @@ section.scr.on{display:flex;flex-direction:column}
 
 /* 2 DETECTIVE */
 #detective .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.dend{display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);text-align:center}
+.dend b{font-size:calc(var(--u)*3.4);color:var(--navy)}.dend p{margin:0;font-size:calc(var(--u)*1.5)}
+.dend .row{display:flex;gap:calc(var(--u)*1);flex-wrap:wrap;justify-content:center}
+#detective.fin .opts{display:none}#detective.fin #dCtrl{visibility:hidden}#detective.fin .dend{display:flex}
 .q{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.4);padding:calc(var(--u)*1.2)}
 .q .stk{position:absolute;left:calc(var(--u)*-1.2);top:calc(var(--u)*-1.6);width:calc(var(--u)*10.5);height:calc(var(--u)*10.5);z-index:2}
 .q .pic{width:calc(var(--u)*19)}
@@ -543,12 +547,14 @@ section.scr.on{height:100%}
 <!-- 2 DETECTIVE -->
 <section class="scr c2" id="detective">
   <div class="head"><span class="no">2</span><h2>첫소리 탐정</h2><p id="dDesc"></p>
-    <div class="right"><button class="btn sm" id="dMode" aria-pressed="false">소리만 듣고 찾기</button><button class="btn sm" id="dCase" aria-pressed="false">대문자로 보기</button></div></div>
+    <div class="right"><span class="pill" id="dCount"></span><button class="btn sm" id="dMode" aria-pressed="false">소리만 듣고 찾기</button><button class="btn sm" id="dCase" aria-pressed="false">대문자로 보기</button></div></div>
   <div class="stage">
     <div class="q card" id="dQ"><img class="stk" data-k="focus" alt=""><div id="dPic"></div><div class="w" id="dW"></div><div class="k" id="dK"></div></div>
     <div class="opts" id="dOpts"></div>
+    <div class="dend" id="dEnd"><b id="dEndT"></b><p>이제 다음 단원으로 넘어가요!</p>
+      <div class="row"><button class="btn" id="dAgain">새 단어로 한 판 더</button><button class="btn pri" id="dToBlend">다음: 소리 기차 →</button></div></div>
   </div>
-  <div class="ctrl">
+  <div class="ctrl" id="dCtrl">
     <button class="btn game" id="dHear">다시 듣기 <kbd>Space</kbd></button>
     <button class="btn" id="dHint">첫소리 힌트</button>
     <button class="btn pri" id="dNext">다음 문제 →</button>
@@ -1011,11 +1017,48 @@ enter.parade = () => { pRender(); };
 
 /* 2 DETECTIVE */
 let dAns = '', dWord = null, dSolved = false, dSound = false, dUpper = false;
+/* 한 판 = 10문제. 고른 글자로 시작하는 단어(글자 카드 단어 + 단어 카드 300에서 첫소리가 분명한 단어)를 겹치지 않게 뽑아요.
+   덱을 다 쓰기 전에는 앞 판에 나온 단어가 다시 나오지 않아요. */
+const D_N = 10; let dDeck = [], dDeckKey = '', dRound = [], dQ = -1;
+function dFirst(w) {
+  if (!/^[a-z]+$/.test(w)) return '';
+  const c = w[0], n = w[1] || '';
+  if ('aeioux'.includes(c)) return '';
+  if (/^(ch|sh|th|wh|ph|kn|wr|gn)/.test(w) || ((c === 'c' || c === 'g') && 'eiy'.includes(n))) return '';
+  return c;
+}
+function dPool() {
+  const out = [], seen = new Set(), add = (c, w, p) => { if (!w || !p || seen.has(w)) return; seen.add(w); out.push({ c, w: [w, p] }); };
+  [...sel].filter(c => c !== 'x').forEach(c => { const L = LET[c]; add(c, L.w, L.p); add(c, L.w2, L.p2); });
+  D.SES.forEach(se => se[3].forEach(x => { const c = dFirst(x[0]); if (c && sel.includes(c) && typeof x[2] === 'string' && !/\s|^(kelly|num):/.test(x[2])) add(c, x[0], x[2]); }));
+  return out;
+}
+function dSpread(a) { const g = {}; shuffle(a).forEach(o => (g[o.c] = g[o.c] || []).push(o)); const ks = shuffle(Object.keys(g)), out = []; for (let i = 0; out.length < a.length; i++) ks.forEach(k => { if (g[k][i]) out.push(g[k][i]); }); return out; }
+function dStart() {
+  $('#detective').classList.remove('fin'); dQ = -1;
+  if (dSound) {
+    let ls = [...sel]; if (!ls.length) ls = [...'satpin'];
+    let r = []; while (r.length < D_N) r = r.concat(shuffle(ls).map(c => ({ c, w: null })));
+    dRound = r.slice(0, D_N);
+  } else {
+    const key = sel;
+    if (key !== dDeckKey) { dDeck = dSpread(dPool()); dDeckKey = key; }
+    if (dDeck.length < D_N) { const have = new Set(dDeck.map(o => o.w[0])); dDeck = dDeck.concat(dSpread(dPool()).filter(o => !have.has(o.w[0]))); }
+    dRound = dDeck.splice(0, D_N);
+  }
+  dNew(true);
+}
+function dEnd() { $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); }
 function dNew(play = true) {
-  let pool = [...sel].filter(c => dSound || c !== 'x'); if (!pool.length) pool = [...'satpin'];
-  let c; do { c = pick(pool); } while (pool.length > 1 && c === dAns);
-  dAns = c; dSolved = false; const L = LET[c], two = Math.random() < .5 && c !== 'x';
-  dWord = dSound ? null : (two ? [L.w2, L.p2] : [L.w, L.p]);
+  if ($('#detective').classList.contains('fin')) return;
+  if (!dRound.length) return dStart();
+  if (dQ >= dRound.length - 1) return dEnd();
+  const it = dRound[++dQ], c = it.c;
+  dAns = c; dSolved = false; const L = LET[c];
+  dWord = dSound ? null : it.w;
+  const left = dRound.length - dQ - 1;
+  $('#dCount').textContent = `${dQ + 1} / ${dRound.length} · ` + (left ? `남은 문제 ${left}개` : '마지막 문제!');
+  $('#dNext').textContent = left ? '다음 문제 →' : '끝내기 ★';
   const twin = x => (x === 'c' || x === 'k' || x === 'q') ? 'ckq' : x;
   const ok = x => x !== 'x' && !twin(c).includes(x);
   const cand = shuffle([...sel].filter(ok)).concat(shuffle([...ABC].filter(x => ok(x) && !sel.includes(x))));
@@ -1044,7 +1087,7 @@ function dPick(i) {
     say([260, ph(c)]);
   }
 }
-enter.detective = () => dNew(true);
+enter.detective = () => dStart();
 
 /* 3 BLEND */
 let bWord = null, bI = 0, bDone = false, bQ = [], bN = 0, bHist = [], bHi = -1;
@@ -1378,7 +1421,9 @@ document.addEventListener('click', e => {
     case 'dHear': return dHear();
     case 'dHint': return dHint();
     case 'dNext': return dNew(true);
-    case 'dMode': dSound = !dSound; b.setAttribute('aria-pressed', dSound); return dNew(true);
+    case 'dAgain': return dStart();
+    case 'dToBlend': return show('blend');
+    case 'dMode': dSound = !dSound; b.setAttribute('aria-pressed', dSound); return dStart();
     case 'dCase': dUpper = !dUpper; b.setAttribute('aria-pressed', dUpper); $$('#dOpts .opt').forEach(o => { o.lastChild.textContent = dUpper ? o.dataset.c.toUpperCase() : o.dataset.c; }); return;
     case 'bStep': return bStep();
     case 'bSeq': return bSeq();
