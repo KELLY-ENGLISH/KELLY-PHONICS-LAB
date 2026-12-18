@@ -226,6 +226,9 @@ section.scr.on{display:flex;flex-direction:column}
 .mc.open .in{transform:rotateY(180deg)}
 .mc .fa,.mc .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.5) 0 rgba(37,51,110,.18);display:flex;align-items:center;justify-content:center}
 .mc .fa{background:var(--navy);background-image:radial-gradient(rgba(255,255,255,.09) 1.3px,transparent 1.6px);background-size:18px 18px;color:var(--yel);font:700 calc(var(--u)*6) var(--en)}
+.mc .fa{flex-direction:column;gap:calc(var(--u)*.5)}
+.mc .fa .kk{width:58%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:50%;border:calc(var(--u)*.25) solid var(--yel);position:relative;z-index:1}
+.mc .fa b{font:700 calc(var(--u)*3.4) var(--en);line-height:1;position:relative;z-index:1}
 .mc .fa::after{content:"";position:absolute;inset:calc(var(--u)*.6);border:2px solid rgba(254,214,28,.5);border-radius:calc(var(--u)*1.1)}
 .mc .ba{transform:rotateY(180deg);background:#fff;border:1.5px solid var(--line2);font:600 calc(var(--u)*8.4) var(--en)}
 .mc.up .ba{background:var(--yel-l)}
@@ -1098,7 +1101,7 @@ function mNew() {
   let ls = shuffle([...sel]); if (ls.length < 6) ls = ls.concat(shuffle([...ABC].filter(c => !sel.includes(c))));
   ls = ls.slice(0, 6); mUp = []; mLock = false; mDone = 0;
   mCards = shuffle(ls.flatMap(c => [{ c, t: c.toUpperCase() }, { c, t: c }]));
-  $('#mGrid').innerHTML = mCards.map((k, i) => `<button class="mc" data-i="${i}" aria-label="${i + 1}번 카드"><span class="in"><span class="fa">${i + 1}</span><span class="ba ${vcl(k.c)}">${k.t}</span></span></button>`).join('');
+  $('#mGrid').innerHTML = mCards.map((k, i) => `<button class="mc" data-i="${i}" aria-label="${i + 1}번 카드"><span class="in"><span class="fa"><img class="kk" src="${asset('assets/kelly_hello.webp')}" alt=""><b>${i + 1}</b></span><span class="ba ${vcl(k.c)}">${k.t}</span></span></button>`).join('');
   $('#mCount').textContent = '짝 0 / 6';
 }
 function mFlip(i) {
