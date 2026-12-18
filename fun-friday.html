@@ -849,7 +849,16 @@ function ac() {
   if (!ctx && AC) { try { ctx = new AC(); master = ctx.createGain(); master.gain.value = vol; master.connect(ctx.destination); } catch (e) { ctx = null; } }
   return ctx;
 }
-function wake() { const c = ac(); if (c && c.state !== 'running') { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } }
+/* 모바일(특히 아이폰): 무음 스위치가 켜져 있어도 소리가 나게 'playback'으로 두고,
+   첫 터치 때 아주 짧은 무음을 한 번 재생해서 소리를 깨워요. */
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+let unlocked = false;
+function wake() {
+  const c = ac(); if (!c) return;
+  if (c.state !== 'running') { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  if (!unlocked) { try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); unlocked = true; } catch (e) {} }
+}
+['touchstart', 'touchend', 'pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, wake, { passive: true, capture: true }));
 function loadSprite(id) {
   if (!D.SND[id]) return Promise.resolve(null);
   const S = sprites[id] || (sprites[id] = {});
