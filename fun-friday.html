@@ -216,6 +216,7 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 .car .dot{position:absolute;bottom:calc(var(--u)*.9);width:calc(var(--u)*.9);height:calc(var(--u)*.9);border-radius:50%;background:var(--line2)}
 .car.lit .dot{background:var(--yel-d)}
 .car::after,.eng::after{content:"";position:absolute;bottom:calc(var(--u)*-1.7);left:16%;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:50%;background:var(--ink);box-shadow:calc(var(--u)*6) 0 0 var(--ink);border:calc(var(--u)*.5) solid var(--ink);background-clip:padding-box}
+.car{-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 .train.merged{gap:0}
 .train.merged .car{transition:border-radius .5s,margin .5s}.train.merged .car .dot{transition:none}
 .train.merged .car{border-radius:0;background:var(--green-l);border-color:var(--green)}
@@ -1162,7 +1163,7 @@ function bStep() {
   if (bDone) { say([wd(bWord[0])]); return; }
   const n = bWord[0].length;
   if (bI >= n) { bMerge(); return; }
-  const i = bI++; bLight(i); say([ph(bWord[0][i])]);
+  const i = bI++; bLight(i); say([ph(bWord[0][i]), 450, () => bLight(-1)]); /* 소리가 끝나면 칸 불을 꺼요(노란 칸이 남지 않게) */
   if (bI >= n) { $('#bStep').firstChild.textContent = '이제 합치기 '; note('#bNote', '소리를 점점 빠르게 이어 말해 볼까요? 한 번 더 누르면 합쳐져요.'); }
 }
 function bSeq() {
