@@ -138,57 +138,82 @@ section.scr.on{display:flex;flex-direction:column}
 .c4{--g:var(--yel);--g-l:var(--yel-l);--g-i:var(--yel-i)}
 .c5{--g:var(--violet);--g-l:var(--violet-l);--g-i:var(--violet-i)}
 .c6{--g:var(--coral);--g-l:var(--coral-l);--g-i:var(--coral-i)}
-/* 7 BALLOON POP */
+/* 7 ROCKET LAUNCH (풍선 팡팡을 로켓 발사 스타일로) */
+.c7{--g:var(--violet);--g-l:var(--violet-l);--g-i:var(--violet-i)}
 #popCount:empty{display:none}
-.c7{--g:var(--blue);--g-l:var(--blue-l);--g-i:var(--blue-i)}
 #pop .seg{display:inline-flex;background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:3px;gap:2px}
 #pop .seg button{border:0;background:none;border-radius:999px;padding:.35em .9em;font:700 calc(var(--u)*.9) inherit;color:var(--ink2);cursor:pointer}
 #pop .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.pfield{position:relative;flex:1;min-height:0;margin-top:calc(var(--u)*1);border-radius:calc(var(--u)*1.8);overflow:hidden;background:linear-gradient(#bfe3ff,#e9f6ff 70%,#fff7e6);border:1.5px solid var(--line2)}
-.pfield .cloud{position:absolute;width:calc(var(--u)*12);height:calc(var(--u)*4);background:#fff;border-radius:999px;opacity:.8}
-.pfield .cloud::before,.pfield .cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
-.pfield .cloud::before{width:45%;height:150%;left:18%;top:-70%}.pfield .cloud::after{width:35%;height:120%;left:50%;top:-45%}
-.ptarget{position:absolute;left:calc(var(--u)*1.2);top:calc(var(--u)*1.2);z-index:5;background:#fff;border-radius:calc(var(--u)*1.5);box-shadow:var(--sh2);padding:calc(var(--u)*.8) calc(var(--u)*1.4);display:flex;align-items:center;gap:calc(var(--u)*1);min-width:calc(var(--u)*16)}
+/* 우주 배경 */
+.pfield{position:relative;flex:1;min-height:0;margin-top:calc(var(--u)*1);border-radius:calc(var(--u)*1.8);overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 50% at 18% 30%,rgba(124,92,255,.38),rgba(124,92,255,0) 70%),radial-gradient(45% 40% at 78% 22%,rgba(255,111,170,.22),rgba(255,111,170,0) 70%),radial-gradient(70% 45% at 50% 110%,rgba(47,123,240,.45),rgba(47,123,240,0) 70%),linear-gradient(#070b2b,#10185a 55%,#1b2478);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.pfield .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pfield .st{position:absolute;border-radius:50%;background:#fff;animation:tw var(--t,3s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.pfield .st.b{box-shadow:0 0 6px 1px rgba(255,255,255,.8)}
+.pfield .st.x{width:calc(var(--u)*1.1)!important;height:calc(var(--u)*1.1)!important;background:none;border-radius:0;box-shadow:none;animation-name:tw2}
+.pfield .st.x::before,.pfield .st.x::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+.pfield .st.x::before{width:100%;height:2px}.pfield .st.x::after{width:2px;height:100%}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+@keyframes tw2{50%{opacity:.35;transform:scale(.55) rotate(45deg)}}
+.pfield .shoot{position:absolute;top:12%;left:70%;width:calc(var(--u)*9);height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);border-radius:2px;transform:rotate(-24deg);opacity:0;animation:shoot 7s linear infinite 2s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}2%{opacity:1}9%{opacity:0;transform:translate(calc(var(--u)*-22),calc(var(--u)*10)) rotate(-24deg)}100%{opacity:0}}
+.pfield .planet{position:absolute;right:-4%;bottom:-16%;width:calc(var(--u)*24);height:calc(var(--u)*24);z-index:0;pointer-events:none}
+.pfield .moon{position:absolute;left:47%;top:7%;width:calc(var(--u)*5);height:calc(var(--u)*5);z-index:0;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,214,90,.65))}
+.pfield .ground{position:absolute;left:-10%;right:-10%;bottom:-14%;height:22%;border-radius:50% 50% 0 0/100% 100% 0 0;background:radial-gradient(120% 140% at 50% 0,#3b4bb8 0,#26307f 45%,#151c52 100%);box-shadow:0 -6px 30px rgba(120,150,255,.45);z-index:0}
+/* 문제 카드·점수 */
+.ptarget{position:absolute;left:calc(var(--u)*1.2);top:calc(var(--u)*1.2);z-index:5;background:#fff;border-radius:calc(var(--u)*1.5);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:calc(var(--u)*.8) calc(var(--u)*1.4);display:flex;align-items:center;gap:calc(var(--u)*1);min-width:calc(var(--u)*16)}
 .ptarget .lb{font-size:calc(var(--u)*.95);color:var(--ink2);font-weight:700;line-height:1.35}
 .ptarget .tv{font:700 calc(var(--u)*6) var(--en);line-height:1;color:var(--navy);min-width:1em;text-align:center}
 .ptarget .tv.v{color:var(--coral)}
 .ptarget .tv .pic{width:calc(var(--u)*7);height:calc(var(--u)*7)}
 .ptarget .tv.word{font-size:calc(var(--u)*3.6)}
-.ptarget .tv .ear{display:inline-flex;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--blue-l);color:var(--blue);align-items:center;justify-content:center}
+.ptarget .tv .ear{display:inline-flex;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--violet-l);color:var(--violet);align-items:center;justify-content:center}
 .ptarget .tv .ear svg{width:60%;height:60%}
 .pscore{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1.2);z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*.4)}
-.pscore .sc{background:var(--navy);color:var(--yel);font:700 calc(var(--u)*2.4) var(--en);border-radius:calc(var(--u)*1.2);padding:.15em .6em;line-height:1.1}
+.pscore .sc{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:var(--yel);font:700 calc(var(--u)*2.4) var(--en);border-radius:calc(var(--u)*1.2);padding:.15em .6em;line-height:1.1}
 .pscore .sc small{font:700 calc(var(--u)*.8) inherit;color:#fff;margin-right:.4em}
-.pscore .cb{font:700 calc(var(--u)*1.2) var(--en);color:var(--coral);min-height:1.2em}
-.bal{position:absolute;bottom:0;width:calc(var(--u)*11);height:calc(var(--u)*13.2);margin-left:calc(var(--u)*-5.5);border:0;padding:0;background:none;cursor:pointer;z-index:2;will-change:transform;touch-action:manipulation}
-.bal .bd{position:absolute;inset:0 0 calc(var(--u)*2.4) 0;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 9%,rgba(255,255,255,0) 22%),var(--bc);box-shadow:inset calc(var(--u)*-.8) calc(var(--u)*-1) 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*5.2) var(--en);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.bal .bd.word{font-size:calc(var(--u)*2.5);padding:0 .3em}
-.bal .bd .pic{width:72%;height:72%;background:rgba(255,255,255,.88);border-radius:50%;padding:8%}
-.bal .knot{position:absolute;left:50%;bottom:calc(var(--u)*2.05);width:calc(var(--u)*1.1);height:calc(var(--u)*.7);margin-left:calc(var(--u)*-.55);background:var(--bc);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.bal .str{position:absolute;left:50%;bottom:0;width:2px;height:calc(var(--u)*2.1);background:rgba(37,51,110,.35)}
-.bal .num{position:absolute;left:calc(var(--u)*.2);top:calc(var(--u)*.2);width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;background:#fff;color:var(--navy);font:700 calc(var(--u)*1.2) var(--en);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-.bal.no .bd{animation:shake .45s}
+.pscore .cb{font:700 calc(var(--u)*1.3) var(--en);color:#FFD21C;min-height:1.2em;text-shadow:0 0 12px rgba(255,210,28,.7)}
+/* 로켓 */
+.bal{position:absolute;bottom:0;width:calc(var(--u)*11.5);height:calc(var(--u)*21);margin-left:calc(var(--u)*-5.75);border:0;padding:0;background:none;cursor:pointer;z-index:2;will-change:transform;touch-action:manipulation}
+.bal .rkw{position:absolute;inset:0}
+.bal .rk{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.bal .bd{position:absolute;left:19%;right:19%;top:31%;height:30%;border-radius:calc(var(--u)*1.1);display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*5) var(--en);color:var(--navy);line-height:1;white-space:nowrap;overflow:hidden}
+.bal .bd.word{font-size:calc(var(--u)*2.4)}
+.bal .bd .pic{width:86%;height:auto;aspect-ratio:1}
+.bal .fl{position:absolute;left:50%;top:79%;width:28%;height:24%;margin-left:-14%;border-radius:45% 45% 50% 50%/30% 30% 70% 70%;background:radial-gradient(60% 55% at 50% 22%,#fff 0 22%,#FFE36B 40%,#FF9A2F 62%,rgba(255,80,40,0) 78%);transform-origin:50% 0;animation:flick .12s ease-in-out infinite alternate;filter:blur(.3px)}
+.bal .fl::after{content:"";position:absolute;left:20%;right:20%;top:40%;height:90%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.55),rgba(255,120,60,0));filter:blur(3px)}
+@keyframes flick{from{transform:scaleY(.82) scaleX(.95)}to{transform:scaleY(1.12) scaleX(1.04)}}
+.bal .num{position:absolute;left:50%;top:-2%;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);margin-left:calc(var(--u)*-1.2);border-radius:50%;background:#FFD21C;color:var(--ink);font:700 calc(var(--u)*1.3) var(--en);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.9);z-index:2}
+.bal.no .rkw{animation:shake .45s}
 .bal.burst{pointer-events:none}
-.bal.burst .bd,.bal.burst .knot,.bal.burst .str{animation:boom .35s forwards}
-.pplus{position:absolute;z-index:6;font:700 calc(var(--u)*2.6) var(--en);color:var(--coral);pointer-events:none;animation:plusUp .9s ease-out forwards;text-shadow:0 2px 0 #fff}
+.bal.burst .rkw{animation:launch .7s cubic-bezier(.5,0,.9,.4) forwards}
+.bal.burst .fl{animation:flick .06s infinite alternate;height:46%}
+@keyframes launch{0%{transform:translateY(0)}15%{transform:translateY(4%) scale(1.04)}100%{transform:translateY(-260%) scale(.9);opacity:.2}}
+.spark{position:absolute;z-index:4;width:calc(var(--u)*1.4);height:calc(var(--u)*1.4);pointer-events:none;animation:spark .8s ease-out forwards}
+.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:var(--sc,#FFD21C);border-radius:3px;transform:translate(-50%,-50%)}
+.spark::before{width:100%;height:28%}.spark::after{width:28%;height:100%}
+@keyframes spark{from{transform:translate(0,0) scale(1) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(160deg);opacity:0}}
+.pplus{position:absolute;z-index:6;font:700 calc(var(--u)*2.8) var(--en);color:#FFD21C;pointer-events:none;animation:plusUp .9s ease-out forwards;text-shadow:0 0 14px rgba(255,210,28,.8),0 2px 0 #1b2470}
 @keyframes plusUp{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,calc(var(--u)*-6));opacity:0}}
-.psetup,.pend{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.1);background:rgba(255,248,234,.94);text-align:center;padding:calc(var(--u)*1.5)}
-.psetup h3,.pend h3{margin:0;font-size:calc(var(--u)*2.6);color:var(--navy)}
+/* 시작·끝 화면 */
+.psetup,.pend{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.1);background:rgba(10,14,50,.72);backdrop-filter:blur(3px);text-align:center;padding:calc(var(--u)*1.5);color:#fff}
+.psetup h3,.pend h3{margin:0;font-size:calc(var(--u)*2.6);color:#fff}
 .psetup .grp{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5)}
-.psetup .grp>b{font-size:calc(var(--u)*1.05);color:var(--ink2)}
+.psetup .grp>b{font-size:calc(var(--u)*1.05);color:#c9cff7}
 .psetup .opts2{display:flex;gap:calc(var(--u)*.7);flex-wrap:wrap;justify-content:center}
-.psetup .opts2 button{min-width:calc(var(--u)*11);padding:.55em 1em;border-radius:calc(var(--u)*1.1);border:2px solid var(--line2);background:#fff;font:700 calc(var(--u)*1.1) inherit;color:var(--ink);cursor:pointer;line-height:1.3}
+.psetup .opts2 button{min-width:calc(var(--u)*11);padding:.55em 1em;border-radius:calc(var(--u)*1.1);border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);font:700 calc(var(--u)*1.1) inherit;color:var(--ink);cursor:pointer;line-height:1.3}
 .psetup .opts2 button small{display:block;font-weight:600;font-size:.75em;color:var(--ink3)}
-.psetup .opts2 button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 2px var(--blue) inset}
-.psetup .opts2.words button[aria-pressed="true"]{border-color:var(--coral);background:var(--coral-l);box-shadow:0 0 0 2px var(--coral) inset}
+.psetup .opts2 button[aria-pressed="true"]{border-color:#FFD21C;background:#FFF6CC;box-shadow:0 0 0 3px #FFD21C,0 0 18px rgba(255,210,28,.6)}
 .psetup .stk,.pend .stk{width:calc(var(--u)*9);height:calc(var(--u)*9)}
-.pend .big{font:700 calc(var(--u)*5) var(--en);color:var(--coral);line-height:1}
-.pend .best{font-size:calc(var(--u)*1.2);color:var(--ink2)}
-.pend .best b{color:var(--navy)}
+.pend .big{font:700 calc(var(--u)*5) var(--en);color:#FFD21C;line-height:1;text-shadow:0 0 20px rgba(255,210,28,.6)}
+.pend .best{font-size:calc(var(--u)*1.2);color:#dfe3ff}
+.pend .best b{color:#fff}
 .pend .newb{display:inline-block;background:var(--yel);color:var(--ink);border-radius:999px;padding:.15em .8em;font-weight:800;font-size:calc(var(--u)*1.1)}
 #pop:not(.play) .ptarget,#pop:not(.play) .pscore{visibility:hidden}
 #pop.play .psetup,#pop.over .psetup,#pop:not(.over) .pend{display:none}
 #pop.play #popCtrl{visibility:visible}#pop #popCtrl{visibility:hidden}
+.c7 .btn.game{background:var(--violet)}
+#popGo{background:#FFD21C;color:var(--ink);font-size:calc(var(--u)*1.4);padding:.5em 1.6em;box-shadow:0 0 24px rgba(255,210,28,.55)}
 .games{grid-template-columns:repeat(7,minmax(0,1fr))}
 .g.c4 .no,.c4 .head .no{color:var(--ink)}
 .keys{font-size:calc(var(--u)*.86);color:var(--ink3);text-align:center;margin:0}
@@ -702,35 +727,35 @@ section.scr.on{height:100%}
 </section>
 
 <!-- PARTY / BYE -->
-<!-- 7 BALLOON POP -->
+<!-- 7 ROCKET LAUNCH -->
 <section class="scr c7" id="pop">
-  <div class="head"><span class="no">7</span><h2>풍선 팡팡</h2><p id="popDesc">짝꿍 풍선을 찾아서 <b>팡!</b> 번호를 외치면 선생님이 <b>1–5</b> 키로 터뜨려요.</p>
+  <div class="head"><span class="no">7</span><h2>로켓 발사</h2><p id="popDesc">맞는 로켓의 <b>번호</b>를 외치면 선생님이 <b>1–5</b> 키로 쏘아 올려요. 3, 2, 1, 발사!</p>
     <div class="right"><span class="pill" id="popCount"></span><button class="btn sm" id="popSetup">게임 바꾸기</button></div></div>
   <div class="pfield" id="popField">
-    <div class="cloud" style="left:8%;top:18%"></div><div class="cloud" style="left:62%;top:10%;transform:scale(.8)"></div><div class="cloud" style="left:38%;top:42%;transform:scale(.6);opacity:.6"></div>
+    <div class="sky" id="popSky"></div><div class="ground"></div>
     <div class="ptarget" id="popTarget"><div class="lb" id="popAsk"></div><div class="tv" id="popTv"></div></div>
     <div class="pscore"><div class="sc"><small>점수</small><span id="popScore">0</span></div><div class="cb" id="popCombo"></div></div>
     <div class="psetup" id="popSet">
       <img class="stk" data-k="letssee" alt="">
-      <h3>어떤 풍선 게임을 할까요?</h3>
+      <h3>어떤 로켓을 쏘아 올릴까요?</h3>
       <div class="grp"><b>글자 게임</b><div class="opts2" id="popModesL">
-        <button data-pm="ul">대문자 → 소문자<small>A 를 보고 a 풍선 팡!</small></button>
-        <button data-pm="lu">소문자 → 대문자<small>a 를 보고 A 풍선 팡!</small></button>
-        <button data-pm="sl">소리 → 글자<small>/æ/ 를 듣고 a 풍선 팡!</small></button>
+        <button data-pm="ul">대문자 → 소문자<small>A 를 보고 a 로켓 발사!</small></button>
+        <button data-pm="lu">소문자 → 대문자<small>a 를 보고 A 로켓 발사!</small></button>
+        <button data-pm="sl">소리 → 글자<small>/æ/ 를 듣고 a 로켓 발사!</small></button>
       </div></div>
       <div class="grp"><b>단어 게임 <span class="en" id="popSesL"></span></b><div class="opts2 words" id="popModesW">
-        <button data-pm="pw">그림 → 단어<small>🍎 를 보고 apple 풍선 팡!</small></button>
-        <button data-pm="sw">소리 → 단어<small>단어를 듣고 그 단어 풍선 팡!</small></button>
-        <button data-pm="wp">단어 → 그림<small>apple 을 읽고 그림 풍선 팡!</small></button>
+        <button data-pm="pw">그림 → 단어<small>🍎 를 보고 apple 로켓 발사!</small></button>
+        <button data-pm="sw">소리 → 단어<small>단어를 듣고 그 단어 로켓 발사!</small></button>
+        <button data-pm="wp">단어 → 그림<small>apple 을 읽고 그림 로켓 발사!</small></button>
       </div></div>
       <div class="grp"><b>속도 (빠를수록 점수가 커요!)</b><div class="seg" id="popSpeeds">
         <button data-ps="0">🐢 느리게 · 10점</button><button data-ps="1">🐰 보통 · 20점</button><button data-ps="2">🚀 빠르게 · 30점</button>
       </div></div>
-      <button class="btn pri" id="popGo">시작! 🎈</button>
+      <button class="btn pri" id="popGo">3, 2, 1, 발사! 🚀</button>
     </div>
     <div class="pend" id="popEnd">
       <img class="stk" data-k="100" alt="">
-      <h3 id="popEndT">풍선 10개 팡팡 성공!</h3>
+      <h3 id="popEndT">로켓 10대 발사 성공!</h3>
       <div class="big" id="popEndS">0점</div>
       <div class="best" id="popEndB"></div>
       <div class="ctrl"><button class="btn" id="popAgain">한 판 더</button><button class="btn" id="popSetup2">다른 게임 고르기</button><button class="btn pri" id="popHome">처음 화면</button></div>
@@ -740,7 +765,7 @@ section.scr.on{height:100%}
     <button class="btn game" id="popHear">다시 듣기 <kbd>Space</kbd></button>
     <button class="btn" id="popSlow">잠깐 멈춤</button>
   </div>
-  <p class="note" id="popNote">풍선에 쓰인 번호를 외치면 선생님이 숫자 키로 터뜨려요. 직접 눌러도 돼요.</p>
+  <p class="note" id="popNote">로켓 위 노란 번호를 외치면 선생님이 숫자 키로 쏘아 올려요. 로켓을 직접 눌러도 돼요.</p>
 </section>
 
 <section class="scr" id="party">
@@ -1103,7 +1128,7 @@ const GAMES = [
   ['parade', '소리 퍼레이드', '글자를 보고<br>소리를 말해요', '🎵'], ['detective', '첫소리 탐정', '첫소리를 듣고<br>글자를 찾아요', '🔍'],
   ['blend', '소리 기차', '소리를 이어서<br>단어로 읽어요', '🚂'], ['match', '짝꿍 찾기', '대문자와 소문자<br>짝을 찾아요', '🃏'],
   ['sight', '버블 팡', '단어를 듣고<br>번호를 외쳐요', '🫧'], ['words', '단어 카드 300', '오늘의 단어<br>20개를 모아요', '📚'],
-  ['pop', '풍선 팡팡', '글자·단어 풍선을<br>팡팡 터뜨려요', '🎈']
+  ['pop', '로켓 발사', '글자·단어 로켓을<br>우주로 쏘아 올려요', '🚀']
 ];
 function drawHome() {
   $('#todayL').innerHTML = sel.length > 12 ? '<span class="pill">A–Z 전체</span>' : [...sel].map(c => `<span class="tile ${vcl(c)}">${c}</span>`).join('');
@@ -1510,10 +1535,10 @@ function drawSet() {
 function setSel(s) { sel = s || sel; store.set('sel', sel); drawSet(); }
 
 /* ---------- wiring ---------- */
-/* 7 BALLOON POP: 글자 게임(대→소, 소→대, 소리→글자)과 단어 게임(그림→단어, 소리→단어, 단어→그림).
-   한 판 = 풍선 10개. 속도에 따라 한 번에 10/20/30점, 연속으로 맞히면 보너스. 판이 끝나면 최고 점수를 저장해요. */
+/* 7 ROCKET LAUNCH: 글자 게임(대→소, 소→대, 소리→글자)과 단어 게임(그림→단어, 소리→단어, 단어→그림).
+   한 판 = 로켓 10대. 속도에 따라 한 번에 10/20/30점, 연속으로 맞히면 보너스. 판이 끝나면 최고 점수를 저장해요. */
 const POP_N = 10, POP_SP = [{ dur: 13, pt: 10 }, { dur: 8.5, pt: 20 }, { dur: 5.6, pt: 30 }];
-const POP_COL = ['#FF6B8B', '#FFB020', '#2F9BF0', '#1FB497', '#8C6CFF'], POP_X = [13, 31, 50, 69, 87];
+const POP_COL = [['#FF5C8A', '#D63A69'], ['#FFB020', '#DB8700'], ['#3D8BFF', '#1E5FD0'], ['#20C39F', '#129074'], ['#9A6BFF', '#6C43DD']], POP_X = [13, 31, 50, 69, 87];
 let popMode = store.get('popMode', 'ul'), popSp = Math.min(2, Math.max(0, +store.get('popSp', 1) || 0));
 let popRound = [], popI = -1, popT = null, popScore = 0, popCombo = 0, popBals = [], popRaf = 0, popLast = 0, popPaused = false, popLock = false;
 const popWordMode = () => ['pw', 'sw', 'wp'].includes(popMode);
@@ -1538,16 +1563,17 @@ function popBalHtml(it) {
 function popTargetHtml(it) {
   const ear = `<span class="ear">${ICON.spk}</span>`;
   switch (popMode) {
-    case 'ul': return [it.c.toUpperCase(), vcl(it.c), '이 글자의 <b>소문자</b><br>풍선을 찾아요!'];
-    case 'lu': return [it.c, vcl(it.c), '이 글자의 <b>대문자</b><br>풍선을 찾아요!'];
-    case 'sl': return [ear, '', '소리를 듣고<br><b>글자</b> 풍선 팡!'];
-    case 'pw': return [pic(it.p), '', '그림에 맞는<br><b>단어</b> 풍선 팡!'];
-    case 'sw': return [ear, '', '단어를 듣고<br>그 <b>단어</b> 풍선 팡!'];
-    default: return [esc(it.w), 'word', '단어를 읽고<br>맞는 <b>그림</b> 풍선 팡!'];
+    case 'ul': return [it.c.toUpperCase(), vcl(it.c), '이 글자의 <b>소문자</b><br>로켓을 찾아요!'];
+    case 'lu': return [it.c, vcl(it.c), '이 글자의 <b>대문자</b><br>로켓을 찾아요!'];
+    case 'sl': return [ear, '', '소리를 듣고<br><b>글자</b> 로켓 발사!'];
+    case 'pw': return [pic(it.p), '', '그림에 맞는<br><b>단어</b> 로켓 발사!'];
+    case 'sw': return [ear, '', '단어를 듣고<br>그 <b>단어</b> 로켓 발사!'];
+    default: return [esc(it.w), 'word', '단어를 읽고<br>맞는 <b>그림</b> 로켓 발사!'];
   }
 }
 const popSnd = it => popWordMode() ? wd(it.w) : ph(it.c);
 function popSetupShow() {
+  popSky();
   $('#pop').classList.remove('play', 'over'); popRaf = 0; popPaused = false;
   $$('#popSet [data-pm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pm === popMode));
   $$('#popSet [data-ps]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ps === popSp));
@@ -1565,7 +1591,7 @@ function popStart() {
   popBals = []; popNext(false);
   POP_X.forEach((x, i) => {
     const el = document.createElement('button'); el.className = 'bal'; el.style.left = `clamp(calc(var(--u) * 5.8), ${x}%, calc(100% - var(--u) * 5.8))`; el.dataset.lane = i;
-    el.innerHTML = `<span class="bd"></span><span class="knot"></span><span class="str"></span><span class="num">${i + 1}</span>`;
+    el.innerHTML = `<span class="rkw"><span class="fl"></span>${ROCKET_SVG}<span class="bd"></span><span class="num">${i + 1}</span></span>`;
     $('#popField').appendChild(el); const b = { el, lane: i, y: 0, ph: Math.random() * 6, it: null, burst: false };
     popBals.push(b); popSpawn(b); b.y = -0.02 - [0, .26, .1, .36, .18][i];
   });
@@ -1581,25 +1607,26 @@ function popSpawn(b, force) {
   else { const used = new Set(live.map(o => o.it.k)); let c = items.filter(x => (!popT || x.k !== popT.k) && !used.has(x.k)); if (!c.length) c = items.filter(x => !popT || x.k !== popT.k); it = pick(c.length ? c : items); }
   b.it = it; b.y = 0; b.burst = false; b.el.classList.remove('burst', 'no');
   const bh = popBalHtml(it), bd = b.el.querySelector('.bd'); bd.className = 'bd' + bh.cl; bd.innerHTML = bh.h;
-  b.el.style.setProperty('--bc', POP_COL[(b.lane + Math.floor(Math.random() * 5)) % 5]);
-  b.el.setAttribute('aria-label', `${b.lane + 1}번 풍선`);
+  const col = POP_COL[(b.lane + Math.floor(Math.random() * 5)) % 5]; b.el.style.setProperty('--bc', col[0]); b.el.style.setProperty('--bc2', col[1]);
+  if (bh.cl) bd.style.fontSize = `calc(var(--u) * ${Math.min(2.6, 11 / Math.max(3, String(it.w).length)).toFixed(2)})`; else bd.style.fontSize = '';
+  b.el.setAttribute('aria-label', `${b.lane + 1}번 로켓`);
 }
 function popNext(play = true) {
   popI++; if (popI >= popRound.length) return popEnd();
   popT = popRound[popI]; popLock = false;
   const [h, cl, ask] = popTargetHtml(popT); $('#popTv').className = 'tv ' + cl; $('#popTv').innerHTML = h; $('#popAsk').innerHTML = ask;
   const left = popRound.length - popI - 1;
-  $('#popCount').textContent = `${popI + 1} / ${popRound.length} · ` + (left ? `남은 풍선 ${left}개` : '마지막 풍선!');
+  $('#popCount').textContent = `${popI + 1} / ${popRound.length} · ` + (left ? `남은 로켓 ${left}대` : '마지막 로켓!');
   if (popBals.length && !popBals.some(b => !b.burst && b.it && b.it.k === popT.k)) { const low = popBals.filter(b => !b.burst).sort((a, z) => a.y - z.y)[0]; if (low) { const y = low.y; popSpawn(low, true); low.y = Math.min(y, .05); } }
   if (play && ['sl', 'sw'].includes(popMode)) say([250, popSnd(popT)]);
 }
 function popTick(ts) {
   if (cur !== 'pop' || !$('#pop').classList.contains('play')) { popRaf = 0; return; }
   const dt = Math.min(.05, (ts - popLast) / 1000); popLast = ts;
-  const F = $('#popField'), H = F.clientHeight, bh = popBals[0] ? popBals[0].el.offsetHeight : 100, u = bh / 13.2, dur = POP_SP[popSp].dur;
+  const F = $('#popField'), H = F.clientHeight, bh = popBals[0] ? popBals[0].el.offsetHeight : 100, u = bh / 21, dur = POP_SP[popSp].dur;
   popBals.forEach(b => {
     if (!popPaused && !b.burst) { b.y += dt / dur; if (b.y > 1) popSpawn(b); }
-    const ty = bh - Math.max(0, b.y) * (H + bh * 1.1), tx = Math.sin(ts / 900 + b.ph) * u * 1.2;
+    const ty = bh - Math.max(0, b.y) * (H + bh * 1.1), tx = Math.sin(ts / 1100 + b.ph) * u * .7;
     b.el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
   });
   popRaf = requestAnimationFrame(popTick);
@@ -1614,7 +1641,7 @@ function popHit(i) {
     const r = b.el.getBoundingClientRect(), fr = $('#popField').getBoundingClientRect(), pl = document.createElement('div');
     pl.className = 'pplus'; pl.textContent = '+' + got; pl.style.left = (r.left - fr.left + r.width / 2) + 'px'; pl.style.top = (r.top - fr.top + r.height * .25) + 'px';
     $('#popField').appendChild(pl); setTimeout(() => pl.remove(), 950);
-    sfx.ding(); say([popSnd(b.it)]); if (popCombo === 3 || popCombo === 6) react(pick(PRAISE), true); confetti(24);
+    sfx.ding(); say([popSnd(b.it)]); if (popCombo === 3 || popCombo === 6) react(pick(PRAISE), true); popSparks(r.left - fr.left + r.width / 2, r.top - fr.top + r.height * .45);
     setTimeout(() => { if (!$('#pop').classList.contains('play')) return; popSpawn(b); b.y = -.25; popNext(); }, 750);
   } else {
     b.el.classList.remove('no'); void b.el.offsetWidth; b.el.classList.add('no'); sfx.boing(); popCombo = 0; $('#popCombo').textContent = '';
@@ -1624,12 +1651,47 @@ function popHit(i) {
 function popEnd() {
   $('#pop').classList.remove('play'); $('#pop').classList.add('over'); popRaf = 0; $$('#popField .bal').forEach(e => e.remove()); popBals = [];
   const key = `popBest_${popMode}_${popSp}`, best = +store.get(key, 0) || 0, nb = popScore > best; if (nb) store.set(key, popScore);
-  $('#popEndT').textContent = `풍선 ${popRound.length}개 팡팡 성공!`;
+  $('#popEndT').textContent = `로켓 ${popRound.length}대 발사 성공!`;
   $('#popEndS').textContent = `${popScore}점`;
   $('#popEndB').innerHTML = nb ? `<span class="newb">새 최고 기록!</span>` + (best ? ` 전에는 <b>${best}점</b>` : '') : `최고 기록 <b>${best}점</b> · 한 번 더 도전!`;
   $('#popCount').textContent = `${popRound.length} / ${popRound.length} 끝`;
   addStar(2); react('100', false, 2200); confetti(140); partyAfterRound();
 }
+function popSparks(x, y) {
+  const F = $('#popField'), cs = ['#FFD21C', '#FF8FB1', '#7FE3FF', '#FFFFFF', '#B9A3FF'];
+  for (let k = 0; k < 14; k++) {
+    const sp = document.createElement('i'), a = (k / 14) * Math.PI * 2 + Math.random() * .4, d = 70 + Math.random() * 90;
+    sp.className = 'spark'; sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.setProperty('--sc', cs[k % cs.length]);
+    sp.style.setProperty('--dx', Math.cos(a) * d + 'px'); sp.style.setProperty('--dy', Math.sin(a) * d + 'px'); F.appendChild(sp); setTimeout(() => sp.remove(), 850);
+  }
+}
+let popSkyDone = false;
+function popSky() {
+  if (popSkyDone) return; popSkyDone = true; const S = $('#popSky'); let h = '';
+  for (let k = 0; k < 90; k++) { const z = (Math.random() * 2 + 1).toFixed(1); h += `<i class="st${k % 9 === 0 ? ' b' : ''}" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 88).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.4 + Math.random() * .6).toFixed(2)};--t:${(2 + Math.random() * 3).toFixed(1)}s;--d:${(-Math.random() * 4).toFixed(1)}s"></i>`; }
+  [[12, 62], [35, 20], [58, 70], [86, 48], [24, 40], [70, 30]].forEach(([x, y], k) => { h += `<i class="st x" style="left:${x}%;top:${y}%;--t:${3 + k % 3}s;--d:-${k}s"></i>`; });
+  h += `<i class="shoot"></i>`;
+  h += `<svg class="planet" viewBox="0 0 200 200"><defs><radialGradient id="plG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFC58A"/><stop offset=".55" stop-color="#F0628C"/><stop offset="1" stop-color="#7A2F8F"/></radialGradient><clipPath id="plC"><circle cx="100" cy="100" r="62"/></clipPath></defs>
+    <ellipse cx="100" cy="104" rx="98" ry="26" fill="none" stroke="#FFD9A6" stroke-opacity=".55" stroke-width="10" transform="rotate(-18 100 100)"/>
+    <circle cx="100" cy="100" r="62" fill="url(#plG)"/>
+    <g clip-path="url(#plC)" fill="#fff" fill-opacity=".14"><path d="M20 80 Q100 60 190 86 V98 Q100 74 20 94Z"/><path d="M20 120 Q100 104 190 126 V134 Q100 116 20 130Z"/></g>
+    <path d="M2 104 A98 26 0 0 0 198 104" transform="rotate(-18 100 100)" fill="none" stroke="#FFE7C4" stroke-opacity=".9" stroke-width="10"/></svg>`;
+  h += `<svg class="moon" viewBox="0 0 100 100"><defs><radialGradient id="mnG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8D6"/><stop offset="1" stop-color="#FFD24A"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#mnG)"/><circle cx="36" cy="40" r="8" fill="#F2BE2E" opacity=".55"/><circle cx="62" cy="60" r="11" fill="#F2BE2E" opacity=".45"/><circle cx="60" cy="30" r="5" fill="#F2BE2E" opacity=".5"/></svg>`;
+  S.innerHTML = h;
+}
+const ROCKET_SVG = `<svg class="rk" viewBox="0 0 120 210" aria-hidden="true">
+  <defs><linearGradient id="rkB" x1="0" x2="1"><stop offset="0" stop-color="#C7CEEA"/><stop offset=".32" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#F2F4FF"/><stop offset="1" stop-color="#B9C1E2"/></linearGradient>
+  <linearGradient id="rkN" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+  <path d="M26 112 C9 124 3 146 6 172 L30 158 Z" style="fill:var(--bc2)"/><path d="M94 112 C111 124 117 146 114 172 L90 158 Z" style="fill:var(--bc2)"/>
+  <path d="M60 4 C91 25 101 60 101 94 V152 C101 162 95 168 85 168 H35 C25 168 19 162 19 152 V94 C19 60 29 25 60 4 Z" fill="url(#rkB)"/>
+  <path d="M60 4 C81 18 93 37 98 57 H22 C27 37 39 18 60 4 Z" style="fill:var(--bc)"/><path d="M60 4 C81 18 93 37 98 57 H22 C27 37 39 18 60 4 Z" fill="url(#rkN)"/>
+  <path d="M47 18 C41 27 37 37 35 48" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <rect x="22" y="64" width="76" height="72" rx="15" fill="#fff" style="stroke:var(--bc)" stroke-width="5"/>
+  <rect x="19" y="146" width="82" height="9" style="fill:var(--bc)"/>
+  <g fill="#9AA3C8"><circle cx="30" cy="160" r="2.2"/><circle cx="45" cy="161" r="2.2"/><circle cx="60" cy="161.5" r="2.2"/><circle cx="75" cy="161" r="2.2"/><circle cx="90" cy="160" r="2.2"/></g>
+  <path d="M55 150 H65 V182 Q60 188 55 182 Z" style="fill:var(--bc2)"/>
+  <path d="M40 168 H80 L73 182 H47 Z" fill="#4A5278"/><path d="M44 168 H58 L55 182 H47 Z" fill="#fff" fill-opacity=".18"/>
+</svg>`;
 function popHear() { if (popT && $('#pop').classList.contains('play')) say([popSnd(popT)]); }
 function popPause() { popPaused = !popPaused; $('#popSlow').firstChild.textContent = popPaused ? '다시 움직이기' : '잠깐 멈춤'; }
 $('#popField').addEventListener('click', e => {
