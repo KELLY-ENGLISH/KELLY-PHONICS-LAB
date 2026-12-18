@@ -172,6 +172,13 @@ section.scr.on{display:flex;flex-direction:column}
 .pscore{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1.2);z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*.4)}
 .pscore .sc{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:var(--yel);font:700 calc(var(--u)*2.4) var(--en);border-radius:calc(var(--u)*1.2);padding:.15em .6em;line-height:1.1}
 .pscore .sc small{font-weight:700;font-size:calc(var(--u)*.8);font-family:inherit;color:#fff;margin-right:.4em}
+.pscore .sc .gl{font-size:.55em;color:#c9cff7;margin-left:.15em}
+.pscore .gbar{width:calc(var(--u)*12);height:calc(var(--u)*.7);border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}
+.pscore .gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD21C,#FF8FB1);border-radius:999px;transition:width .35s}
+.pscore .gbar.ok i{background:linear-gradient(90deg,#3EE08F,#FFD21C)}
+.pplus.minus{color:#FF6B6B;text-shadow:0 0 12px rgba(255,80,80,.7),0 2px 0 #1b2470}
+.pend .goalok{font-size:calc(var(--u)*1.6);font-weight:800;color:#3EE08F;margin-bottom:.3em}
+.pend .goalno{font-size:calc(var(--u)*1.3);color:#fff;margin-bottom:.3em}.pend .goalno b{color:#FFD21C}
 .pscore .cb{font:700 calc(var(--u)*1.3) var(--en);color:#FFD21C;min-height:1.2em;text-shadow:0 0 12px rgba(255,210,28,.7)}
 /* 로켓 */
 .bal{position:absolute;bottom:0;width:calc(var(--u)*11.5);height:calc(var(--u)*21);margin-left:calc(var(--u)*-5.75);border:0;padding:0;background:none;cursor:pointer;z-index:2;will-change:transform;touch-action:manipulation}
@@ -188,6 +195,8 @@ section.scr.on{display:flex;flex-direction:column}
 .bal .num{position:absolute;left:50%;top:-2%;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);margin-left:calc(var(--u)*-1.2);border-radius:50%;background:#FFD21C;color:var(--ink);font:700 calc(var(--u)*1.3) var(--en);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.9);z-index:2}
 .bal .num{display:none}
 .bal.no .rkw{animation:shake .45s}
+.bal.morph .bd{animation:morph .4s ease-out}
+@keyframes morph{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .bal.burst{pointer-events:none}
 .bal.burst .rkw{animation:launch .7s cubic-bezier(.5,0,.9,.4) forwards}
 .bal.burst .fl{animation:flick .06s infinite alternate;height:46%}
@@ -756,7 +765,7 @@ section.scr.on{height:100%}
   <div class="pfield" id="popField">
     <div class="sky" id="popSky"></div><div class="ground"></div>
     <div class="ptarget" id="popTarget"><div class="lb" id="popAsk"></div><div class="tv" id="popTv"></div></div>
-    <div class="pscore"><div class="sc"><small>점수</small><span id="popScore">0</span></div><div class="cb" id="popCombo"></div></div>
+    <div class="pscore"><div class="sc"><small>점수</small><span id="popScore">0</span><span class="gl" id="popGoalT"></span></div><div class="gbar" id="popGBar"><i id="popGFill"></i></div><div class="cb" id="popCombo"></div></div>
     <div class="psetup" id="popSet">
       <div class="pstep1">
         <h3>어떤 로켓을 쏘아 올릴까요?</h3>
@@ -779,6 +788,9 @@ section.scr.on{height:100%}
         </div>
         <div class="grp"><b>속도 (빠를수록 점수가 커요!)</b><div class="seg" id="popSpeeds">
           <button data-ps="0">🐢 느리게 · 10점</button><button data-ps="1">🐰 보통 · 20점</button><button data-ps="2">🚀 빠르게 · 30점</button>
+        </div></div>
+        <div class="grp"><b>목표 점수 (틀린 로켓을 누르면 점수가 조금 깎여요)</b><div class="seg" id="popGoals">
+          <button data-pgl="0">목표 없음</button><button data-pgl="100">100점</button><button data-pgl="200">200점</button><button data-pgl="300">300점</button><button data-pgl="500">500점</button>
         </div></div>
         <button class="btn pri" id="popGo">3, 2, 1, 발사! 🚀</button>
       </div>
@@ -1567,8 +1579,8 @@ function setSel(s) { sel = s || sel; store.set('sel', sel); drawSet(); }
 /* ---------- wiring ---------- */
 /* 7 ROCKET LAUNCH: 글자 게임(대→소, 소→대, 소리→글자)과 단어 게임(그림→단어, 소리→단어, 단어→그림).
    한 판 = 로켓 10대. 속도에 따라 한 번에 10/20/30점, 연속으로 맞히면 보너스. 판이 끝나면 최고 점수를 저장해요. */
-const POP_N = 10, POP_SP = [{ dur: 13, pt: 10 }, { dur: 8.5, pt: 20 }, { dur: 5.6, pt: 30 }];
-const POP_COL = [['#FF5C8A', '#D63A69'], ['#FFB020', '#DB8700'], ['#3D8BFF', '#1E5FD0'], ['#20C39F', '#129074'], ['#9A6BFF', '#6C43DD']], POP_X = [13, 31, 50, 69, 87];
+const POP_N = 10, POP_SP = [{ dur: 13, pt: 10 }, { dur: 8.5, pt: 20 }, { dur: 4.2, pt: 30 }];
+const POP_COL = [['#FF5C8A', '#D63A69'], ['#FFB020', '#DB8700'], ['#3D8BFF', '#1E5FD0'], ['#20C39F', '#129074'], ['#9A6BFF', '#6C43DD'], ['#FF7A45', '#D9541F']], POP_X = [10, 26, 42, 58, 74, 90];
 let popMode = store.get('popMode', 'ul'); if (!['ul', 'lu', 'sl', 'wk', 'kw'].includes(popMode)) popMode = 'wk';
 let popGrp = '',  popSp = Math.min(2, Math.max(0, +store.get('popSp', 1) || 0));
 let popRound = [], popI = -1, popT = null, popScore = 0, popCombo = 0, popBals = [], popRaf = 0, popLast = 0, popPaused = false, popLock = false;
@@ -1580,7 +1592,7 @@ function popWords() {
 }
 function popItems() {
   if (popWordMode()) return popWords();
-  let ls = [...sel]; if (ls.length < 5) ls = ls.concat(shuffle([...ABC].filter(c => !sel.includes(c))).slice(0, 5 - ls.length));
+  let ls = [...sel]; if (ls.length < 7) ls = ls.concat(shuffle([...ABC].filter(c => !sel.includes(c))).slice(0, 7 - ls.length));
   return ls.map(c => ({ k: c, c }));
 }
 function popBalHtml(it) {
@@ -1607,6 +1619,7 @@ function popSetupShow() {
   $('#pop').classList.remove('play', 'over'); popRaf = 0; popPaused = false;
   $$('#popSet [data-pm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pm === popMode));
   $$('#popSet [data-ps]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ps === popSp));
+  $$('#popSet [data-pgl]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pgl === popGoal));
   $('#popSesL').textContent = `오늘의 단어 ${ses + 1}회 · ${D.SES[ses][0]}`;
   const st = $('#popSet'); st.classList.toggle('s2', !!popGrp); st.classList.toggle('gL', popGrp === 'L'); st.classList.toggle('gW', popGrp === 'W');
   $('#popStepT').textContent = popGrp === 'W' ? '📖 단어 로켓 · 어떤 게임을 할까요?' : '🔤 알파벳 로켓 · 어떤 게임을 할까요?';
@@ -1614,10 +1627,11 @@ function popSetupShow() {
 }
 function popStart() {
   const items = popItems(); if (items.length < 2) return;
+  let tgt = popWordMode() ? items : items.filter(x => sel.includes(x.k)); if (!tgt.length) tgt = items; /* 문제는 고른 글자에서만, 다른 글자는 오답 로켓으로만 */
   popRound = []; let deck = [];
-  while (popRound.length < POP_N) { if (!deck.length) deck = shuffle(items.slice()); const x = deck.pop(); if (popRound.length && popRound[popRound.length - 1].k === x.k && deck.length) { deck.unshift(x); continue; } popRound.push(x); }
-  popI = -1; popScore = 0; popCombo = 0; popLock = false; popPaused = false; popT = null;
-  $('#popScore').textContent = '0'; $('#popCombo').textContent = ''; $('#popSlow').firstChild.textContent = '잠깐 멈춤';
+  while (popRound.length < POP_N) { if (!deck.length) deck = shuffle(tgt.slice()); const x = deck.pop(); if (popRound.length && popRound[popRound.length - 1].k === x.k && deck.length) { deck.unshift(x); continue; } popRound.push(x); }
+  popI = -1; popScore = 0; popCombo = 0; popLock = false; popGoalHit = false; popRecent = []; popLastLane = -1; popPaused = false; popT = null;
+  popDrawScore(); $('#popCombo').textContent = ''; $('#popSlow').firstChild.textContent = '잠깐 멈춤';
   $$('#popField .bal,#popField .pplus').forEach(e => e.remove());
   $('#pop').classList.remove('over'); $('#pop').classList.add('play');
   popBals = []; popNext(false);
@@ -1625,21 +1639,36 @@ function popStart() {
     const el = document.createElement('button'); el.className = 'bal'; el.style.left = `clamp(calc(var(--u) * 5.8), ${x}%, calc(100% - var(--u) * 5.8))`; el.dataset.lane = i;
     el.innerHTML = `<span class="rkw"><span class="fl"></span>${ROCKET_SVG}<span class="bd"></span><span class="num">${i + 1}</span></span>`;
     $('#popField').appendChild(el); const b = { el, lane: i, y: 0, ph: Math.random() * 6, it: null, burst: false };
-    popBals.push(b); popSpawn(b); b.y = -0.02 - [0, .26, .1, .36, .18][i];
+    popBals.push(b); popSpawn(b); b.y = [.62, .12, .79, .29, .96, .45][i] - .1;
   });
-  if (popT && !popBals.some(b => b.it && b.it.k === popT.k)) popSpawn(popBals[0], true);
+  popPlace();
   const t0 = popRound[0]; if (['sl', 'sw'].includes(popMode)) say([300, popSnd(t0)]);
   popLast = performance.now(); if (!popRaf) popRaf = requestAnimationFrame(popTick);
+}
+/* 정답 로켓 놓기: 지금 하늘에 정답이 없으면, 아래쪽(아직 시간이 넉넉한) 로켓 중 아무거나 골라 정답으로 바꿔요.
+   바로 전 정답 자리와 같은 줄은 되도록 피하고, 어느 줄이 될지는 매번 무작위예요. */
+let popLastLane = -1, popRecent = [], popGoal = +store.get('popGoal', 0) || 0, popGoalHit = false;
+function popPlace() {
+  if (!popT || !popBals.length) return;
+  if (popBals.some(b => !b.burst && b.it && b.it.k === popT.k && b.y < .85)) return;
+  let c = popBals.filter(b => !b.burst && b.y > -.45 && b.y < .45);
+  if (!c.length) c = popBals.filter(b => !b.burst && b.y < .7);
+  if (!c.length) return;
+  const far = c.filter(b => !popRecent.includes(b.lane)); if (far.length) c = far; else { const f2 = c.filter(b => b.lane !== popLastLane); if (f2.length) c = f2; }
+  const b = pick(c), y = b.y, sp = b.sp, left = b.el.style.left;
+  popSpawn(b, true); b.y = y; b.sp = sp; b.el.style.left = left;
+  if (y > .02) { b.el.classList.remove('morph'); void b.el.offsetWidth; b.el.classList.add('morph'); }
 }
 function popSpawn(b, force) {
   const items = popItems(), live = popBals.filter(o => o !== b && !o.burst && o.it && o.y > -0.95);
   const haveT = popT && live.some(o => o.it.k === popT.k);
   let it;
-  if (popT && (force || !haveT)) it = popT;
+  if (popT && (force || (!haveT && Math.random() < .35))) it = popT;
   else { const used = new Set(live.map(o => o.it.k)); let c = items.filter(x => (!popT || x.k !== popT.k) && !used.has(x.k)); if (!c.length) c = items.filter(x => !popT || x.k !== popT.k); it = pick(c.length ? c : items); }
   b.it = it; b.y = 0; b.burst = false; b.el.classList.remove('burst', 'no');
+  b.sp = .8 + Math.random() * .45; b.el.style.left = `clamp(calc(var(--u) * 5.8), ${(POP_X[b.lane] + (Math.random() * 6 - 3)).toFixed(1)}%, calc(100% - var(--u) * 5.8))`; /* 로켓마다 속도·위치를 조금씩 달리 */
   const bh = popBalHtml(it), bd = b.el.querySelector('.bd'); bd.className = 'bd' + bh.cl; bd.innerHTML = bh.h;
-  const col = POP_COL[(b.lane + Math.floor(Math.random() * 5)) % 5]; b.el.style.setProperty('--bc', col[0]); b.el.style.setProperty('--bc2', col[1]);
+  const col = POP_COL[(b.lane + Math.floor(Math.random() * POP_COL.length)) % POP_COL.length]; b.el.style.setProperty('--bc', col[0]); b.el.style.setProperty('--bc2', col[1]);
   if (bh.cl === ' word') bd.style.fontSize = `calc(var(--u) * ${Math.min(2.6, 11 / Math.max(3, String(it.w).length)).toFixed(2)})`;
   else if (bh.cl === ' ko') { const seg = Math.max(2, ...String(it.ko).split(/[\s,]+/).map(x => x.length)); bd.style.fontSize = `calc(var(--u) * ${Math.min(2.4, 6.6 / seg).toFixed(2)})`; } else bd.style.fontSize = '';
   b.el.setAttribute('aria-label', `${b.lane + 1}번 로켓`);
@@ -1650,7 +1679,7 @@ function popNext(play = true) {
   const [h, cl, ask] = popTargetHtml(popT); $('#popTv').className = 'tv ' + cl; $('#popTv').innerHTML = h; $('#popAsk').innerHTML = ask;
   const left = popRound.length - popI - 1;
   $('#popCount').textContent = `${popI + 1} / ${popRound.length} · ` + (left ? `남은 로켓 ${left}대` : '마지막 로켓!');
-  if (popBals.length && !popBals.some(b => !b.burst && b.it && b.it.k === popT.k)) { const low = popBals.filter(b => !b.burst).sort((a, z) => a.y - z.y)[0]; if (low) { const y = low.y; popSpawn(low, true); low.y = Math.min(y, .05); } }
+  popPlace();
   if (play && ['sl', 'sw'].includes(popMode)) say([250, popSnd(popT)]);
 }
 function popTick(ts) {
@@ -1658,37 +1687,47 @@ function popTick(ts) {
   const dt = Math.min(.05, (ts - popLast) / 1000); popLast = ts;
   const F = $('#popField'), H = F.clientHeight, bh = popBals[0] ? popBals[0].el.offsetHeight : 100, u = bh / 21, dur = POP_SP[popSp].dur;
   popBals.forEach(b => {
-    if (!popPaused && !b.burst) { b.y += dt / dur; if (b.y > 1) popSpawn(b); }
+    if (!popPaused && !b.burst) { b.y += dt / dur * (b.sp || 1); if (b.y > 1) popSpawn(b); }
     const ty = bh - Math.max(0, b.y) * (H + bh * 1.1), tx = Math.sin(ts / 1100 + b.ph) * u * .7;
     b.el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
   });
+  if (!popLock && !popPaused) popPlace();
   popRaf = requestAnimationFrame(popTick);
 }
 function popHit(i) {
   const b = popBals[i]; if (!b || b.burst || popLock || !$('#pop').classList.contains('play') || b.y < .03) return;
   if (b.it.k === popT.k) {
-    popLock = true; b.burst = true; b.el.classList.add('burst'); popCombo++;
+    popLock = true; popLastLane = b.lane; popRecent = [b.lane, ...popRecent].slice(0, 2); b.burst = true; b.el.classList.add('burst'); popCombo++;
     const base = POP_SP[popSp].pt, bonus = popCombo >= 2 ? Math.round(base / 2) * Math.min(popCombo - 1, 4) : 0, got = base + bonus;
-    popScore += got; $('#popScore').textContent = popScore;
+    popScore += got; popDrawScore();
     $('#popCombo').textContent = popCombo >= 2 ? `${popCombo}연속! +${bonus}` : '';
     const r = b.el.getBoundingClientRect(), fr = $('#popField').getBoundingClientRect(), pl = document.createElement('div');
     pl.className = 'pplus'; pl.textContent = '+' + got; pl.style.left = (r.left - fr.left + r.width / 2) + 'px'; pl.style.top = (r.top - fr.top + r.height * .25) + 'px';
     $('#popField').appendChild(pl); setTimeout(() => pl.remove(), 950);
     sfx.ding(); say([popSnd(b.it)]); if (popCombo === 3 || popCombo === 6) react(pick(PRAISE), true); popSparks(r.left - fr.left + r.width / 2, r.top - fr.top + r.height * .45);
-    const wait = popWordMode() ? 2100 : 750;
+    const wait = popWordMode() ? 950 : 550;
     if (popWordMode()) popMeaning(b.it); /* 단어 게임: 맞히면 문제 카드가 뒤집혀서 단어와 뜻을 보여 줘요 */
-    setTimeout(() => { if (!$('#pop').classList.contains('play')) return; popSpawn(b); b.y = -.25; $('#popTarget').classList.remove('flip', 'mean'); popNext(); }, wait);
+    setTimeout(() => { if (!$('#pop').classList.contains('play')) return; popSpawn(b); b.y = -.04; $('#popTarget').classList.remove('flip', 'mean'); popNext(); }, wait);
   } else {
     b.el.classList.remove('no'); void b.el.offsetWidth; b.el.classList.add('no'); sfx.boing(); popCombo = 0; $('#popCombo').textContent = '';
+    const lose = Math.min(popScore, Math.round(POP_SP[popSp].pt / 2)); /* 틀리면 한 번 점수의 절반만큼 깎여요(0점 아래로는 안 내려가요) */
+    if (lose > 0) { popScore -= lose; popDrawScore(); const r = b.el.getBoundingClientRect(), fr = $('#popField').getBoundingClientRect(), mi = document.createElement('div'); mi.className = 'pplus minus'; mi.textContent = '-' + lose; mi.style.left = (r.left - fr.left + r.width / 2) + 'px'; mi.style.top = (r.top - fr.top + r.height * .3) + 'px'; $('#popField').appendChild(mi); setTimeout(() => mi.remove(), 950); }
     say([200, popSnd(b.it)]);
   }
+}
+function popDrawScore() {
+  $('#popScore').textContent = popScore;
+  $('#popGoalT').textContent = popGoal ? ` / ${popGoal}` : ''; $('#popGBar').hidden = !popGoal;
+  if (popGoal) { $('#popGFill').style.width = Math.min(100, popScore / popGoal * 100) + '%'; $('#popGBar').classList.toggle('ok', popScore >= popGoal); }
+  if (popGoal && !popGoalHit && popScore >= popGoal) { popGoalHit = true; react('best', true, 1800); sfx.chime(); $('#popCombo').textContent = '🎯 목표 달성!'; }
 }
 function popEnd() {
   $('#pop').classList.remove('play'); $('#pop').classList.add('over'); popRaf = 0; $$('#popField .bal').forEach(e => e.remove()); popBals = [];
   const key = `popBest_${popMode}_${popSp}`, best = +store.get(key, 0) || 0, nb = popScore > best; if (nb) store.set(key, popScore);
   $('#popEndT').textContent = `로켓 ${popRound.length}대 발사 성공!`;
   $('#popEndS').textContent = `${popScore}점`;
-  $('#popEndB').innerHTML = nb ? `<span class="newb">새 최고 기록!</span>` + (best ? ` 전에는 <b>${best}점</b>` : '') : `최고 기록 <b>${best}점</b> · 한 번 더 도전!`;
+  const gm = popGoal ? (popScore >= popGoal ? `<div class="goalok">🎯 목표 ${popGoal}점 달성!</div>` : `<div class="goalno">목표 ${popGoal}점까지 <b>${popGoal - popScore}점</b> 남았어요. 다시 도전!</div>`) : '';
+  $('#popEndB').innerHTML = gm + (nb ? `<span class="newb">새 최고 기록!</span>` + (best ? ` 전에는 <b>${best}점</b>` : '') : `최고 기록 <b>${best}점</b> · 한 번 더 도전!`);
   $('#popCount').textContent = `${popRound.length} / ${popRound.length} 끝`;
   addStar(2); react('100', false, 2200); confetti(140); partyAfterRound();
 }
@@ -1734,6 +1773,7 @@ const ROCKET_SVG = `<svg class="rk" viewBox="0 0 120 210" aria-hidden="true">
 function popHear() { if (popT && $('#pop').classList.contains('play')) say([popSnd(popT)]); }
 function popPause() { popPaused = !popPaused; $('#popSlow').firstChild.textContent = popPaused ? '다시 움직이기' : '잠깐 멈춤'; }
 $('#popField').addEventListener('click', e => {
+  const gl = e.target.closest('[data-pgl]'); if (gl) { popGoal = +gl.dataset.pgl; store.set('popGoal', popGoal); popSetupShow(); return; }
   const g = e.target.closest('[data-pg]'), m = e.target.closest('[data-pm]'), s = e.target.closest('[data-ps]'), b = e.target.closest('.bal');
   if (g) { popGrp = g.dataset.pg; const want = popGrp === 'W' ? ['wk', 'kw'] : ['ul', 'lu', 'sl']; if (!want.includes(popMode)) { popMode = want[0]; store.set('popMode', popMode); } popSetupShow(); }
   else if (e.target.closest('#popBack')) { popGrp = ''; popSetupShow(); }
