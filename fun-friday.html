@@ -201,6 +201,8 @@ section.scr.on{display:flex;flex-direction:column}
 
 /* 3 BLEND */
 #bPrev:disabled{opacity:.4;cursor:default;pointer-events:none}
+/* 모바일: 버튼을 빠르게 여러 번 눌러도 화면이 확대되거나 글자가 선택되지 않게 */
+button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #bCount,#dCount{font-size:calc(var(--u)*1.3);padding:.3em 1em}
 #blend.fin .train,#blend.fin .rail,#blend.fin .reveal{display:none}#blend.fin .ctrl{visibility:hidden}#blend.fin .dend{display:flex}
 #blend .stage{flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*1)}
@@ -230,6 +232,9 @@ section.scr.on{display:flex;flex-direction:column}
 .mc{aspect-ratio:1/1.16;perspective:900px}
 .mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .mc.open .in{transform:rotateY(180deg)}
+/* 아이폰·아이패드 사파리는 앞면 안의 그림(켈리콩)을 뒤집어도 숨기지 않아서, 뒤집힌 카드에서는 앞면을 반쯤 돌았을 때 직접 감춰요. */
+.mc .fa{transition:visibility 0s .2s}.mc.open .fa{visibility:hidden}
+.mc .fa .kk,.mc .fa b{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mc .fa,.mc .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.5) 0 rgba(37,51,110,.18);display:flex;align-items:center;justify-content:center}
 .mc .fa{background:var(--navy);background-image:radial-gradient(rgba(255,255,255,.09) 1.3px,transparent 1.6px);background-size:18px 18px;color:var(--yel);font:700 calc(var(--u)*6) var(--en)}
 .mc .fa{flex-direction:column;gap:calc(var(--u)*.5)}
