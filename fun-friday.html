@@ -561,6 +561,9 @@ section.scr.on{height:100%}
 .popcard{text-align:left}
 #react.mini{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-end;padding:0 1.5vw 2vh 0}
 #react.mini img{width:min(26vh,22vw);height:min(26vh,22vw)}
+/* 모바일: 응원하는 켈리콩을 더 크게 */
+@media (max-width:760px){#react.mini{padding:0 2vw 1.5vh 0}#react.mini img{width:min(34vh,46vw);height:min(34vh,46vw)}}
+@media (max-height:520px) and (orientation:landscape){#react.mini img{width:min(44vh,30vw);height:min(44vh,30vw)}}
 .qz .w.long{font-size:calc(var(--u)*4.4)}
 .mc{display:block}
 .mc .in{display:block}
@@ -1581,7 +1584,7 @@ function setSel(s) { sel = s || sel; store.set('sel', sel); drawSet(); }
 /* ---------- wiring ---------- */
 /* 7 ROCKET LAUNCH: 글자 게임(대→소, 소→대, 소리→글자)과 단어 게임(그림→단어, 소리→단어, 단어→그림).
    한 판 = 로켓 10대. 속도에 따라 한 번에 10/20/30점, 연속으로 맞히면 보너스. 판이 끝나면 최고 점수를 저장해요. */
-const POP_N = 10, POP_SP = [{ dur: 13, pt: 10 }, { dur: 8.5, pt: 20 }, { dur: 3.4, pt: 30 }];
+const POP_N = 10, POP_SP = [{ dur: 10.5, pt: 10 }, { dur: 6.4, pt: 20 }, { dur: 3.4, pt: 30 }];
 const POP_COL = [['#FF5C8A', '#D63A69'], ['#FFB020', '#DB8700'], ['#3D8BFF', '#1E5FD0'], ['#20C39F', '#129074'], ['#9A6BFF', '#6C43DD'], ['#FF7A45', '#D9541F']], POP_X = [10, 26, 42, 58, 74, 90];
 let popMode = store.get('popMode', 'ul'); if (!['ul', 'lu', 'sl', 'wk', 'kw'].includes(popMode)) popMode = 'wk';
 let popGrp = '',  popSp = Math.min(2, Math.max(0, +store.get('popSp', 1) || 0));
