@@ -962,8 +962,12 @@ let reactT = 0, cur = 'home';
 function drawMeter() { $('#cntN').textContent = stars; $('#cntG').textContent = goal; $('#fill').style.width = Math.min(100, stars / goal * 100) + '%'; }
 function addStar(n = 1) {
   const before = stars; stars = Math.max(0, stars + n); store.set('stars', stars); drawMeter();
-  if (n > 0) { sfx.ding(); if (before < goal && stars >= goal) setTimeout(party, 1700); }
+  if (n > 0) { sfx.ding(); if (before < goal && stars >= goal) { if (roundBusy()) partyWait = true; else setTimeout(party, 1700); } }
 }
+/* 첫소리 탐정·소리 기차는 한 판(10문제)을 다 끝내야 '미션 성공' 화면이 나와요. 중간에 별 목표를 채우면 끝날 때까지 기다려요. */
+let partyWait = false;
+function roundBusy() { return (cur === 'detective' && !$('#detective').classList.contains('fin')) || (cur === 'blend' && !$('#blend').classList.contains('fin')); }
+function partyAfterRound() { if (partyWait) { partyWait = false; setTimeout(party, 2600); } }
 function react(name, mini, ms) {
   const r = $('#react'); $('#reactImg').src = asset('assets/kelly_' + name + '.webp');
   r.className = 'on' + (mini ? ' mini' : ''); clearTimeout(reactT);
@@ -1070,7 +1074,7 @@ function dStart() {
   }
   dNew(true);
 }
-function dEnd() { $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); }
+function dEnd() { $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); partyAfterRound(); }
 function dNew(play = true) {
   if ($('#detective').classList.contains('fin')) return;
   if (!dRound.length) return dStart();
@@ -1130,7 +1134,7 @@ function bStart() {
   $('#blend').classList.remove('fin'); bHist = []; bHi = -1;
   bRoundN = Math.min(10, bPool().length); bNew();
 }
-function bEnd() { $('#blend').classList.add('fin'); $('#bEndT').textContent = `단어 ${bHist.length}개 끝! 소리 기차 성공!`; $('#bCount').textContent = `${bHist.length} / ${bRoundN} 끝`; cheer(2); }
+function bEnd() { $('#blend').classList.add('fin'); $('#bEndT').textContent = `단어 ${bHist.length}개 끝! 소리 기차 성공!`; $('#bCount').textContent = `${bHist.length} / ${bRoundN} 끝`; cheer(2); partyAfterRound(); }
 function bNew() {
   if ($('#blend').classList.contains('fin')) return;
   if (bHi < bHist.length - 1) { bHi++; bShow(); return; }
