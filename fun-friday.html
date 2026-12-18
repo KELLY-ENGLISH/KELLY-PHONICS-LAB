@@ -475,7 +475,7 @@ section.scr.on{height:100%}
 @media (max-width:560px){
   :root{--u:max(8.4px,2.25vw)}
   .eng{display:none}
-  #match .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #match .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   #sight .field{min-height:calc(var(--u)*64)}
   .bub{width:calc(var(--u)*10)}
   .wgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1161,11 +1161,11 @@ enter.blend = () => { bQ = []; bN = 0; bStart(); };
 /* 4 MATCH */
 let mCards = [], mUp = [], mLock = false, mDone = 0;
 function mNew() {
-  let ls = shuffle([...sel]); if (ls.length < 6) ls = ls.concat(shuffle([...ABC].filter(c => !sel.includes(c))));
-  ls = ls.slice(0, 6); mUp = []; mLock = false; mDone = 0;
+  let ls = shuffle([...sel]); if (ls.length < 3) ls = ls.concat(shuffle([...ABC].filter(c => !sel.includes(c))));
+  ls = ls.slice(0, 3); mUp = []; mLock = false; mDone = 0;
   mCards = shuffle(ls.flatMap(c => [{ c, t: c.toUpperCase() }, { c, t: c }]));
   $('#mGrid').innerHTML = mCards.map((k, i) => `<button class="mc" data-i="${i}" aria-label="${i + 1}번 카드"><span class="in"><span class="fa"><img class="kk" src="${asset('assets/kelly_hello.webp')}" alt=""><b>${i + 1}</b></span><span class="ba ${vcl(k.c)}">${k.t}</span></span></button>`).join('');
-  $('#mCount').textContent = '짝 0 / 6';
+  $('#mCount').textContent = '짝 0 / 3';
 }
 function mFlip(i) {
   const els = $$('#mGrid .mc'), b = els[i]; if (!b || mLock || b.classList.contains('open')) return;
@@ -1174,8 +1174,8 @@ function mFlip(i) {
   const [a, z] = mUp; mUp = [];
   if (mCards[a].c === mCards[z].c) {
     [a, z].forEach(x => { els[x].classList.remove('up'); els[x].classList.add('done'); }); mDone++;
-    $('#mCount').textContent = `짝 ${mDone} / 6`; const L = LET[k.c];
-    if (mDone === 6) { addStar(2); react('100', true, 2200); confetti(140); say([ph(k.c), 330, wd(L.w), 300, ...(praiseOn && IDX.x_perfect ? ['x_perfect'] : [])]); }
+    $('#mCount').textContent = `짝 ${mDone} / 3`; const L = LET[k.c];
+    if (mDone === 3) { addStar(2); react('100', true, 2200); confetti(140); say([ph(k.c), 330, wd(L.w), 300, ...(praiseOn && IDX.x_perfect ? ['x_perfect'] : [])]); }
     else { addStar(1); say([ph(k.c), 330, ph(k.c), 400, wd(L.w)]); }
   } else {
     mLock = true; say([ph(k.c)]);
