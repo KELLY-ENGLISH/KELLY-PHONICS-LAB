@@ -146,6 +146,9 @@ section.scr.on{display:flex;flex-direction:column}
 .lgmsg{min-height:1.4em;color:var(--ink2);font-weight:600;margin:4px 0}
 .lgmsg.bad{color:var(--coral)}
 .tccard{max-width:880px;width:94vw}
+.tcadd{margin:6px 0;border:1.5px dashed var(--line2);border-radius:14px;padding:6px 12px}.tcadd summary{cursor:pointer;font-weight:700;color:var(--navy)}.tcadd summary small{font-weight:500;color:var(--ink3)}
+.tcadd input,.tcadd select{font-size:16px;padding:.45em .6em;border:2px solid var(--line2);border-radius:10px;min-width:0;width:auto;flex:1}
+#adPin{max-width:110px}
 .tcwrap{max-height:52vh;overflow:auto;border:1.5px solid var(--line2);border-radius:14px;margin-top:8px}
 .tct{width:100%;border-collapse:collapse;font-size:15px}
 .tct th{position:sticky;top:0;background:var(--paper,#FFF8EA);text-align:left;padding:8px;font-size:13px;color:var(--ink2);z-index:1}
@@ -914,6 +917,10 @@ section.scr.on{height:100%}
     <div class="goalrow"><input id="tcPw" type="password" placeholder="선생님 비밀번호" autocomplete="off"><button class="btn sm pri" id="tcLoad">명단 불러오기</button><span class="lgmsg" id="tcMsg"></span></div>
     <div id="tcTop" hidden>
       <div class="goalrow"><select id="tcCls"></select><input id="tcFind" placeholder="이름 찾기"><span class="end"><input id="tcBulk" class="en" placeholder="체크한 학생에게: satpin" spellcheck="false"><button class="btn sm" id="tcBulkGo">한꺼번에 넣기</button></span></div>
+      <details class="tcadd"><summary>➕ 새 학생 추가 <small>(여기서 추가하면 파닉스 LAB에서도 같은 아이디로 로그인돼요)</small></summary>
+        <div class="goalrow"><input id="adCls" placeholder="반 (예: LEVEL P)"><input id="adName" placeholder="이름"><input id="adPin" class="en" placeholder="번호 4자리" inputmode="numeric" maxlength="4"><button class="btn sm" id="adRand">번호 자동</button>
+          <select id="adClass"></select><input id="adL" class="en" placeholder="글자 (예: satpin)" spellcheck="false"><button class="btn sm pri" id="adGo">추가</button></div>
+      </details>
       <div class="tcwrap"><table class="tct"><thead><tr><th><input type="checkbox" id="tcAll"></th><th>이름</th><th>아이디</th><th>글자</th><th>단어 묶음</th></tr></thead><tbody id="tcBody"></tbody></table></div>
     </div>
     <div class="goalrow"><span class="muted">글자를 비워 두면 그 학생은 화면의 '오늘의 글자'로 해요.</span><span class="end"><button class="btn" data-close>닫기</button><button class="btn pri" id="tcSave" disabled>저장</button></span></div>
@@ -1926,11 +1933,28 @@ async function ffTeachLoad() {
     const res = await ffApi({ action: 'dashboard', pw });
     if (!res.ok) { m.textContent = '선생님 비밀번호가 달라요.'; return; }
     if (!res.students.length || !('ff' in res.students[0])) { m.textContent = '구글 시트의 Apps Script를 펀 프라이데이용 새 버전으로 바꿔야 해요. (안내서 참고)'; return; }
-    ffTeach = { pw, S: res.students.map(s => ({ cls: s.cls, name: s.name, pin: s.pin, classes: s.classes || [], ff: s.ff || '', ses: s.ffSes || 0 })), dirty: {} };
+    ffTeach = { pw, classes: (res.classes || []).map(c => c.name), S: res.students.map(s => ({ cls: s.cls, name: s.name, pin: s.pin, classes: s.classes || [], ff: s.ff || '', ses: s.ffSes || 0 })), dirty: {} };
     m.textContent = ''; $('#tcTop').hidden = false;
     const cs = [...new Set(ffTeach.S.flatMap(s => s.classes.length ? s.classes : [s.cls]))];
     $('#tcCls').innerHTML = `<option value="">전체 학생 (${ffTeach.S.length}명)</option>` + cs.map(c => `<option>${esc(c)}</option>`).join('');
+    $('#adClass').innerHTML = `<option value="">클래스 (선택)</option>` + ffTeach.classes.map(c => `<option>${esc(c)}</option>`).join('');
+    if (!$('#adCls').value) $('#adCls').value = (ffTeach.S[ffTeach.S.length - 1] || {}).cls || '';
     ffTeachDraw();
+  } catch (e) { m.textContent = '인터넷 연결을 확인해 주세요.'; }
+}
+/* 새 학생 추가 : 파닉스 LAB과 같은 '학생' 탭에 들어가요 → 두 곳 모두 kelly+번호 로 로그인 */
+function ffRandPin() { const used = new Set(ffTeach.S.map(s => s.pin)); let p; do { p = String(Math.floor(Math.random() * 10000)).padStart(4, '0'); } while (used.has(p)); $('#adPin').value = p; }
+async function ffAddStudent() {
+  const cls = $('#adCls').value.trim(), name = $('#adName').value.trim(), pin = $('#adPin').value.trim(), klass = $('#adClass').value, L = $('#adL').value, m = $('#tcMsg');
+  if (!cls || !name) { m.textContent = '반과 이름을 써 주세요.'; return; }
+  if (!/^\d{4}$/.test(pin)) { m.textContent = '번호는 숫자 4자리예요. "번호 자동"을 눌러도 돼요.'; return; }
+  m.textContent = '추가하는 중…';
+  try {
+    const res = await ffApi({ action: 'addStudent', pw: ffTeach.pw, cls, name, pin, classes: klass ? [klass] : [] });
+    if (!res.ok) { m.textContent = res.error || '추가하지 못했어요.'; return; }
+    if (L.trim()) await ffApi({ action: 'ffSetLetters', pw: ffTeach.pw, items: [{ cls, name, letters: L, ses: 0 }] });
+    $('#adName').value = ''; $('#adPin').value = ''; $('#adL').value = '';
+    await ffTeachLoad(); m.textContent = `${name} 추가했어요! 아이디 kelly${pin} · 비밀번호 ${pin} (파닉스 LAB도 같아요)`;
   } catch (e) { m.textContent = '인터넷 연결을 확인해 주세요.'; }
 }
 function ffTeachList() {
@@ -2013,6 +2037,8 @@ document.addEventListener('click', e => {
     case 'tcLoad': return ffTeachLoad();
     case 'tcSave': return ffTeachSave();
     case 'tcBulkGo': return ffTeachBulk();
+    case 'adRand': return ffRandPin();
+    case 'adGo': return ffAddStudent();
     case 'addStar': return good();
     case 'openBoard': return openDlg('abc');
     case 'openSet': case 'chgL': case 'chgS': drawSet(); return openDlg('set');
