@@ -342,6 +342,7 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 #blend.none .ctrl,#blend.none #bNote{visibility:hidden}
 .bnone{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:calc(var(--u)*1.4);color:var(--ink2);padding:calc(var(--u)*2)}.bnone b{font-size:calc(var(--u)*2.2);color:var(--navy)}
 #blend.fin .train,#blend.fin .rail,#blend.fin .reveal{display:none}#blend.fin .ctrl{visibility:hidden}#blend.fin .dend{display:flex}
+#sight .dend{position:absolute;inset:0;z-index:6;background:rgba(255,255,255,.9);padding:calc(var(--u)*2)}#sight.fin .dend{display:flex}#sight.fin .bub,#sight.fin .ask,#sight.fin .shelf,#sight.fin .popcard{display:none}#sight.fin .ctrl{visibility:hidden}
 #blend .stage{flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*1)}
 .train{display:flex;align-items:flex-end;gap:calc(var(--u)*.9);transition:gap .6s cubic-bezier(.5,1.6,.5,1)}
 .eng{position:relative;width:calc(var(--u)*13.5);height:calc(var(--u)*15);background:var(--g);border-radius:calc(var(--u)*2.4) calc(var(--u)*2.4) calc(var(--u)*1.2) calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*.6) 0 var(--green-i);display:flex;align-items:flex-end;justify-content:center}
@@ -847,13 +848,15 @@ section.scr.on{height:100%}
   <div class="field card" id="sField">
     <div class="shelf" id="sShelf"></div>
     <div class="ask card" id="sAsk"><img class="stk" data-k="clap" alt=""><span id="sAskT"></span></div>
+    <div class="dend" id="sEnd"><b id="sEndT"></b><p>단어 카드에서 배운 단어, 이제 잘 들려요!</p>
+      <div class="row"><button class="btn" id="sAgain">새 단어로 한 판 더</button><button class="btn pri" data-go="pop">다음: 로켓 발사 →</button></div></div>
   </div>
   <div class="ctrl">
     <button class="btn game" id="sSay">단어 듣기 <kbd>Space</kbd></button>
     <button class="btn" id="sPeek">글자 힌트</button>
     <button class="btn" id="sSkip">다른 단어</button>
     <span class="sp"></span>
-    <button class="btn pri" id="sNew">새 버블 →</button>
+    <button class="btn pri wide" id="sNew">다음 버블 →</button>
   </div>
   <p class="note" id="sNote"></p>
 </section>
@@ -1304,7 +1307,7 @@ function addStar(n = 1) {
 }
 /* 첫소리 탐정·소리 기차는 한 판(10문제)을 다 끝내야 '미션 성공' 화면이 나와요. 중간에 별 목표를 채우면 끝날 때까지 기다려요. */
 let partyWait = false;
-function roundBusy() { return (cur === 'pop' && $('#pop').classList.contains('play')) || (cur === 'detective' && !$('#detective').classList.contains('fin')) || (cur === 'blend' && !$('#blend').classList.contains('fin')); }
+function roundBusy() { return (cur === 'pop' && $('#pop').classList.contains('play')) || (cur === 'detective' && !$('#detective').classList.contains('fin')) || (cur === 'blend' && !$('#blend').classList.contains('fin')) || (cur === 'sight' && !$('#sight').classList.contains('fin')); }
 function partyAfterRound() { if (partyWait) { partyWait = false; setTimeout(party, 2600); } }
 function react(name, mini, ms) {
   const r = $('#react'); $('#reactImg').src = asset('assets/kelly_' + name + '.webp');
@@ -1577,19 +1580,39 @@ enter.match = mNew;
 
 /* 5 BUBBLE POP */
 let sSrc = 'voc', sB = [], sT = -1, sPeek = false, sCard = false, sGot = 0;
+/* 한 판 = 버블판 3번 × 단어 5개 (같은 판 안에서 단어가 겹치지 않음) */
+const S_BOARDS = 3, S_PER = 5;
+let sRound = [], sBoard = 0, sMissN = 0, sT0 = 0;
 /* left %, top % of each bubble; the top row keeps room for the number badge while the bubble floats up */
 const SPOTS = [[4, 10], [27, 8], [50, 11], [73, 8], [14, 44], [38, 50], [61, 45], [84, 40]];
 const SPOTS_TALL = [[5, 5], [56, 7], [28, 23], [66, 26], [4, 40], [48, 43], [22, 57], [66, 60]];
+/* 버블 5개용 자리 */
+const SPOTS_5 = [[6, 9], [36, 6], [66, 10], [20, 46], [54, 44]];
+const SPOTS_5T = [[6, 6], [56, 9], [30, 30], [6, 54], [58, 56]];
 function sList() { return sSrc === 'voc' ? D.SES[ses][3].map((w, i) => ({ w: w[0], ko: w[1], p: w[2], ex: '', i })) : D.SW.map(w => ({ w: w[0], ko: w[1], p: '', ex: w[2] })); }
-function sNew(play = true) {
+function sStart(play = true) {
   loadSprite(sesKey());
   $('#sSrcB').innerHTML = `<span class="en">${ses + 1}회</span> ${esc(D.SES[ses][0])}`;
   /* 단어 카드에서 이미 모은 단어부터 연습하고, 모자라면 같은 묶음의 다른 단어로 채움 */
   const got = gotSet(ses), all = shuffle(sList());
-  sB = [...all.filter(x => got.has(x.i)), ...all.filter(x => !got.has(x.i))].slice(0, 8).map(x => Object.assign({ pop: false }, x));
-  sB = shuffle(sB); sGot = 0; sCard = false;
+  sRound = shuffle([...all.filter(x => got.has(x.i)), ...all.filter(x => !got.has(x.i))].slice(0, S_BOARDS * S_PER));
+  sBoard = -1; sMissN = 0; sT0 = performance.now(); $('#sight').classList.remove('fin');
+  sNew(play);
+}
+function sEnd() {
+  ffRec('버블 팡', `${ses + 1}회 ${D.SES[ses][0]}`, { score: sRound.length, hits: sRound.length, miss: sMissN, seconds: Math.round((performance.now() - sT0) / 1000) });
+  sCloseCard(); $('#sight').classList.add('fin');
+  $('#sEndT').textContent = `버블 ${S_BOARDS}판 끝! 단어 ${sRound.length}개를 모두 찾았어요!`;
+  $('#sCount').textContent = `${S_BOARDS} / ${S_BOARDS}판 끝`; cheer(2); partyAfterRound();
+}
+function sNew(play = true) {
+  if ($('#sight').classList.contains('fin')) return;
+  if (!sRound.length) return sStart(play);
+  if (sBoard >= S_BOARDS - 1) return sEnd();
+  sBoard++;
+  sB = sRound.slice(sBoard * S_PER, sBoard * S_PER + S_PER).map(x => Object.assign({ pop: false }, x)); sGot = 0; sCard = false;
   const f = $('#sField'); $$('.bub,.popcard,.spark', f).forEach(e => e.remove()); $('#sShelf').innerHTML = '';
-  const spots = shuffle(innerWidth < 560 || innerWidth < innerHeight * .8 ? SPOTS_TALL : SPOTS);
+  const spots = shuffle(innerWidth < 560 || innerWidth < innerHeight * .8 ? SPOTS_5T : SPOTS_5);
   sB.forEach((b, i) => {
     const e = document.createElement('button'); e.className = 'bub' + (b.w.length > 6 ? ' long' : ''); e.dataset.i = i;
     e.style.left = spots[i][0] + rnd(3) + '%'; e.style.top = `max(calc(var(--u) * 2.4), ${spots[i][1] + rnd(4)}%)`;
@@ -1599,16 +1622,17 @@ function sNew(play = true) {
 }
 function sNext(play = true) {
   const left = sB.map((b, i) => b.pop ? -1 : i).filter(i => i >= 0);
-  $('#sCount').textContent = `${sGot} / ${sB.length}`;
-  if (!left.length) { sT = -1; $('#sAskT').innerHTML = '모두 터뜨렸어요!'; $('#sSay').firstChild.textContent = '새 버블 '; return; }
+  sCountDraw();
+  if (!left.length) { sT = -1; const last = sBoard >= S_BOARDS - 1; $('#sAskT').innerHTML = last ? '마지막 버블까지 다 터뜨렸어요!' : `${sBoard + 1}판 성공! 다음 버블로 가요`; $('#sSay').firstChild.textContent = last ? '마무리 ' : '다음 버블 '; $('#sNew').firstChild.textContent = last ? '마무리 ' : '다음 버블 '; return; }
   let t; do { t = pick(left); } while (left.length > 1 && t === sT); sT = t; sAskDraw();
-  $('#sSay').firstChild.textContent = '단어 듣기 ';
+  $('#sSay').firstChild.textContent = '단어 듣기 '; $('#sNew').firstChild.textContent = sBoard >= S_BOARDS - 1 ? '마무리 ' : '다음 버블 ';
   if (play) sSay();
 }
+function sCountDraw() { $('#sCount').textContent = `버블 ${sBoard + 1} / ${S_BOARDS}판 · ${sGot} / ${sB.length}`; }
 function sAskDraw() { $('#sAskT').innerHTML = sT < 0 ? '' : sPeek ? `찾아라! <b>${esc(sB[sT].w)}</b>` : '잘 듣고 번호를 외쳐요!'; }
 function sCloseCard() { $$('#sField .popcard').forEach(e => e.remove()); sCard = false; }
 function sSay() {
-  if (sCard) { sCloseCard(); sNext(true); return; }
+  if (sCard) { sCloseCard(); if (sB.every(b => b.pop)) sNew(true); else sNext(true); return; }
   if (sT < 0) { sNew(true); return; }
   say([wd(sB[sT].w), 750, wd(sB[sT].w)]);
 }
@@ -1618,7 +1642,7 @@ function sHit(i) {
   if (sT < 0) return;
   if (i !== sT) {
     e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); sfx.boing(); setTimeout(() => e.classList.remove('no'), 480);
-    note('#sNote', `${i + 1}번은 <b class="en">${esc(b.w)}</b> 이에요. 한 번 더 잘 들어 봐요!`);
+    sMissN++; note('#sNote', `${i + 1}번은 <b class="en">${esc(b.w)}</b> 이에요. 한 번 더 잘 들어 봐요!`);
     say([280, wd(b.w), 700, wd(sB[sT].w)]); return;
   }
   b.pop = true; sGot++; e.classList.remove('no'); e.classList.add('popd'); sfx.pop();
@@ -1634,15 +1658,15 @@ function sHit(i) {
   card.innerHTML = `${b.p ? pic(b.p, sesKey()) : ''}<span style="text-align:left"><div class="w">${esc(b.w)}</div><div class="k">${esc(b.ko)}</div>${ex}</span>`;
   card.setAttribute('aria-label', '뜻 카드 닫기'); f.appendChild(card); sCard = true;
   const chip = document.createElement('button'); chip.dataset.w = b.w; chip.innerHTML = `<span class="en">${esc(b.w)}</span><small>${esc(b.ko)}</small>`; $('#sShelf').appendChild(chip);
-  $('#sCount').textContent = `${sGot} / ${sB.length}`; note('#sNote', '뜻을 같이 읽고, <b>Space</b>를 누르면 다음 단어가 나와요.');
-  $('#sSay').firstChild.textContent = sGot === sB.length ? '마무리 ' : '다음 단어 ';
+  sCountDraw(); note('#sNote', '뜻을 같이 읽고, <b>Space</b>를 누르면 다음 단어가 나와요.');
+  $('#sSay').firstChild.textContent = sGot === sB.length ? (sBoard >= S_BOARDS - 1 ? '마무리 ' : '다음 버블 ') : '다음 단어 ';
   $('#sAskT').innerHTML = `<b>${esc(b.w)}</b> ${esc(b.ko)}`;
   addStar(1);
   const sx = 'sx_' + b.w.toLowerCase();
   if (sGot === sB.length) { react(pick(PRAISE), true, 2000); confetti(120); say([wd(b.w), 450, ...(IDX[sx] && b.ex ? [sx] : [wd(b.w)]), ...praise()]); }
   else say([wd(b.w), 450, ...(IDX[sx] && b.ex ? [sx] : [wd(b.w)])]);
 }
-enter.sight = () => { note('#sNote', '번호 키 <b>1–8</b>로도 터뜨릴 수 있어요. 터지면 단어의 뜻이 나와요.'); sNew(true); };
+enter.sight = () => { note('#sNote', `버블 ${S_BOARDS}판, 한 판에 단어 ${S_PER}개! 번호 키 <b>1–5</b>로도 터뜨릴 수 있어요.`); sStart(true); };
 
 /* 6 WORD CARDS */
 let wTabOn = 'meet', wI = 0, wRep = 0, wInSes = false;
@@ -2224,7 +2248,8 @@ document.addEventListener('click', e => {
     case 'sSay': return sSay();
     case 'sPeek': sPeek = !sPeek; b.setAttribute('aria-pressed', sPeek); return sAskDraw();
     case 'sSkip': if (sCard) sCloseCard(); return sNext(true);
-    case 'sNew': return sNew(true);
+    case 'sNew': if (sCard) sCloseCard(); return sNew(true);
+    case 'sAgain': return sStart(true);
     case 'wBack': stopAll(); return wAlbum();
     case 'hushGo': return hushGo();
     case 'partyMore': return show(backTo, true);
