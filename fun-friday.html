@@ -627,6 +627,12 @@ section.scr.on{height:100%}
   .chips{grid-template-columns:repeat(7,minmax(0,1fr))}
   .board{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+/* 휴대폰·세로 태블릿: '처음으로' 버튼을 위쪽 막대의 로고 자리에 두어 게임 버튼을 가리지 않게 */
+@media (max-width:900px),(pointer:coarse) and (orientation:portrait){
+  #mBack:not([hidden]){top:calc((var(--top) - 40px) / 2);bottom:auto;left:max(8px,env(safe-area-inset-left));height:40px;padding:0 1em;font-size:15px;box-shadow:0 0 0 2px rgba(255,255,255,.85);background:#fff;color:var(--navy)}
+  #top:has(~ #mBack:not([hidden])) #goHome{visibility:hidden}
+  section.scr.on:not(#home){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
 /* 세로로 든 태블릿: 기본 크기 단위가 너무 작아지지 않게 */
 @media (min-width:561px) and (max-width:1100px) and (orientation:portrait){:root{--u:max(8.4px,min(1.7vw,1.2vh))}}
 /* 휴대폰·태블릿: 초등 1·2학년이 읽고 누르기 쉽게 작은 글씨와 버튼의 최소 크기를 올림 */
@@ -684,7 +690,6 @@ section.scr.on{height:100%}
   .ctrl{gap:10px}
   .ctrl .btn{font-size:max(17px,calc(var(--u)*1.55));min-height:54px;padding:.7em 1.15em;border-radius:16px}
   .ctrl .btn kbd{display:none}
-  section.scr.on:not(#home){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (max-width:560px){
   .ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -707,6 +712,7 @@ section.scr.on{height:100%}
   #pop .seg button{min-height:46px;border-radius:14px;padding:.3em .4em;line-height:1.25}
   .pbig{gap:14px}.pbig button{width:100%}
 }
+@media (pointer:coarse) and (orientation:landscape) and (min-width:901px){section.scr.on:not(#home){padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:560px){
   :root{--u:max(8.4px,2.25vw)}
@@ -836,8 +842,8 @@ section.scr.on{height:100%}
 
 <!-- 5 BUBBLE -->
 <section class="scr c5" id="sight">
-  <div class="head"><span class="no">5</span><h2>버블 팡</h2><p>단어를 듣고, 그 단어가 든 버블의 <b>번호</b>를 외쳐요!</p>
-    <div class="right"><button class="btn sm" id="sSrcA" aria-pressed="true">사이트 워드</button><button class="btn sm" id="sSrcB" aria-pressed="false">오늘의 단어</button><span class="pill" id="sCount"></span></div></div>
+  <div class="head"><span class="no">6</span><h2>버블 팡</h2><p>단어 카드에서 배운 단어를 듣고, 그 단어가 든 버블의 <b>번호</b>를 외쳐요!</p>
+    <div class="right"><span class="pill ses c6" id="sSrcB"></span><button class="btn sm" data-go="words">← 단어 카드</button><span class="pill" id="sCount"></span></div></div>
   <div class="field card" id="sField">
     <div class="shelf" id="sShelf"></div>
     <div class="ask card" id="sAsk"><img class="stk" data-k="clap" alt=""><span id="sAskT"></span></div>
@@ -854,7 +860,7 @@ section.scr.on{height:100%}
 
 <!-- 6 WORD CARDS -->
 <section class="scr c6" id="words">
-  <div class="head"><span class="no">6</span><h2 id="wTitle">단어 카드 300</h2><p id="wDesc">한 번에 20장씩, 15번이면 300장! 오늘 모을 묶음을 골라요.</p>
+  <div class="head"><span class="no">5</span><h2 id="wTitle">단어 카드 300</h2><p id="wDesc">한 번에 20장씩, 15번이면 300장! 오늘 모을 묶음을 골라요.</p>
     <div class="right"><button class="btn sm" id="wBack" hidden>← 묶음 고르기</button></div></div>
   <div class="album" id="wAlbum"></div>
   <p class="note albnote">교육부 2022 개정 영어과 교육과정의 기본 어휘 가운데 초등 권장 낱말에서 골랐어요.</p>
@@ -1351,7 +1357,7 @@ const note = (sel2, t) => { const n = $(sel2); if (n) n.innerHTML = t || ''; };
 const GAMES = [
   ['parade', '소리 퍼레이드', '글자를 보고<br>소리를 말해요', '🎵'], ['detective', '첫소리 탐정', '첫소리를 듣고<br>글자를 찾아요', '🔍'],
   ['blend', '소리 기차', '소리를 이어서<br>단어로 읽어요', '🚂'], ['match', '짝꿍 찾기', '대문자와 소문자<br>짝을 찾아요', '🃏'],
-  ['sight', '버블 팡', '단어를 듣고<br>번호를 외쳐요', '🫧'], ['words', '단어 카드 300', '오늘의 단어<br>20개를 모아요', '📚'],
+  ['words', '단어 카드 300', '오늘의 단어<br>20개를 배워요', '📚', 6], ['sight', '버블 팡', '배운 단어를 듣고<br>번호를 외쳐요', '🫧', 5],
   ['pop', '로켓 발사', '글자·단어 로켓을<br>우주로 쏘아 올려요', '🚀']
 ];
 function drawHome() {
@@ -1570,16 +1576,18 @@ function mFlip(i) {
 enter.match = mNew;
 
 /* 5 BUBBLE POP */
-let sSrc = store.get('src', 'sw') === 'voc' ? 'voc' : 'sw', sB = [], sT = -1, sPeek = false, sCard = false, sGot = 0;
+let sSrc = 'voc', sB = [], sT = -1, sPeek = false, sCard = false, sGot = 0;
 /* left %, top % of each bubble; the top row keeps room for the number badge while the bubble floats up */
 const SPOTS = [[4, 10], [27, 8], [50, 11], [73, 8], [14, 44], [38, 50], [61, 45], [84, 40]];
 const SPOTS_TALL = [[5, 5], [56, 7], [28, 23], [66, 26], [4, 40], [48, 43], [22, 57], [66, 60]];
-function sList() { return sSrc === 'voc' ? D.SES[ses][3].map(w => ({ w: w[0], ko: w[1], p: w[2], ex: '' })) : D.SW.map(w => ({ w: w[0], ko: w[1], p: '', ex: w[2] })); }
+function sList() { return sSrc === 'voc' ? D.SES[ses][3].map((w, i) => ({ w: w[0], ko: w[1], p: w[2], ex: '', i })) : D.SW.map(w => ({ w: w[0], ko: w[1], p: '', ex: w[2] })); }
 function sNew(play = true) {
-  if (sSrc === 'voc') loadSprite(sesKey());
-  $('#sSrcA').setAttribute('aria-pressed', sSrc === 'sw'); $('#sSrcB').setAttribute('aria-pressed', sSrc === 'voc');
-  $('#sSrcB').textContent = `오늘의 단어 (${ses + 1}회)`;
-  sB = shuffle(sList()).slice(0, 8).map(x => Object.assign({ pop: false }, x)); sGot = 0; sCard = false;
+  loadSprite(sesKey());
+  $('#sSrcB').innerHTML = `<span class="en">${ses + 1}회</span> ${esc(D.SES[ses][0])}`;
+  /* 단어 카드에서 이미 모은 단어부터 연습하고, 모자라면 같은 묶음의 다른 단어로 채움 */
+  const got = gotSet(ses), all = shuffle(sList());
+  sB = [...all.filter(x => got.has(x.i)), ...all.filter(x => !got.has(x.i))].slice(0, 8).map(x => Object.assign({ pop: false }, x));
+  sB = shuffle(sB); sGot = 0; sCard = false;
   const f = $('#sField'); $$('.bub,.popcard,.spark', f).forEach(e => e.remove()); $('#sShelf').innerHTML = '';
   const spots = shuffle(innerWidth < 560 || innerWidth < innerHeight * .8 ? SPOTS_TALL : SPOTS);
   sB.forEach((b, i) => {
@@ -1736,7 +1744,7 @@ let qQ = [], qC = -1, qOpen = false, qOK = 0, qHint = false;
 function qInit() { qQ = shuffle([...Array(20).keys()]); qOK = 0; qNext(); note('#wNote', '그림과 뜻을 보고 <b>영어로</b> 말해요. 맞히면 →, 헷갈리면 <b>다음에 다시</b>를 눌러요.'); }
 function qNext() {
   if (!qQ.length) {
-    $('#wQz').innerHTML = `<div class="done-box"><img class="stk" src="${asset('assets/kelly_touched.webp')}" alt=""><h3>20개 모두 통과!</h3><p>${ses + 1}회 · ${esc(D.SES[ses][0])} 단어를 다 외웠어요.</p></div>`;
+    $('#wQz').innerHTML = `<div class="done-box"><img class="stk" src="${asset('assets/kelly_touched.webp')}" alt=""><h3>20개 모두 통과!</h3><p>${ses + 1}회 · ${esc(D.SES[ses][0])} 단어를 다 외웠어요.</p><button class="btn pri" data-go="sight" style="margin-top:.6em">버블 팡으로 연습하기 →</button></div>`;
     wCtrl([['qAgain', '다시 도전', ''], ['wAlbumGo', '다른 묶음 고르기', 'pri']]); addStar(2); confetti(200); say(praise()); qC = -1; return;
   }
   qC = qQ.shift(); qOpen = false; qHint = false; qDraw();
@@ -2217,8 +2225,6 @@ document.addEventListener('click', e => {
     case 'sPeek': sPeek = !sPeek; b.setAttribute('aria-pressed', sPeek); return sAskDraw();
     case 'sSkip': if (sCard) sCloseCard(); return sNext(true);
     case 'sNew': return sNew(true);
-    case 'sSrcA': sSrc = 'sw'; store.set('src', sSrc); return sNew(true);
-    case 'sSrcB': sSrc = 'voc'; store.set('src', sSrc); return sNew(true);
     case 'wBack': stopAll(); return wAlbum();
     case 'hushGo': return hushGo();
     case 'partyMore': return show(backTo, true);
@@ -2297,7 +2303,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopA
 $$('[data-k]').forEach(i => { i.src = asset('assets/kelly_' + i.dataset.k + '.webp'); });
 $$('[data-ks]').forEach(i => { i.style.cssText += ';' + ks(i.dataset.ks); });
 $$('[data-icon]').forEach(i => { i.innerHTML = ICON[i.dataset.icon] || ''; });
-$('#gameCards').innerHTML = GAMES.map((g, i) => `<button class="g card c${i + 1}" data-go="${g[0]}"><span class="no">${i + 1}</span>${pic(g[3])}<span class="n">${g[1]}</span><span class="d">${g[2]}</span></button>`).join('');
+$('#gameCards').innerHTML = GAMES.map((g, i) => `<button class="g card c${g[4] || i + 1}" data-go="${g[0]}"><span class="no">${i + 1}</span>${pic(g[3])}<span class="n">${g[1]}</span><span class="d">${g[2]}</span></button>`).join('');
 drawBoard(); drawMeter(); drawHome(); ffDraw(); ffRefresh(); ffFlush();
 loadSprite('core');
 setTimeout(() => PRAISE.concat(TRY).forEach(n => { const im = new Image(); im.src = asset('assets/kelly_' + n + '.webp'); }), 3000);
