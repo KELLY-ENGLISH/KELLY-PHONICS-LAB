@@ -373,6 +373,7 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 #match .grid .mc{height:100%;width:auto;aspect-ratio:1/1.16;min-height:0}
 .mc{aspect-ratio:1/1.16;perspective:900px}
 .mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+@supports not (aspect-ratio:1/1){.mc,#match .grid .mc{height:auto!important}.mc .in{height:0;padding-top:116%}}
 .mc.open .in{transform:rotateY(180deg)}
 /* 아이폰·아이패드 사파리는 앞면 안의 그림(켈리콩)을 뒤집어도 숨기지 않아서, 뒤집힌 카드에서는 앞면을 반쯤 돌았을 때 직접 감춰요. */
 .mc .fa{transition:visibility 0s .2s}.mc.open .fa{visibility:hidden}
@@ -613,6 +614,8 @@ section.scr.on{height:100%}
   .wc .pic{width:54%;height:auto}
   .games{grid-template-columns:repeat(3,minmax(0,1fr))}
   #parade .stage,#detective .stage,#wMeet{grid-template-columns:1fr}
+  /* 세로 화면(휴대폰·태블릿): 짝꿍 카드가 겹치지 않게 4칸 격자로 */
+  #match .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;align-content:center;justify-content:stretch;max-width:760px;width:100%;margin-inline:auto}#match .grid .mc{height:auto;width:100%}
   #words .album{grid-template-columns:repeat(3,minmax(0,1fr))}
   #meter{order:9;flex-basis:100%;display:none}
   .shelf{right:calc(var(--u)*1)}
@@ -624,6 +627,8 @@ section.scr.on{height:100%}
   .chips{grid-template-columns:repeat(7,minmax(0,1fr))}
   .board{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+/* 세로로 든 태블릿: 기본 크기 단위가 너무 작아지지 않게 */
+@media (min-width:561px) and (max-width:1100px) and (orientation:portrait){:root{--u:max(8.4px,min(1.7vw,1.2vh))}}
 /* 휴대폰·태블릿: 초등 1·2학년이 읽고 누르기 쉽게 작은 글씨와 버튼의 최소 크기를 올림 */
 @media (max-width:900px),(pointer:coarse){
   body{font-size:max(15px,calc(var(--u)*1.05))}
