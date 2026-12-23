@@ -135,6 +135,27 @@ section.scr.on{display:flex;flex-direction:column}
 .c4{--g:var(--yel);--g-l:var(--yel-l);--g-i:var(--yel-i)}
 .c5{--g:var(--violet);--g-l:var(--violet-l);--g-i:var(--violet-i)}
 .c6{--g:var(--coral);--g-l:var(--coral-l);--g-i:var(--coral-i)}
+/* 로그인 */
+#ffUser{background:#fff;color:var(--navy)}
+.lgcard{max-width:520px;text-align:center}
+.lgcard .stk{width:120px;height:120px;margin:-8px auto 0;display:block}
+.lgf{display:flex;align-items:center;gap:12px;margin:10px auto;max-width:360px;text-align:left}
+.lgf span{width:70px;font-weight:700;color:var(--ink2)}
+.lgf input,#tcPw,#tcFind,#tcBulk,#tcCls{flex:1;font-size:18px;padding:.55em .8em;border:2px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);min-width:0}
+.lgf input:focus,#tcPw:focus{outline:none;border-color:var(--blue)}
+.lgmsg{min-height:1.4em;color:var(--ink2);font-weight:600;margin:4px 0}
+.lgmsg.bad{color:var(--coral)}
+.tccard{max-width:880px;width:94vw}
+.tcwrap{max-height:52vh;overflow:auto;border:1.5px solid var(--line2);border-radius:14px;margin-top:8px}
+.tct{width:100%;border-collapse:collapse;font-size:15px}
+.tct th{position:sticky;top:0;background:var(--paper,#FFF8EA);text-align:left;padding:8px;font-size:13px;color:var(--ink2);z-index:1}
+.tct td{padding:6px 8px;border-top:1px solid var(--line2);vertical-align:middle}
+.tct td small{display:block;color:var(--ink3);font-size:12px}
+.tct .tcL{width:100%;min-width:120px;font-size:17px;padding:.35em .6em;border:2px solid var(--line2);border-radius:10px}
+.tct .tcS{font-size:14px;padding:.35em;border:2px solid var(--line2);border-radius:10px;max-width:170px}
+.tct tr.dirty td{background:#FFF6CC}
+.muted{color:var(--ink3)}
+#ffMe b{color:var(--navy)}
 /* 7 ROCKET LAUNCH (풍선 팡팡을 로켓 발사 스타일로) */
 .c7{--g:var(--violet);--g-l:var(--violet-l);--g-i:var(--violet-i)}
 #popCount:empty{display:none}
@@ -619,6 +640,7 @@ section.scr.on{height:100%}
 <header id="top">
   <button id="goHome" title="처음 화면 (H)"><i class="ks" data-ks="hello"></i><span><small>BOOK &amp; PLAY PHONICS</small>북앤플레이 <span class="en">Fun Friday</span></span></button>
   <div id="meter" title="별을 다 모으면 미션 성공!"><div id="bar"><div id="fill"></div></div><div id="cnt"><small>오늘의 별</small><span id="cntN">0</span> / <span id="cntG">20</span></div></div>
+  <button class="tb" id="ffUser" hidden title="로그인한 친구 (누르면 로그아웃)"></button>
   <button class="tb star" id="addStar" title="칭찬하고 별 하나 (S)">★ 별 주기</button>
   <button class="tb" id="openBoard" title="글자 소리를 바로 들어요 (B)">A–Z 소리판</button>
   <button class="tb opt2" id="openSet">수업 설정</button>
@@ -638,7 +660,9 @@ section.scr.on{height:100%}
       <div class="today">
         <div class="grp"><span class="lb">오늘의 글자</span><span class="grp" id="todayL"></span><button class="btn sm" id="chgL">바꾸기</button></div>
         <div class="grp"><span class="lb">오늘의 단어</span><span class="pill ses c6" id="todayS"></span><button class="btn sm" id="chgS">바꾸기</button></div>
+        <div class="grp"><span class="lb">내 아이디</span><span id="ffMe"></span><button class="btn sm pri" id="ffLoginBtn">아이디로 로그인</button></div>
       </div>
+      <p class="lgmsg" id="homeNote"></p>
     </div>
   </div>
   <div class="games" id="gameCards"></div>
@@ -870,6 +894,29 @@ section.scr.on{height:100%}
       <span class="end"><button class="btn pri" data-close>완료</button></span>
     </div>
     <p class="credit">그림 Microsoft Fluent Emoji (MIT) · 글꼴 Pretendard, Fredoka, Andika (OFL) · 목소리 Kokoro TTS (Apache 2.0) · 단어 2022 개정 영어과 교육과정 기본 어휘 중 초등 권장 낱말</p>
+  </div>
+</div>
+<div class="dlg" id="login" role="dialog" aria-modal="true" aria-labelledby="lgH">
+  <div class="card lgcard">
+    <img class="stk" data-k="hello" alt="">
+    <h3 id="lgH">내 아이디로 로그인</h3>
+    <p>파닉스 LAB에서 쓰는 아이디로 들어오면 <b>선생님이 정해 준 내 글자</b>로 게임해요.</p>
+    <label class="lgf"><span>아이디</span><input id="lgId" class="en" inputmode="text" autocomplete="username" placeholder="kelly1234" autocapitalize="off" spellcheck="false"></label>
+    <label class="lgf"><span>비밀번호</span><input id="lgPw" class="en" type="password" autocomplete="current-password" placeholder="••••"></label>
+    <p class="lgmsg" id="lgMsg"></p>
+    <div class="goalrow"><button class="btn sm" id="ffTeachBtn">선생님: 학생별 글자 정하기</button><span class="end"><button class="btn" data-close>닫기</button><button class="btn pri" id="lgGo">로그인</button></span></div>
+  </div>
+</div>
+<div class="dlg" id="ffTeach" role="dialog" aria-modal="true" aria-labelledby="tcH">
+  <div class="card tccard">
+    <h3 id="tcH">학생별 글자 정하기</h3>
+    <p>학생마다 펀 프라이데이에서 쓸 <b>글자</b>와 <b>단어 묶음</b>을 정해요. 구글 시트 학생 탭의 F·G칸에 저장되고, 학생이 로그인하면 학원·집 어디서든 그 글자로 시작해요.</p>
+    <div class="goalrow"><input id="tcPw" type="password" placeholder="선생님 비밀번호" autocomplete="off"><button class="btn sm pri" id="tcLoad">명단 불러오기</button><span class="lgmsg" id="tcMsg"></span></div>
+    <div id="tcTop" hidden>
+      <div class="goalrow"><select id="tcCls"></select><input id="tcFind" placeholder="이름 찾기"><span class="end"><input id="tcBulk" class="en" placeholder="체크한 학생에게: satpin" spellcheck="false"><button class="btn sm" id="tcBulkGo">한꺼번에 넣기</button></span></div>
+      <div class="tcwrap"><table class="tct"><thead><tr><th><input type="checkbox" id="tcAll"></th><th>이름</th><th>아이디</th><th>글자</th><th>단어 묶음</th></tr></thead><tbody id="tcBody"></tbody></table></div>
+    </div>
+    <div class="goalrow"><span class="muted">글자를 비워 두면 그 학생은 화면의 '오늘의 글자'로 해요.</span><span class="end"><button class="btn" data-close>닫기</button><button class="btn pri" id="tcSave" disabled>저장</button></span></div>
   </div>
 </div>
 <div id="load">소리를 준비하고 있어요…</div>
@@ -1225,7 +1272,7 @@ enter.parade = () => { pRender(); };
 let dAns = '', dWord = null, dSolved = false, dSound = false, dUpper = false;
 /* 한 판 = 10문제. 고른 글자로 시작하는 단어(글자 카드 단어 + 단어 카드 300에서 첫소리가 분명한 단어)를 겹치지 않게 뽑아요.
    덱을 다 쓰기 전에는 앞 판에 나온 단어가 다시 나오지 않아요. */
-const D_N = 10; let dDeck = [], dDeckKey = '', dRound = [], dQ = -1;
+const D_N = 10; let dMissN = 0, dT0 = 0, dDeck = [], dDeckKey = '', dRound = [], dQ = -1;
 function dFirst(w) {
   if (!/^[a-z]+$/.test(w)) return '';
   const c = w[0], n = w[1] || '';
@@ -1241,7 +1288,7 @@ function dPool() {
 }
 function dSpread(a) { const g = {}; shuffle(a).forEach(o => (g[o.c] = g[o.c] || []).push(o)); const ks = shuffle(Object.keys(g)), out = []; for (let i = 0; out.length < a.length; i++) ks.forEach(k => { if (g[k][i]) out.push(g[k][i]); }); return out; }
 function dStart() {
-  $('#detective').classList.remove('fin'); dQ = -1;
+  $('#detective').classList.remove('fin'); dQ = -1; dMissN = 0; dT0 = performance.now();
   if (dSound) {
     let ls = [...sel]; if (!ls.length) ls = [...'satpin'];
     let r = []; while (r.length < D_N) r = r.concat(shuffle(ls).map(c => ({ c, w: null })));
@@ -1254,7 +1301,7 @@ function dStart() {
   }
   dNew(true);
 }
-function dEnd() { $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); partyAfterRound(); }
+function dEnd() { ffRec('첫소리 탐정', dSound ? '소리만 듣고' : '그림 보고', { score: dRound.length, hits: dRound.length, miss: dMissN, seconds: Math.round((performance.now() - dT0) / 1000) }); $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); partyAfterRound(); }
 function dNew(play = true) {
   if ($('#detective').classList.contains('fin')) return;
   if (!dRound.length) return dStart();
@@ -1289,7 +1336,7 @@ function dPick(i) {
     $('#dPic').innerHTML = pic(w[1]); $('#dW').innerHTML = hi(w[0], c); $('#dK').textContent = KO[w[0]] || '';
     cheer(1); say([ph(c), 330, ph(c), 400, wd(w[0]), ...praise()]);
   } else {
-    b.classList.add('no'); sfx.boing(); $('#dK').textContent = `${c} 는 /${LET[c].ipa}/ 소리예요. 다시 들어 봐요!`;
+    b.classList.add('no'); dMissN++; sfx.boing(); $('#dK').textContent = `${c} 는 /${LET[c].ipa}/ 소리예요. 다시 들어 봐요!`;
     say([260, ph(c)]);
   }
 }
@@ -1309,12 +1356,12 @@ function bPool() {
 }
 /* 한 판 = 단어 10개(만들 수 있는 단어가 적으면 그 수만큼). 한 판 안에서는 같은 단어가 다시 나오지 않고,
    다음 판은 아직 안 나온 단어부터 나와요. */
-let bRoundN = 10;
+let bRoundN = 10, bT0 = 0;
 function bStart() {
-  $('#blend').classList.remove('fin'); bHist = []; bHi = -1;
+  bT0 = performance.now(); $('#blend').classList.remove('fin'); bHist = []; bHi = -1;
   bRoundN = Math.min(10, bPool().length); bNew();
 }
-function bEnd() { $('#blend').classList.add('fin'); $('#bEndT').textContent = `단어 ${bHist.length}개 끝! 소리 기차 성공!`; $('#bCount').textContent = `${bHist.length} / ${bRoundN} 끝`; cheer(2); partyAfterRound(); }
+function bEnd() { ffRec('소리 기차', '', { score: bHist.length, hits: bHist.length, miss: 0, seconds: Math.round((performance.now() - bT0) / 1000) }); $('#blend').classList.add('fin'); $('#bEndT').textContent = `단어 ${bHist.length}개 끝! 소리 기차 성공!`; $('#bCount').textContent = `${bHist.length} / ${bRoundN} 끝`; cheer(2); partyAfterRound(); }
 function bNew() {
   if ($('#blend').classList.contains('fin')) return;
   if (bHi < bHist.length - 1) { bHi++; bShow(); return; }
@@ -1376,7 +1423,7 @@ function mFlip(i) {
   if (mCards[a].c === mCards[z].c) {
     [a, z].forEach(x => { els[x].classList.remove('up'); els[x].classList.add('done'); }); mDone++;
     $('#mCount').textContent = `짝 ${mDone} / 4`; const L = LET[k.c];
-    if (mDone === 4) { addStar(2); react('100', true, 2200); confetti(140); say([ph(k.c), 330, wd(L.w), 300, ...(praiseOn && IDX.x_perfect ? ['x_perfect'] : [])]); }
+    if (mDone === 4) { ffRec('짝꿍 찾기', '', { score: 4, hits: 4, miss: 0, seconds: 0 }); addStar(2); react('100', true, 2200); confetti(140); say([ph(k.c), 330, wd(L.w), 300, ...(praiseOn && IDX.x_perfect ? ['x_perfect'] : [])]); }
     else { addStar(1); say([ph(k.c), 330, ph(k.c), 400, wd(L.w)]); }
   } else {
     mLock = true; say([ph(k.c)]);
@@ -1758,6 +1805,7 @@ function popEnd() {
   } else rec = '조금만 더 하면 목표에 닿아요. 다시 도전!';
   $('#popEndB').innerHTML = `<div class="stat">맞힘 <b>${popHits}</b> · 틀림 <b>${popMiss}</b> · 걸린 시간 <b>${tt}</b></div>` + rec;
   $('#popCount').textContent = `맞힌 로켓 ${popHits}대 · 끝`;
+  ffRec('로켓 발사', ({ ul: '대문자→소문자', lu: '소문자→대문자', sl: '소리→글자', wk: '단어→뜻', kw: '뜻→단어' }[popMode] || popMode) + ' · ' + ['느리게', '보통', '빠르게'][popSp] + (popGoal ? ` · 목표 ${popGoal}` : ''), { score: popScore, hits: popHits, miss: popMiss, seconds: secs });
   if (popHits) { addStar(won ? 3 : 1); react(won ? '100' : 'goodjob', false, 2200); confetti(won ? 160 : 60); }
   partyAfterRound();
 }
@@ -1813,6 +1861,114 @@ $('#popField').addEventListener('click', e => {
 });
 enter.pop = () => { popGrp = ''; popSetupShow(); };
 
+/* ---------- 아이디 로그인 (파닉스 LAB 계정 · 구글 시트) ----------
+   학생: 파닉스 LAB 아이디(kelly+번호)로 로그인하면 선생님이 정한 '그 친구의 글자·단어 묶음'으로 바뀌어요.
+   기록: 로켓 발사·첫소리 탐정·소리 기차·짝꿍 찾기를 끝내면 시트의 '펀프라이데이' 탭에 한 줄씩 쌓여요.
+   선생님: '학생별 글자 정하기'에서 학생마다 글자를 정하면 시트의 학생 탭 F·G칸에 저장돼요. */
+const FF_URL = 'https://script.google.com/macros/s/AKfycbzUf8u1SvbtOpkMUIhGXIQXQ6dSPEk1lshkZdmSE0wtc_hay4nRgcOE9j4niytSztmK/exec';
+let ffUser = store.get('ffUser', null); if (!ffUser || !ffUser.pin) ffUser = null;
+let ffTeach = { pw: '', S: [], dirty: {} };
+async function ffApi(body) { const r = await fetch(FF_URL, { method: 'POST', body: JSON.stringify(body) }); return r.json(); }
+function ffApply(res) {
+  let msg = '';
+  if (res.ff) { setSel(res.ff); msg = `오늘 글자: ${[...res.ff].join(' ')}`; }
+  if (res.ffSes) { ses = res.ffSes - 1; store.set('ses', ses); }
+  drawHome(); if (cur !== 'home' && enter[cur]) enter[cur]();
+  return msg;
+}
+function ffDraw() {
+  const u = ffUser;
+  $('#ffUser').hidden = !u; $('#ffUser').innerHTML = u ? `👤 ${esc(u.name)}` : '';
+  $('#ffMe').innerHTML = u ? `<b>${esc(u.name)}</b> 친구` : '<span class="muted">아직 안 했어요</span>';
+  $('#ffLoginBtn').textContent = u ? '로그아웃' : '아이디로 로그인';
+  $('#ffLoginBtn').classList.toggle('pri', !u);
+}
+function ffOpenLogin() { $('#lgId').value = ''; $('#lgPw').value = ''; $('#lgMsg').textContent = ''; openDlg('login'); setTimeout(() => $('#lgId').focus(), 60); }
+async function ffLogin() {
+  const id = $('#lgId').value.trim().toLowerCase().replace(/^kelly/, ''), pw = $('#lgPw').value.trim();
+  const m = $('#lgMsg'); m.className = 'lgmsg';
+  if (!/^\d{4}$/.test(id) || !pw) { m.textContent = '아이디(kelly + 숫자 4개)와 비밀번호를 넣어 주세요.'; return; }
+  m.textContent = '확인하는 중…';
+  try {
+    const res = await ffApi({ action: 'loginId', id, pw });
+    if (!res.ok) { m.className = 'lgmsg bad'; m.textContent = res.error === 'wrong pw' ? '비밀번호가 달라요. 다시 해 볼까요?' : '그런 아이디가 없어요. 다시 확인해 주세요.'; return; }
+    ffUser = { cls: res.cls, name: res.name, pin: id, pw }; store.set('ffUser', ffUser);
+    const msg = ffApply(res); closeDlg(); ffDraw();
+    react('hello', true, 2000); note('#homeNote', `${esc(res.name)} 친구 환영해요! ${msg || '선생님이 아직 글자를 정하지 않았어요. 지금 글자로 할게요.'}`);
+    ffFlush();
+  } catch (e) { m.className = 'lgmsg bad'; m.textContent = '인터넷 연결을 확인해 주세요.'; }
+}
+function ffLogout() { ffUser = null; store.set('ffUser', null); ffDraw(); note('#homeNote', '로그아웃했어요. 다음 친구가 로그인할 수 있어요.'); }
+async function ffRefresh() { /* 다시 열었을 때 선생님이 바꾼 글자를 조용히 받아요 */
+  if (!ffUser) return;
+  try { const res = await ffApi({ action: 'loginId', id: ffUser.pin, pw: ffUser.pw }); if (res.ok) { ffApply(res); ffDraw(); } else if (res.error) { ffLogout(); } } catch (e) {}
+}
+/* 기록 보내기 : 인터넷이 끊겨도 모아 두었다가 다음에 보내요 */
+function ffRec(game, mode, r) {
+  if (!ffUser) return;
+  const q = store.get('ffQueue', []) || [];
+  q.push(Object.assign({ cls: ffUser.cls, name: ffUser.name, pin: ffUser.pin, time: Date.now(), game, mode, letters: sel, ses: ses + 1 }, r));
+  store.set('ffQueue', q.slice(-200)); ffFlush();
+}
+let ffFlushing = false;
+async function ffFlush() {
+  const q = store.get('ffQueue', []) || []; if (!q.length || ffFlushing) return; ffFlushing = true;
+  try { const res = await ffApi({ action: 'ffRecords', items: q }); if (res.ok) store.set('ffQueue', (store.get('ffQueue', []) || []).slice(q.length)); } catch (e) {}
+  ffFlushing = false;
+}
+setInterval(ffFlush, 60000);
+/* 선생님 : 학생별 글자 정하기 */
+function ffOpenTeach() { closeDlg(); $('#tcMsg').textContent = ''; $('#tcBody').innerHTML = ''; $('#tcTop').hidden = !ffTeach.S.length; if (ffTeach.S.length) ffTeachDraw(); openDlg('ffTeach'); if (!ffTeach.S.length) setTimeout(() => $('#tcPw').focus(), 60); }
+async function ffTeachLoad() {
+  const pw = $('#tcPw').value.trim() || ffTeach.pw, m = $('#tcMsg'); if (!pw) { m.textContent = '선생님 비밀번호를 넣어 주세요.'; return; }
+  m.textContent = '학생 명단을 불러오는 중…';
+  try {
+    const res = await ffApi({ action: 'dashboard', pw });
+    if (!res.ok) { m.textContent = '선생님 비밀번호가 달라요.'; return; }
+    if (!res.students.length || !('ff' in res.students[0])) { m.textContent = '구글 시트의 Apps Script를 펀 프라이데이용 새 버전으로 바꿔야 해요. (안내서 참고)'; return; }
+    ffTeach = { pw, S: res.students.map(s => ({ cls: s.cls, name: s.name, pin: s.pin, classes: s.classes || [], ff: s.ff || '', ses: s.ffSes || 0 })), dirty: {} };
+    m.textContent = ''; $('#tcTop').hidden = false;
+    const cs = [...new Set(ffTeach.S.flatMap(s => s.classes.length ? s.classes : [s.cls]))];
+    $('#tcCls').innerHTML = `<option value="">전체 학생 (${ffTeach.S.length}명)</option>` + cs.map(c => `<option>${esc(c)}</option>`).join('');
+    ffTeachDraw();
+  } catch (e) { m.textContent = '인터넷 연결을 확인해 주세요.'; }
+}
+function ffTeachList() {
+  const c = $('#tcCls').value, q = $('#tcFind').value.trim();
+  return ffTeach.S.map((s, i) => ({ s, i })).filter(({ s }) => (!c || s.classes.includes(c) || s.cls === c) && (!q || s.name.includes(q) || s.pin.includes(q)));
+}
+function ffTeachDraw() {
+  const L = ffTeachList();
+  $('#tcBody').innerHTML = L.length ? L.map(({ s, i }) => `<tr data-i="${i}" class="${ffTeach.dirty[i] ? 'dirty' : ''}"><td><input type="checkbox" class="tcCk"></td><td><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></td><td class="en">kelly${esc(s.pin)}</td>
+    <td><input class="tcL en" value="${esc(s.ff)}" placeholder="예: satpin" maxlength="26" autocomplete="off" spellcheck="false"></td>
+    <td><select class="tcS"><option value="0">-</option>${D.SES.map((x, k) => `<option value="${k + 1}" ${s.ses === k + 1 ? 'selected' : ''}>${k + 1}회 ${esc(x[0])}</option>`).join('')}</select></td></tr>`).join('')
+    : `<tr><td colspan="5" class="muted">학생이 없어요.</td></tr>`;
+  $('#tcSave').disabled = !Object.keys(ffTeach.dirty).length;
+}
+function ffTeachEdit(tr) {
+  const i = +tr.dataset.i, s = ffTeach.S[i];
+  s.ff = [...new Set(tr.querySelector('.tcL').value.toLowerCase().replace(/[^a-z]/g, ''))].join(''); s.ses = +tr.querySelector('.tcS').value || 0;
+  ffTeach.dirty[i] = true; tr.classList.add('dirty'); $('#tcSave').disabled = false;
+}
+async function ffTeachSave() {
+  const ids = Object.keys(ffTeach.dirty).map(Number); if (!ids.length) return;
+  const m = $('#tcMsg'); m.textContent = '저장하는 중…';
+  try {
+    const res = await ffApi({ action: 'ffSetLetters', pw: ffTeach.pw, items: ids.map(i => ({ cls: ffTeach.S[i].cls, name: ffTeach.S[i].name, letters: ffTeach.S[i].ff, ses: ffTeach.S[i].ses })) });
+    if (!res.ok) { m.textContent = res.error === 'unknown action' ? '구글 시트의 Apps Script를 새 버전으로 바꿔야 해요.' : (res.error || '저장하지 못했어요.'); return; }
+    ffTeach.dirty = {}; m.textContent = `${res.saved}명 저장했어요! 학생이 다음에 로그인하면 바로 바뀌어요.`; ffTeachDraw();
+  } catch (e) { m.textContent = '인터넷 연결을 확인해 주세요.'; }
+}
+function ffTeachBulk() { /* 체크한 학생에게 같은 글자 넣기 */
+  const v = $('#tcBulk').value; if (!v.trim()) return;
+  $$('#tcBody tr').forEach(tr => { if (tr.querySelector('.tcCk')?.checked) { tr.querySelector('.tcL').value = v; ffTeachEdit(tr); } });
+}
+$('#ffTeach').addEventListener('input', e => { const tr = e.target.closest('#tcBody tr'); if (tr && (e.target.classList.contains('tcL'))) ffTeachEdit(tr); if (e.target.id === 'tcFind') ffTeachDraw(); });
+$('#ffTeach').addEventListener('change', e => { const tr = e.target.closest('#tcBody tr'); if (tr && e.target.classList.contains('tcS')) ffTeachEdit(tr); if (e.target.id === 'tcCls') ffTeachDraw(); if (e.target.id === 'tcAll') $$('#tcBody .tcCk').forEach(c => c.checked = e.target.checked); });
+$('#lgPw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ffLogin(); } });
+$('#lgId').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#lgPw').focus(); } });
+$('#tcPw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ffTeachLoad(); } });
+
 const ACT = {
   wPrev: () => wGo(wI - 1), wNext: () => wGo(wI + 1), wSay, wFirst, wSound, xGo, qShow, qRight, qLater,
   xNextPack: () => { xPack = (xPack + 1) % 4; xInit(); }, qHintGo: () => { qHint = true; qDraw(); }, qHear: () => { if (qC >= 0) say([wd(W()[qC][0])]); },
@@ -1850,6 +2006,13 @@ document.addEventListener('click', e => {
   switch (b.id) {
     case 'goHome': return show('home');
     case 'mBack': return goBack();
+    case 'ffLoginBtn': return ffUser ? ffLogout() : ffOpenLogin();
+    case 'ffUser': return ffLogout();
+    case 'lgGo': return ffLogin();
+    case 'ffTeachBtn': return ffOpenTeach();
+    case 'tcLoad': return ffTeachLoad();
+    case 'tcSave': return ffTeachSave();
+    case 'tcBulkGo': return ffTeachBulk();
     case 'addStar': return good();
     case 'openBoard': return openDlg('abc');
     case 'openSet': case 'chgL': case 'chgS': drawSet(); return openDlg('set');
@@ -1943,7 +2106,7 @@ $$('[data-k]').forEach(i => { i.src = asset('assets/kelly_' + i.dataset.k + '.we
 $$('[data-ks]').forEach(i => { i.style.cssText += ';' + ks(i.dataset.ks); });
 $$('[data-icon]').forEach(i => { i.innerHTML = ICON[i.dataset.icon] || ''; });
 $('#gameCards').innerHTML = GAMES.map((g, i) => `<button class="g card c${i + 1}" data-go="${g[0]}"><span class="no">${i + 1}</span>${pic(g[3])}<span class="n">${g[1]}</span><span class="d">${g[2]}</span></button>`).join('');
-drawBoard(); drawMeter(); drawHome();
+drawBoard(); drawMeter(); drawHome(); ffDraw(); ffRefresh(); ffFlush();
 loadSprite('core');
 setTimeout(() => PRAISE.concat(TRY).forEach(n => { const im = new Image(); im.src = asset('assets/kelly_' + n + '.webp'); }), 3000);
 window.KFUN = { show, say, IDX, sprites, state: () => ({ cur, sel, stars, goal, ses }) };
