@@ -157,6 +157,7 @@ section.scr.on{display:flex;flex-direction:column}
 .tct .tcL{width:100%;min-width:120px;font-size:17px;padding:.35em .6em;border:2px solid var(--line2);border-radius:10px}
 .tct .tcS{font-size:14px;padding:.35em;border:2px solid var(--line2);border-radius:10px;max-width:170px}
 .tct tr.dirty td{background:#FFF6CC}
+.tct .tcDel{font-size:13px;padding:.35em .8em;white-space:nowrap}.tct .tcDel.warn{background:var(--coral);color:#fff;border-color:var(--coral)}
 .muted{color:var(--ink3)}
 #ffMe b{color:var(--navy)}
 /* 7 ROCKET LAUNCH (풍선 팡팡을 로켓 발사 스타일로) */
@@ -921,7 +922,7 @@ section.scr.on{height:100%}
         <div class="goalrow"><input id="adCls" placeholder="반 (예: LEVEL P)"><input id="adName" placeholder="이름"><input id="adPin" class="en" placeholder="번호 4자리" inputmode="numeric" maxlength="4"><button class="btn sm" id="adRand">번호 자동</button>
           <select id="adClass"></select><input id="adL" class="en" placeholder="글자 (예: satpin)" spellcheck="false"><button class="btn sm pri" id="adGo">추가</button></div>
       </details>
-      <div class="tcwrap"><table class="tct"><thead><tr><th><input type="checkbox" id="tcAll"></th><th>이름</th><th>아이디</th><th>글자</th><th>단어 묶음</th></tr></thead><tbody id="tcBody"></tbody></table></div>
+      <div class="tcwrap"><table class="tct"><thead><tr><th><input type="checkbox" id="tcAll"></th><th>이름</th><th>아이디</th><th>글자</th><th>단어 묶음</th><th></th></tr></thead><tbody id="tcBody"></tbody></table></div>
     </div>
     <div class="goalrow"><span class="muted">글자를 비워 두면 그 학생은 화면의 '오늘의 글자'로 해요.</span><span class="end"><button class="btn" data-close>닫기</button><button class="btn pri" id="tcSave" disabled>저장</button></span></div>
   </div>
@@ -1965,8 +1966,9 @@ function ffTeachDraw() {
   const L = ffTeachList();
   $('#tcBody').innerHTML = L.length ? L.map(({ s, i }) => `<tr data-i="${i}" class="${ffTeach.dirty[i] ? 'dirty' : ''}"><td><input type="checkbox" class="tcCk"></td><td><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></td><td class="en">kelly${esc(s.pin)}</td>
     <td><input class="tcL en" value="${esc(s.ff)}" placeholder="예: satpin" maxlength="26" autocomplete="off" spellcheck="false"></td>
-    <td><select class="tcS"><option value="0">-</option>${D.SES.map((x, k) => `<option value="${k + 1}" ${s.ses === k + 1 ? 'selected' : ''}>${k + 1}회 ${esc(x[0])}</option>`).join('')}</select></td></tr>`).join('')
-    : `<tr><td colspan="5" class="muted">학생이 없어요.</td></tr>`;
+    <td><select class="tcS"><option value="0">-</option>${D.SES.map((x, k) => `<option value="${k + 1}" ${s.ses === k + 1 ? 'selected' : ''}>${k + 1}회 ${esc(x[0])}</option>`).join('')}</select></td>
+    <td><button class="btn sm tcDel" title="학생 삭제">삭제</button></td></tr>`).join('')
+    : `<tr><td colspan="6" class="muted">학생이 없어요.</td></tr>`;
   $('#tcSave').disabled = !Object.keys(ffTeach.dirty).length;
 }
 function ffTeachEdit(tr) {
@@ -1987,6 +1989,18 @@ function ffTeachBulk() { /* 체크한 학생에게 같은 글자 넣기 */
   const v = $('#tcBulk').value; if (!v.trim()) return;
   $$('#tcBody tr').forEach(tr => { if (tr.querySelector('.tcCk')?.checked) { tr.querySelector('.tcL').value = v; ffTeachEdit(tr); } });
 }
+/* 학생 삭제 : 한 번 누르면 '정말 삭제' 로 바뀌고, 한 번 더 눌러야 지워져요 (파닉스 LAB 명단에서도 같이 지워져요) */
+$('#ffTeach').addEventListener('click', async e => {
+  const b = e.target.closest('.tcDel'); if (!b) return;
+  const tr = b.closest('tr'), i = +tr.dataset.i, s = ffTeach.S[i], m = $('#tcMsg');
+  if (!b.dataset.arm) { $$('#tcBody .tcDel[data-arm]').forEach(x => { x.dataset.arm = ''; x.textContent = '삭제'; x.classList.remove('warn'); }); b.dataset.arm = '1'; b.textContent = '정말 삭제'; b.classList.add('warn'); m.textContent = `${s.name}(kelly${s.pin})를 지우면 파닉스 LAB에서도 로그인할 수 없어요. 지난 학습 기록은 시트에 남아요. 한 번 더 누르면 지워져요.`; return; }
+  b.disabled = true; m.textContent = '지우는 중…';
+  try {
+    const res = await ffApi({ action: 'deleteStudent', pw: ffTeach.pw, cls: s.cls, name: s.name });
+    if (!res.ok) { m.textContent = res.error || '지우지 못했어요.'; b.disabled = false; return; }
+    const keep = Object.keys(ffTeach.dirty).length; await ffTeachLoad(); m.textContent = `${s.name} 학생을 지웠어요.` + (keep ? ' (저장 안 한 글자 변경은 다시 넣어 주세요)' : '');
+  } catch (err) { m.textContent = '인터넷 연결을 확인해 주세요.'; b.disabled = false; }
+});
 $('#ffTeach').addEventListener('input', e => { const tr = e.target.closest('#tcBody tr'); if (tr && (e.target.classList.contains('tcL'))) ffTeachEdit(tr); if (e.target.id === 'tcFind') ffTeachDraw(); });
 $('#ffTeach').addEventListener('change', e => { const tr = e.target.closest('#tcBody tr'); if (tr && e.target.classList.contains('tcS')) ffTeachEdit(tr); if (e.target.id === 'tcCls') ffTeachDraw(); if (e.target.id === 'tcAll') $$('#tcBody .tcCk').forEach(c => c.checked = e.target.checked); });
 $('#lgPw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ffLogin(); } });
