@@ -624,6 +624,56 @@ section.scr.on{height:100%}
   .chips{grid-template-columns:repeat(7,minmax(0,1fr))}
   .board{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+/* 휴대폰·태블릿: 초등 1·2학년이 읽고 누르기 쉽게 작은 글씨와 버튼의 최소 크기를 올림 */
+@media (max-width:900px),(pointer:coarse){
+  body{font-size:max(15px,calc(var(--u)*1.05))}
+  .btn{font-size:max(16px,calc(var(--u)*1.2))}
+  .btn.sm{font-size:max(14px,calc(var(--u)*.95));min-height:40px;padding:.45em .9em}
+  .pill{font-size:max(14px,calc(var(--u)*.86));padding:.35em .8em}
+  #top .tb{font-size:max(13.5px,calc(var(--u)*.92));min-height:36px}
+  .head p{font-size:max(15px,calc(var(--u)*1.15))}
+  .head h2{font-size:max(24px,calc(var(--u)*2.6))}
+  .note{font-size:max(13px,calc(var(--u)*.85));line-height:1.45}
+  .keys{display:none}
+  .lead{font-size:max(16px,calc(var(--u)*1.3))}
+  .today .lb{font-size:max(14px,calc(var(--u)*1))}
+  .today .ses{font-size:max(14px,calc(var(--u)*1.05))}
+  .today .tile{font-size:max(22px,calc(var(--u)*1.75))}
+  .g .n{font-size:max(18px,calc(var(--u)*1.55))}
+  .g .d{font-size:max(13.5px,calc(var(--u)*.92))}
+  .g .no{font-size:max(14px,calc(var(--u)*1.3))}
+  .tip{font-size:max(15px,calc(var(--u)*1.25))}
+  .strip button{font-size:max(20px,calc(var(--u)*1.4));min-width:40px;min-height:40px}
+  .opt .n,.bub .n,.mc .n{font-size:max(14px,calc(var(--u)*1.4));width:max(26px,calc(var(--u)*2.4));height:max(26px,calc(var(--u)*2.4))}
+  #bCount,#dCount{font-size:max(14.5px,calc(var(--u)*1.3))}
+  .dend p,#party p,#byeS p{font-size:max(17px,calc(var(--u)*1.5))}
+  .bnone{font-size:max(16px,calc(var(--u)*1.4))}
+  .shelf button{font-size:max(14px,calc(var(--u)*1))}
+  #pop .seg button{font-size:max(14px,calc(var(--u)*.9))}
+  .ptarget .lb{font-size:max(14px,calc(var(--u)*.95))}
+  .pscore .sc small{font-size:max(12.5px,calc(var(--u)*.8))}
+  .psetup .grp>b{font-size:max(15px,calc(var(--u)*1.05))}
+  .psetup .opts2 button{font-size:max(15px,calc(var(--u)*1.1));min-height:44px}
+  .pbig small{font-size:max(13.5px,calc(var(--u)*1.05))}
+  .pend .stat,.pend .best,.pend .newb{font-size:max(16px,calc(var(--u)*1.2))}
+  #popGo{font-size:max(19px,calc(var(--u)*1.4))}
+  .alb .t{font-size:max(16px,calc(var(--u)*1.45))}
+  .alb .no,.alb .pg{font-size:max(12.5px,calc(var(--u)*.85))}
+  .tabs .t{font-size:max(15px,calc(var(--u)*1.1));min-height:44px}
+  .tabs .sum{font-size:max(14px,calc(var(--u)*1.05))}
+  .wc .w{font-size:max(17px,calc(var(--u)*1.35))}
+  .wc .n{font-size:max(12.5px,calc(var(--u)*1.05))}
+  .focus .rep{font-size:max(14px,calc(var(--u)*1))}
+  .focus .stamp{font-size:max(14px,calc(var(--u)*1.1))}
+  .mcard .k{font-size:max(15px,calc(var(--u)*1.2))}
+  .qz .ask2{font-size:max(17px,calc(var(--u)*1.5))}
+  .qz .prog{font-size:max(15px,calc(var(--u)*1.2))}
+  .done-box p{font-size:max(16px,calc(var(--u)*1.3))}
+  .dlg h4{font-size:max(18px,calc(var(--u)*1.2))}
+  .dlg p{font-size:max(15px,calc(var(--u)*1))}
+  .sespick button{font-size:max(14px,calc(var(--u)*.92))}
+  .board button small{font-size:max(11px,calc(var(--u)*.72))}
+}
 /* 휴대폰·태블릿: 아래 버튼을 크게, '처음으로' 버튼에 가리지 않게 */
 @media (max-width:900px),(pointer:coarse){
   .ctrl{gap:10px}
@@ -639,6 +689,18 @@ section.scr.on{height:100%}
   #pop .ctrl{display:flex}#pop .ctrl .btn{width:auto;flex:1 1 0}
   .q .w{font-size:calc(var(--u)*7)}
   .q .k{font-size:max(17px,calc(var(--u)*2.4))}
+  .head .right{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
+  #wCtrl .btn.pri:last-child{grid-column:1/-1}
+  .psetup,.pend{position:relative;inset:auto;min-height:100%;padding:14px 12px 18px}
+  .psetup{justify-content:flex-start}
+  .psetup .pback{position:static;align-self:flex-start}
+  .psetup .pstep2{gap:14px;width:100%}
+  .psetup .opts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .psetup .opts2 button{min-width:0}
+  .psetup .grp{width:100%}
+  #pop .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:18px;gap:4px;padding:4px}
+  #pop .seg button{min-height:46px;border-radius:14px;padding:.3em .4em;line-height:1.25}
+  .pbig{gap:14px}.pbig button{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:560px){
