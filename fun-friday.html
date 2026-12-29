@@ -668,6 +668,7 @@ section.scr.on{height:100%}
 
 /* fixes after first assembly */
 [hidden]{display:none!important}
+#blend .ctrl{justify-content:center}#blend .ctrl .bbig{font-size:max(18px,calc(var(--u)*1.5));padding:.7em 1.6em;min-width:min(46%,320px)}#blend .ctrl .sp{display:none}
 .pic .ks{width:100%}
 #sight .field{margin-top:calc(var(--u)*1.2)}
 .car.v,.opt.v,.mc .ba.v,.bub.v{color:var(--coral)}
@@ -913,12 +914,12 @@ section.scr.on{height:100%}
       <div class="row"><button class="btn" id="bBack">← 마지막 단어 다시 보기</button><button class="btn" id="bAgain">새 단어로 한 판 더</button><button class="btn pri" id="bToMatch">다음: 짝꿍 찾기 →</button></div></div>
   </div>
   <div class="ctrl">
-    <button class="btn game" id="bStep">하나씩 듣기 <kbd>Space</kbd></button>
-    <button class="btn" id="bSeq">이어서 듣기</button>
-    <button class="btn acc" id="bMerge">합치기! <kbd>Enter</kbd></button>
+    <button class="btn game bbig" id="bStep">하나씩 듣기 <kbd>Space</kbd></button>
+    <button class="btn" id="bSeq" hidden>이어서 듣기</button>
+    <button class="btn acc" id="bMerge" hidden>합치기! <kbd>Enter</kbd></button>
     <span class="sp"></span>
-    <button class="btn" id="bPrev">← 이전 단어</button>
-    <button class="btn pri wide" id="bNext">다음 단어 →</button>
+    <button class="btn" id="bPrev" hidden>← 이전 단어</button>
+    <button class="btn pri" id="bNext">다음 단어 →</button>
   </div>
   <p class="note" id="bNote">기차 칸을 누르면 그 칸의 소리만 들려요.</p>
 </section>
@@ -1665,27 +1666,33 @@ function bShow() {
   const t = $('#bTrain'); t.className = 'train';
   t.innerHTML = `<div class="eng"><div class="win"><img class="stk" src="${asset('assets/kelly_fighting.webp')}" alt=""></div></div>` + bU().map((ch, i) => `<button class="car ${vcl(ch)}" data-i="${i}" aria-label="${ch}">${ch}<span class="dot"></span></button>`).join('');
   $('#bReveal').innerHTML = ''; const bLeft = bRoundN - bN; $('#bCount').textContent = `${bN} / ${bRoundN} · ` + (bLeft > 0 ? `남은 단어 ${bLeft}개` : '마지막 단어!'); $('#bNext').textContent = bLeft > 0 || bHi < bHist.length - 1 ? '다음 단어 →' : '끝내기 ★'; $('#bPrev').disabled = bHi <= 0;
-  $('#bStep').firstChild.textContent = '하나씩 듣기 '; note('#bNote', '기차 칸을 누르면 그 칸의 소리만 들려요.');
+  bLabel(); note('#bNote', '큰 버튼을 누를 때마다 기차 칸 소리가 하나씩 나와요. 다 들으면 합쳐서 읽어요!');
 }
 const bLight = i => $$('#bTrain .car').forEach((c, k) => c.classList.toggle('lit', k === i));
 function bCar(i) { if (bDone) return; bLight(i); say([ph(bU()[i][0]), 500, () => bLight(-1)]); }
+/* 버튼 하나로: 누를 때마다 기차 칸 소리를 하나씩 → 다 들으면 합친 단어 소리 → 다시 누르면 단어 다시 듣기 */
+function bLabel() {
+  const n = bWord ? bU().length : 0, t = bDone ? '단어 다시 듣기 ' : bI >= n ? '합쳐서 읽기! ' : bI === 0 ? '첫 소리 듣기 ' : `다음 소리 (${bI + 1}/${n}) `;
+  $('#bStep').firstChild.textContent = t;
+}
 function bStep() {
   if (bDone) { say([wd(bWord[0])]); return; }
   const n = bU().length;
   if (bI >= n) { bMerge(); return; }
   const i = bI++; bLight(i); say([ph(bU()[i][0]), 450, () => bLight(-1)]); /* 소리가 끝나면 칸 불을 꺼요(노란 칸이 남지 않게) */
-  if (bI >= n) { $('#bStep').firstChild.textContent = '이제 합치기 '; note('#bNote', '소리를 점점 빠르게 이어 말해 볼까요? 한 번 더 누르면 합쳐져요.'); }
+  bLabel();
+  if (bI >= n) note('#bNote', '소리를 점점 빠르게 이어 말해 볼까요? 한 번 더 누르면 합쳐져요.');
 }
 function bSeq() {
   if (bDone) { say([wd(bWord[0])]); return; }
   const it = []; bU().forEach((ch, i) => it.push(() => bLight(i), ph(ch[0]), 520));
-  it.push(() => bLight(-1)); say(it); bI = bU().length; $('#bStep').firstChild.textContent = '이제 합치기 ';
+  it.push(() => bLight(-1)); say(it); bI = bU().length; bLabel();
 }
 function bMerge() {
   if (bDone) { say([wd(bWord[0])]); return; }
   bDone = true; bLight(-1); const t = $('#bTrain'); t.classList.add('merged'); if (!calm) t.classList.add('go');
   $('#bReveal').innerHTML = `${pic(bWord[1])}<span class="w">${esc(bWord[0])}</span><span class="k">${esc(bWord[2])}</span>`;
-  $('#bStep').firstChild.textContent = '단어 다시 듣기 '; note('#bNote', '다 같이 읽어요! 잘 읽었으면 <b>S</b> 키로 별을 주세요.');
+  bLabel(); note('#bNote', '다 같이 읽어요! 잘 읽었으면 <b>다음 단어</b>로 가요.');
   say([250, wd(bWord[0])]); /* 합치기는 단어만 또렷하게 (빠른 음가를 겹쳐 내면 '으이'처럼 뭉개져 들려요) */
 }
 enter.blend = () => { bQ = []; bN = 0; bStart(); };
