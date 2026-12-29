@@ -534,8 +534,13 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 .wopt .grpb button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .wopt .grpb button.hard[aria-pressed="true"]{background:var(--coral)}
 .wopt .grpb button:disabled{opacity:.4;cursor:default}
-.wc .hd{position:absolute;right:-7px;top:-8px;width:max(20px,calc(var(--u)*1.6));height:max(20px,calc(var(--u)*1.6));font:800 max(12px,calc(var(--u)*.95)) var(--kr,inherit);color:#fff;background:var(--coral);border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
-.focus .hbtn[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.wc .hd{position:absolute;right:-8px;top:-9px;width:max(24px,calc(var(--u)*1.9));height:max(24px,calc(var(--u)*1.9));font:800 max(13px,calc(var(--u)*1.05)) var(--kr,inherit);color:#fff;background:#fff;border:2px solid var(--coral);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.focus .rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:calc(var(--u)*.6);background:#fff;border:2px dashed var(--line2);border-radius:18px;padding:6px 8px 6px 12px}
+.focus .rate span{font-weight:800;font-size:max(14px,calc(var(--u)*1));color:var(--ink2)}
+.focus .rate button{border:2.5px solid var(--line2);background:#fff;border-radius:999px;padding:.4em 1em;font-weight:800;font-size:max(15px,calc(var(--u)*1.1));color:var(--ink2);cursor:pointer;min-height:42px}
+.focus .rate .easy[aria-pressed="true"]{background:var(--green-l);border-color:var(--green);color:var(--green-i)}
+.focus .rate .hard[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 3px 0 var(--coral-i)}
+.wc.hardc{border:2.5px solid var(--coral);background:var(--coral-l)}
 .focus .said{font-weight:800;color:var(--green-i);font-size:max(14px,calc(var(--u)*1.1))}
 #wMiss{grid-template-rows:auto 1fr auto;gap:calc(var(--u)*.8)}
 .packs{display:flex;gap:calc(var(--u)*.5);justify-content:center;align-items:center;flex-wrap:wrap}
@@ -787,7 +792,8 @@ section.scr.on{height:100%}
   .q .w{font-size:calc(var(--u)*7)}
   .q .k{font-size:max(17px,calc(var(--u)*2.4))}
   #wMeet .focus{flex-direction:column;gap:6px;padding:16px 12px}#wMeet .focus::before{inset:0 0 auto 0;width:auto;height:46%;border-radius:0 0 50% 50%/0 0 18% 18%}
-  #wMeet .focus .ft{align-items:center;text-align:center}#wMeet .focus .acts{justify-content:center}#wMeet .focus .pic{width:calc(var(--u)*13)}
+  #wMeet .focus .ft{align-items:center;text-align:center}
+  #wMeet .focus .rate{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:8px}#wMeet .focus .rate span{grid-column:1/-1;text-align:center}#wMeet .focus .acts{justify-content:center}#wMeet .focus .pic{width:calc(var(--u)*13)}
   .head .right{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
   #wCtrl .btn.pri:last-child{grid-column:1/-1}
   .psetup,.pend{position:relative;inset:auto;min-height:100%;padding:14px 12px 18px}
@@ -1822,6 +1828,13 @@ let hardW = store.get('hard', {}); if (!hardW || typeof hardW !== 'object') hard
 const hardSet = (s = ses) => new Set((hardW[s] || []).filter(i => i < wN));
 const WB = () => [...Array(wN).keys()]; /* 이번 묶음에서 공부할 단어 (앞에서부터 10개 또는 20개) */
 const WA = () => { if (wHardOnly) { const h = [...hardSet()].sort((a, b) => a - b); if (h.length) return h; } return WB(); }; /* 지금 연습하는 단어 */
+/* 만나기: '알아요 / 어려워요'로 고르면 어려운 단어 목록에 넣고 빼요 */
+function wRate(hard) {
+  const on = hardSet().has(wI); if (on !== hard) hardToggle(wI);
+  $$('#wFocus .rate button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('hard') === hard));
+  wGrid(); if (hard) { sfx.flip(); note('#wNote', `<b class="en">${esc(W()[wI][0])}</b>를 <b>어려운 단어</b>에 넣었어요. 위의 <b>어려운 단어만</b>을 누르면 이 단어들만 다시 연습해요!`); } else sfx.ding();
+  if (!WA().includes(wI)) wGo(WA()[0], false);
+}
 function hardToggle(i) { const h = new Set(hardW[ses] || []); h.has(i) ? h.delete(i) : h.add(i); hardW[ses] = [...h].sort((a, b) => a - b); store.set('hard', hardW); if (wHardOnly && !hardSet().size) wHardOnly = false; wOptDraw(); }
 function wOptDraw() {
   const n = hardSet().size;
@@ -1858,14 +1871,14 @@ function wCtrl(list) { $('#wCtrl').innerHTML = list.map(b => `<button class="btn
 function wGrid() {
   const g = gotSet(ses);
   const h = hardSet();
-  $('#wGrid').innerHTML = WA().map(i => { const w = W()[i]; return `<button class="wc${g.has(i) ? ' got' : ''}${i === wI ? ' sel' : ''}" data-i="${i}"><span class="n">${i + 1}</span>${pic(w[2], sesKey())}<span class="w">${esc(w[0])}</span>${h.has(i) ? '<span class="hd" title="어려운 단어">!</span>' : ''}</button>`; }).join('');
+  $('#wGrid').innerHTML = WA().map(i => { const w = W()[i]; return `<button class="wc${g.has(i) ? ' got' : ''}${h.has(i) ? ' hardc' : ''}${i === wI ? ' sel' : ''}" data-i="${i}"><span class="n">${i + 1}</span>${pic(w[2], sesKey())}<span class="w">${esc(w[0])}</span>${h.has(i) ? '<span class="hd" title="어려운 단어">🤔</span>' : ''}</button>`; }).join('');
   $('#wGot').textContent = WB().filter(i => g.has(i)).length;
 }
 function wFocus(play) {
   const w = W()[wI], got = gotSet(ses).has(wI); wRep = got ? 3 : 0;
   const acts = (w[3] ? `<button class="btn sm" data-act="wFirst">첫소리 /${LET[w[0][0].toLowerCase()].ipa}/</button>` : '') + (w[4] ? '<button class="btn sm" data-act="wSound">소리로 읽기</button>' : '');
   const A = WA(), hard = hardSet().has(wI);
-  $('#wFocus').innerHTML = `<span class="num">${A.indexOf(wI) + 1} / ${A.length}</span>${got ? '<span class="stamp">내 카드!</span>' : ''}${pic(w[2], sesKey())}<div class="ft"><div class="w${w[0].length > 8 ? ' long' : ''}" id="wWord">${w[3] ? hi(w[0]) : esc(w[0])}</div><div class="k">${esc(w[1])}</div><div class="said" id="wSaid"></div><div class="acts">${acts}<button class="btn sm hbtn" data-act="wHard" aria-pressed="${hard}">${hard ? '어려운 단어 ✓' : '어려워요! 표시하기'}</button></div></div>`;
+  $('#wFocus').innerHTML = `<span class="num">${A.indexOf(wI) + 1} / ${A.length}</span>${got ? '<span class="stamp">내 카드!</span>' : ''}${pic(w[2], sesKey())}<div class="ft"><div class="w${w[0].length > 8 ? ' long' : ''}" id="wWord">${w[3] ? hi(w[0]) : esc(w[0])}</div><div class="k">${esc(w[1])}</div><div class="said" id="wSaid"></div><div class="acts">${acts}</div><div class="rate"><span>이 단어 어때요?</span><button data-act="wEasy" class="easy" aria-pressed="${!hard}">😊 알아요</button><button data-act="wHard" class="hard" aria-pressed="${hard}">🤔 어려워요</button></div></div>`;
   wRep = 0; wSayBtn(); $$('#wGrid .wc').forEach(b => b.classList.toggle('sel', +b.dataset.i === wI));
   if (play) say([wd(w[0])]);
 }
@@ -2407,7 +2420,7 @@ $('#lgId').addEventListener('keydown', e => { if (e.key === 'Enter') { e.prevent
 $('#tcPw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ffTeachLoad(); } });
 
 const ACT = {
-  wPrev: () => wStep(-1), wNext: () => wStep(1), wHard: () => { hardToggle(wI); wGrid(); const hb = $('#wFocus .hbtn'), on = hardSet().has(wI); if (hb) { hb.setAttribute('aria-pressed', on); hb.textContent = on ? '어려운 단어 ✓' : '어려워요! 표시하기'; } if (!WA().includes(wI)) wGo(WA()[0]); }, wSay, wFirst, wSound, xGo, qShow, qRight, qLater,
+  wPrev: () => wStep(-1), wNext: () => wStep(1), wHard: () => wRate(true), wEasy: () => wRate(false), wSay, wFirst, wSound, xGo, qShow, qRight, qLater,
   xNextPack: () => { xPack = (xPack + 1) % Math.max(1, xPacks().length); xInit(); }, qHintGo: () => { qHint = true; qDraw(); }, qHear: () => { if (qC >= 0) say([wd(W()[qC][0])]); },
   qAgain: qInit, wAlbumGo: wAlbum
 };
