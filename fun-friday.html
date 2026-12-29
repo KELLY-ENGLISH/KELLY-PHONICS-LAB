@@ -136,6 +136,24 @@ section.scr.on{display:flex;flex-direction:column}
 .today .chg{margin-top:auto;border:0;border-radius:999px;background:var(--navy);color:#fff;font:800 max(16px,calc(var(--u)*1.15)) var(--kr,inherit);padding:.6em 1.2em;min-height:46px;cursor:pointer;box-shadow:0 3px 0 var(--navy-d)}
 .today .chg:hover{background:var(--navy-d)}.today .chg:focus-visible{outline:3px solid var(--yel-d);outline-offset:2px}
 .today .tme{grid-column:1/-1}
+.today .tstudy{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*1);flex-wrap:wrap}
+.today .study{border:3px solid var(--navy);border-radius:20px;background:var(--yel);color:var(--ink);box-shadow:0 5px 0 var(--navy);padding:.55em 1.4em .6em;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:54px}
+.today .study b{font:800 max(19px,calc(var(--u)*1.5)) var(--kr,inherit)}
+.today .study small{font-weight:700;font-size:max(13px,calc(var(--u)*.85));color:var(--ink2)}
+.today .study:active{transform:translateY(3px);box-shadow:0 2px 0 var(--navy)}
+.today .study.on{background:var(--green-l);border-color:var(--green-i);box-shadow:0 5px 0 var(--green-i)}
+.today .stxt{font-weight:800;font-size:max(15px,calc(var(--u)*1.1));color:var(--green-i)}
+#top .tb.stime{background:var(--green);border-color:var(--green);color:#fff;font-variant-numeric:tabular-nums}
+#top .tb.stime.over{background:var(--coral);border-color:var(--coral)}
+.secard{text-align:center;max-width:640px}
+.secard .stk{width:150px;height:150px;margin:0 auto 6px;display:block}
+.secard h3{font-size:max(24px,calc(var(--u)*2.2))}
+.secard .semsg{font-size:max(20px,calc(var(--u)*1.7));font-weight:800;line-height:1.45;color:var(--ink);margin:.4em 0}
+.secard .semsg b{background:none;color:var(--coral)}
+.secard .small{font-size:max(14px,calc(var(--u)*1));color:var(--ink2);line-height:1.5}
+.secard .seL{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:.5em 0}
+.secard .seL span{font:600 max(26px,calc(var(--u)*2.4)) var(--en);min-width:1.9em;padding:.05em .35em;border:2.5px solid var(--navy);border-radius:14px;background:var(--yel-l)}
+.secard .goalrow{justify-content:center}
 @media (max-width:560px){.today{grid-template-columns:1fr}}
 .games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--u)*1.1);flex:1;align-content:center}
 .g{--g:var(--pink);--g-l:var(--pink-l);--g-i:var(--pink-i);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*.35);padding:calc(var(--u)*1.1) calc(var(--u)*.8) calc(var(--u)*1);transition:transform .18s ease,box-shadow .18s ease;overflow:hidden}
@@ -787,6 +805,7 @@ section.scr.on{height:100%}
 <header id="top">
   <button id="goHome" title="처음 화면 (H)"><i class="ks" data-ks="hello"></i><span><small>BOOK &amp; PLAY PHONICS</small>북앤플레이 <span class="en">Fun Friday</span></span></button>
   <div id="meter" title="별을 다 모으면 미션 성공!"><div id="bar"><div id="fill"></div></div><div id="cnt"><small>오늘의 별</small><span id="cntN">0</span> / <span id="cntG">20</span></div></div>
+  <button class="tb stime" id="studyBadge" hidden title="공부 시간 (누르면 처음 화면)"></button>
   <button class="tb" id="ffUser" hidden title="로그인한 친구 (누르면 로그아웃)"></button>
   <button class="tb star" id="addStar" title="칭찬하고 별 하나 (S)">★ 별 주기</button>
   <button class="tb" id="openBoard" title="글자 소리를 바로 들어요 (B)">A–Z 소리판</button>
@@ -808,6 +827,7 @@ section.scr.on{height:100%}
         <p class="thint">오늘 배운 <b>글자</b>와 <b>단어</b>를 먼저 골라요. 집에서 숙제할 때도 여기서 바꿔요!</p>
         <div class="tbox tl"><span class="lb"><i>1</i>오늘의 글자</span><span class="grp" id="todayL"></span><button class="chg" id="chgL">글자 바꾸기 ›</button></div>
         <div class="tbox ts"><span class="lb"><i>2</i>오늘의 단어</span><span class="tses" id="todayS"></span><button class="chg" id="chgS">단어 바꾸기 ›</button></div>
+        <div class="tstudy"><button class="study" id="studyGo"><b>공부 시작 ▶</b><small>30분 동안 게임으로 공부해요</small></button><span class="stxt" id="studyTxt"></span></div>
         <div class="grp tme"><span class="lb">내 아이디</span><span id="ffMe"></span><button class="btn sm pri" id="ffLoginBtn">아이디로 로그인</button></div>
       </div>
       <p class="lgmsg" id="homeNote"></p>
@@ -1045,6 +1065,16 @@ section.scr.on{height:100%}
       <span class="end"><button class="btn pri" data-close>완료</button></span>
     </div>
     <p class="credit">그림 Microsoft Fluent Emoji (MIT) · 글꼴 Pretendard, Fredoka, Andika (OFL) · 목소리 Kokoro TTS (Apache 2.0) · 단어 2022 개정 영어과 교육과정 기본 어휘 중 초등 권장 낱말</p>
+  </div>
+</div>
+<div class="dlg" id="studyEnd" role="dialog" aria-modal="true" aria-labelledby="seH">
+  <div class="card secard">
+    <img class="stk" data-k="best" alt="">
+    <h3 id="seH">30분 동안 정말 잘했어요!</h3>
+    <p class="semsg">이제부턴 <b>알파벳 북</b>으로<br><b>오늘의 알파벳</b>을 공부해 봐요!</p>
+    <div class="seL" id="seL"></div>
+    <p class="small">켈리콩 알파벳 연습북에서 오늘 글자 쪽을 펴고, 색칠하고 따라 써요.<br>다 하면 진도표에 ✓ 하는 것도 잊지 마요!</p>
+    <div class="goalrow"><button class="btn" id="studyMore">5분만 더 할래요</button><span class="end"><button class="btn pri" data-close>알파벳 북 펴기!</button></span></div>
   </div>
 </div>
 <div class="dlg" id="login" role="dialog" aria-modal="true" aria-labelledby="lgH">
@@ -1918,6 +1948,27 @@ function qRight() { if (qC < 0 || !qOpen) return; qOK++; sfx.ding(); if (qOK % 5
 function qLater() { if (qC < 0) return; qQ.push(qC); qNext(); }
 enter.words = () => { if (wInSes) wTab(wTabOn); else wAlbum(); };
 
+/* ---------- 공부 시간: '공부 시작'을 누르고 30분이 지나면 알파벳 북으로 넘어가자는 알림 ---------- */
+const STUDY_MIN = 30;
+let studyT0 = +store.get('studyT0', 0) || 0, studyEndAt = +store.get('studyEnd', 0) || 0, studyShown = !!store.get('studyShown', 0);
+const mmss = ms => { const t = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+function studyDraw() {
+  const on = studyT0 > 0, left = studyEndAt - Date.now(), b = $('#studyGo'), bd = $('#studyBadge');
+  if (b) { b.classList.toggle('on', on); b.innerHTML = on ? `<b>공부 그만하기 ■</b><small>남은 시간 ${mmss(left)} · 처음부터 다시 하려면 눌러요</small>` : '<b>공부 시작 ▶</b><small>30분 동안 게임으로 공부해요</small>'; }
+  const tx = $('#studyTxt'); if (tx) tx.textContent = on ? (left > 0 ? `공부하는 중! ${mmss(left)} 남았어요` : '30분 끝! 이제 알파벳 북으로 공부해요') : '';
+  if (bd) { bd.hidden = !on; bd.textContent = left > 0 ? `공부 ${mmss(left)}` : '알파벳 북 시간!'; bd.classList.toggle('over', on && left <= 0); }
+}
+function studyStart(min = STUDY_MIN) { studyT0 = Date.now(); studyEndAt = studyT0 + min * 60000; studyShown = false; store.set('studyT0', studyT0); store.set('studyEnd', studyEndAt); store.set('studyShown', 0); studyDraw(); }
+function studyStop() { studyT0 = 0; studyEndAt = 0; store.set('studyT0', 0); store.set('studyEnd', 0); studyDraw(); }
+function studyTick() {
+  if (studyT0 && !studyShown && Date.now() >= studyEndAt && !dlg) {
+    studyShown = true; store.set('studyShown', 1);
+    $('#seL').innerHTML = sel.length > 12 ? '<span>A–Z</span>' : [...sel].map(c => `<span>${c.toUpperCase()}${c}</span>`).join('');
+    openDlg('studyEnd'); confetti(160); sfx.chime(); if (praiseOn && PVOICE.length) say([400, PVOICE[0]]);
+  }
+  studyDraw();
+}
+setInterval(studyTick, 1000);
 /* ---------- dialogs ---------- */
 let bMode = 'ph', dlg = null;
 function openDlg(id) { stopAll(); dlg = id; $('#' + id).classList.add('on'); const b = $('#' + id + ' [data-close]'); if (b) b.focus({ preventScroll: true }); }
@@ -2350,6 +2401,9 @@ document.addEventListener('click', e => {
     case 'addStar': return good();
     case 'openBoard': return openDlg('abc');
     case 'openSet': drawSet(); return openDlg('set');
+    case 'studyGo': return studyT0 ? studyStop() : studyStart();
+    case 'studyMore': closeDlg(); studyT0 = Date.now(); studyEndAt = Date.now() + 5 * 60000; studyShown = false; store.set('studyT0', studyT0); store.set('studyEnd', studyEndAt); store.set('studyShown', 0); studyDraw(); return;
+    case 'studyBadge': return show('home');
     case 'chgL': case 'chgS': { drawSet(); openDlg('set'); const to = $(b.id === 'chgL' ? '#setLH' : '#setSH'); setTimeout(() => { to.scrollIntoView({ block: 'start', behavior: 'smooth' }); to.classList.remove('flash'); void to.offsetWidth; to.classList.add('flash'); }, 60); return; }
     case 'fsBtn': return fullscreen();
     case 'pBig': case 'pShow': return pSound();
