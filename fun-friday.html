@@ -487,6 +487,16 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 .focus .rep i.on{background:var(--yel);border-color:var(--yel-d);transform:scale(1.12)}
 .focus .acts{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap;justify-content:center;margin-top:calc(var(--u)*.5)}
 .focus .stamp{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*.8);font-weight:800;font-size:calc(var(--u)*1.1);color:var(--green-i);background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:.15em .6em;transform:rotate(6deg);animation:pop .4s}
+/* 2026-12-29: 만나기 화면은 지금 단어를 위에 크게, 전체 20장은 아래에 */
+#wMeet{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:calc(var(--u)*1)}
+#wMeet .focus{flex-direction:row;gap:calc(var(--u)*3);padding:calc(var(--u)*1) calc(var(--u)*3)}
+#wMeet .focus::before{inset:0 auto 0 0;width:34%;height:auto;border-radius:0 50% 50% 0/0 30% 30% 0}
+#wMeet .focus .pic{width:calc(var(--u)*14)}
+#wMeet .focus .ft{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:calc(var(--u)*.35)}
+#wMeet .focus .acts{justify-content:flex-start}
+#wMeet .wgrid{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(var(--u)*.6)}
+#wMeet .wc{aspect-ratio:auto}
+.focus .said{font-weight:800;color:var(--green-i);font-size:max(14px,calc(var(--u)*1.1))}
 #wMiss{grid-template-rows:auto 1fr auto;gap:calc(var(--u)*.8)}
 .packs{display:flex;gap:calc(var(--u)*.5);justify-content:center;align-items:center;flex-wrap:wrap}
 .row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*1.2);align-content:center}
@@ -506,6 +516,10 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 .qz{position:relative;width:min(100%,calc(var(--u)*60));display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*2);align-items:center;padding:calc(var(--u)*1.6) calc(var(--u)*2.4)}
 .qz .pic{width:calc(var(--u)*17)}
 /* 고르는 카드 (도전 퀴즈 3장, 사라진 카드 4장) */
+.qmode{display:flex;gap:6px;justify-content:center;margin-bottom:calc(var(--u)*.8)}
+.qmode .btn{font-weight:800;font-size:max(14px,calc(var(--u)*1.1));padding:.5em 1.1em}
+.qz .qq{width:calc(var(--u)*17);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*9) var(--en);color:var(--g);background:var(--g-l);border-radius:24px;border:2.5px dashed var(--g)}
+.copt.ko{font-family:var(--kr,inherit);font-weight:800;font-size:max(17px,calc(var(--u)*1.9))}
 .qopts,.xopts{display:grid;gap:calc(var(--u)*1);width:min(100%,calc(var(--u)*66));margin:calc(var(--u)*1.1) auto 0}
 .qopts{grid-template-columns:repeat(3,minmax(0,1fr))}.xopts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .xopts:empty{display:none}
@@ -644,6 +658,8 @@ section.scr.on{height:100%}
   .wc .pic{width:54%;height:auto}
   .games{grid-template-columns:repeat(3,minmax(0,1fr))}
   #parade .stage,#detective .stage,#wMeet{grid-template-columns:1fr}
+  #wMeet{grid-template-rows:none}#wMeet .wgrid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none}#wMeet .wc{aspect-ratio:1/.92}
+  #wMeet .focus{padding:calc(var(--u)*1.4) calc(var(--u)*1.4)}
   /* 세로 화면(휴대폰·태블릿): 짝꿍 카드가 겹치지 않게 4칸 격자로 */
   #match .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;align-content:center;justify-content:stretch;max-width:760px;width:100%;margin-inline:auto}#match .grid .mc{height:auto;width:100%}
   #words .album{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -729,6 +745,8 @@ section.scr.on{height:100%}
   #pop .ctrl{display:flex}#pop .ctrl .btn{width:auto;flex:1 1 0}
   .q .w{font-size:calc(var(--u)*7)}
   .q .k{font-size:max(17px,calc(var(--u)*2.4))}
+  #wMeet .focus{flex-direction:column;gap:6px;padding:16px 12px}#wMeet .focus::before{inset:0 0 auto 0;width:auto;height:46%;border-radius:0 0 50% 50%/0 0 18% 18%}
+  #wMeet .focus .ft{align-items:center;text-align:center}#wMeet .focus .acts{justify-content:center}#wMeet .focus .pic{width:calc(var(--u)*13)}
   .head .right{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
   #wCtrl .btn.pri:last-child{grid-column:1/-1}
   .psetup,.pend{position:relative;inset:auto;min-height:100%;padding:14px 12px 18px}
@@ -905,8 +923,8 @@ section.scr.on{height:100%}
       <span class="sum">모은 카드 <b id="wGot">0</b> / 20</span>
     </div>
     <div class="wv on" id="wMeet">
-      <div class="wgrid" id="wGrid"></div>
       <div class="focus card" id="wFocus"></div>
+      <div class="wgrid" id="wGrid"></div>
     </div>
     <div class="wv" id="wMiss">
       <div class="packs" id="wPacks"></div>
@@ -1351,7 +1369,7 @@ function addStar(n = 1) {
 }
 /* 첫소리 탐정·소리 기차는 한 판(10문제)을 다 끝내야 '미션 성공' 화면이 나와요. 중간에 별 목표를 채우면 끝날 때까지 기다려요. */
 let partyWait = false;
-function roundBusy() { return (cur === 'pop' && $('#pop').classList.contains('play')) || (cur === 'detective' && !$('#detective').classList.contains('fin')) || (cur === 'blend' && !$('#blend').classList.contains('fin')) || (cur === 'sight' && !$('#sight').classList.contains('fin')); }
+function roundBusy() { return (cur === 'pop' && $('#pop').classList.contains('play')) || (cur === 'detective' && !$('#detective').classList.contains('fin')) || (cur === 'blend' && !$('#blend').classList.contains('fin')) || (cur === 'sight' && !$('#sight').classList.contains('fin')) || (cur === 'words' && wInSes && wTabOn === 'quiz' && qC >= 0); }
 function partyAfterRound() { if (partyWait) { partyWait = false; setTimeout(party, 2600); } }
 function react(name, mini, ms) {
   const r = $('#react'); $('#reactImg').src = asset('assets/kelly_' + name + '.webp');
@@ -1754,7 +1772,7 @@ function wTab(t) {
   stopAll(); wTabOn = t;
   $$('#wSes .tabs .t').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $('#wMeet').classList.toggle('on', t === 'meet'); $('#wMiss').classList.toggle('on', t === 'miss'); $('#wQuiz').classList.toggle('on', t === 'quiz');
-  if (t === 'meet') { wGrid(); wFocus(false); wCtrl([['wPrev', '← 이전', ''], ['wSay', '듣고 따라 말하기 <kbd>Space</kbd>', 'game'], ['wNext', '다음 →', 'pri']]); note('#wNote', '단어를 듣고 <b>세 번</b> 따라 말하면 카드를 모아요. 카드 5장마다 별 하나!'); }
+  if (t === 'meet') { wCtrl([['wPrev', '← 이전', ''], ['wSay', '듣고 따라 말하기 <kbd>Space</kbd>', 'game'], ['wNext', '다음 →', 'pri']]); wGrid(); wFocus(false); note('#wNote', '단어를 듣고 <b>한 번</b> 따라 말하면 카드를 모아요. 한 번 더 누르면 다음 단어! 카드 5장마다 별 하나!'); }
   if (t === 'miss') { xPack = Math.min(3, Math.floor(wI / 5)); xInit(); }
   if (t === 'quiz') qInit();
 }
@@ -1767,16 +1785,19 @@ function wGrid() {
 function wFocus(play) {
   const w = W()[wI], got = gotSet(ses).has(wI); wRep = got ? 3 : 0;
   const acts = (w[3] ? `<button class="btn sm" data-act="wFirst">첫소리 /${LET[w[0][0].toLowerCase()].ipa}/</button>` : '') + (w[4] ? '<button class="btn sm" data-act="wSound">소리로 읽기</button>' : '');
-  $('#wFocus').innerHTML = `<span class="num">${wI + 1} / 20</span>${got ? '<span class="stamp">내 카드!</span>' : ''}${pic(w[2], sesKey())}<div class="w${w[0].length > 8 ? ' long' : ''}" id="wWord">${w[3] ? hi(w[0]) : esc(w[0])}</div><div class="k">${esc(w[1])}</div><div class="rep">따라 말하기 ${'<i></i>'.repeat(3)}</div><div class="acts">${acts}</div>`;
-  wDots(); $$('#wGrid .wc').forEach((b, i) => b.classList.toggle('sel', i === wI));
+  $('#wFocus').innerHTML = `<span class="num">${wI + 1} / 20</span>${got ? '<span class="stamp">내 카드!</span>' : ''}${pic(w[2], sesKey())}<div class="ft"><div class="w${w[0].length > 8 ? ' long' : ''}" id="wWord">${w[3] ? hi(w[0]) : esc(w[0])}</div><div class="k">${esc(w[1])}</div><div class="said" id="wSaid"></div><div class="acts">${acts}</div></div>`;
+  wRep = 0; wSayBtn(); $$('#wGrid .wc').forEach((b, i) => b.classList.toggle('sel', i === wI));
   if (play) say([wd(w[0])]);
 }
-const wDots = () => $$('#wFocus .rep i').forEach((d, i) => d.classList.toggle('on', i < wRep));
+/* 한 번 듣고 따라 말하면 카드를 모아요. 그다음 누르면 다음 단어 */
+const wDots = () => {};
+function wSayBtn() { const b = $('#wCtrl [data-act="wSay"]'); if (b) b.innerHTML = wRep ? '다음 단어 → <kbd>Space</kbd>' : '듣고 따라 말하기 <kbd>Space</kbd>'; const t = $('#wSaid'); if (t) t.textContent = wRep ? '잘했어요! 따라 말했어요 ✓' : ''; }
 function wGo(i, play = true) { wI = (i + 20) % 20; wFocus(play); }
 function wSay() {
+  if (wRep) { wGo(wI + 1); return; } /* 이미 들었으면 다음 단어로 */
   const w = W()[wI]; let g = gotSet(ses);
-  if (wRep < 3) wRep++; wDots();
-  if (wRep === 3 && !g.has(wI)) {
+  wRep = 1; wSayBtn();
+  if (!g.has(wI)) {
     g.add(wI); voc[ses] = [...g].sort((a, b) => a - b); store.set('voc', voc);
     const b = $$('#wGrid .wc')[wI]; if (b) b.classList.add('got'); $('#wGot').textContent = g.size;
     const f = $('#wFocus'); if (!$('.stamp', f)) { const s = document.createElement('span'); s.className = 'stamp'; s.textContent = '내 카드!'; f.appendChild(s); }
@@ -1846,11 +1867,12 @@ function xReveal() {
 
 /* quiz */
 let qQ = [], qC = -1, qOpen = false, qOK = 0, qHint = false;
-function qInit() { qQ = shuffle([...Array(20).keys()]); qOK = 0; qNext(); note('#wNote', '그림과 뜻을 보고 <b>영어로</b> 말한 다음, 아래 카드 3장 중에서 골라요!'); }
-let qOpts = [], qMiss = false;
+function qInit() { qQ = shuffle([...Array(20).keys()]); qOK = 0; qNext(); note('#wNote', qMode === 'ko' ? '그림과 뜻을 보고 <b>영어로</b> 말한 다음, 아래 카드 3장 중에서 골라요!' : '영어 단어를 읽고 들어 보고, 아래 카드 3장 중에서 <b>뜻</b>을 골라요!'); }
+function qSetMode(m) { if (m === qMode) return; qMode = m; store.set('qmode', m); qInit(); }
+let qOpts = [], qMiss = false, qWrong = new Set(), qMode = store.get('qmode', 'ko') === 'en' ? 'en' : 'ko'; /* ko: 한국어(그림) → 영어 고르기, en: 영어 → 한국어 고르기 */
 /* 보기 3장: 정답 + 같은 묶음의 다른 단어 2개 (첫 글자가 다른 단어를 먼저) */
 function qMakeOpts() {
-  const w = W()[qC][0], others = shuffle([...Array(20).keys()].filter(i => i !== qC));
+  const w = W()[qC][0], others = shuffle([...Array(20).keys()].filter(i => i !== qC && W()[i][1] !== W()[qC][1]));
   const diff = others.filter(i => W()[i][0][0] !== w[0]), same = others.filter(i => W()[i][0][0] === w[0]);
   qOpts = shuffle([qC, ...[...diff, ...same].slice(0, 2)]);
 }
@@ -1859,25 +1881,33 @@ function qPick(i, b) {
   if (i === qC) {
     qOpen = true; b.classList.add('ok'); $$('#wQz .copt').forEach(x => x.disabled = true);
     if (!qMiss) qOK++; else qQ.push(qC); /* 틀렸던 단어는 뒤에서 한 번 더 */
-    $('#wQz .qz .w').textContent = W()[qC][0]; $('#wQz .qz .w').style.cssText = '';
+    qDraw();
     sfx.ding(); say([wd(W()[qC][0])]); if (!qMiss && qOK % 5 === 0 && qOK < 20) cheer(1);
     setTimeout(() => { if (qOpen && cur === 'words' && wTabOn === 'quiz') qNext(); }, 1100); return;
   }
-  qMiss = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); b.disabled = true; sfx.boing();
-  say([wd(W()[i][0])]); note('#wNote', `<b class="en">${esc(W()[i][0])}</b>는 <b>${esc(W()[i][1])}</b>예요. 다시 골라 봐요!`);
+  qMiss = true; qWrong.add(i); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); b.disabled = true; sfx.boing();
+  if (qMode === 'ko') say([wd(W()[i][0])]);
+  note('#wNote', `<b class="en">${esc(W()[i][0])}</b>는 <b>${esc(W()[i][1])}</b>예요. 다시 골라 봐요!`);
 }
 function qNext() {
   if (!qQ.length) {
     $('#wQz').innerHTML = `<div class="done-box"><img class="stk" src="${asset('assets/kelly_touched.webp')}" alt=""><h3>20개 모두 통과!</h3><p>${ses + 1}회 · ${esc(D.SES[ses][0])} 단어를 다 외웠어요.</p><button class="btn pri" data-go="sight" style="margin-top:.6em">버블 팡으로 연습하기 →</button></div>`;
-    wCtrl([['qAgain', '다시 도전', ''], ['wAlbumGo', '다른 묶음 고르기', 'pri']]); addStar(2); confetti(200); say(praise()); qC = -1; return;
+    wCtrl([['qAgain', '다시 도전', ''], ['wAlbumGo', '다른 묶음 고르기', 'pri']]); qC = -1; addStar(2); confetti(200); say(praise()); partyAfterRound(); return; /* 20문제를 다 푼 뒤에만 미션 성공 화면 */
   }
-  qC = qQ.shift(); qOpen = false; qHint = false; qMiss = false; qMakeOpts(); qDraw();
-  wCtrl([['qHear', '소리 힌트 <kbd>Space</kbd>', 'game'], ['qHintGo', '첫 글자 힌트', ''], ['qLater', '다음에 다시', '']]);
+  qC = qQ.shift(); qOpen = false; qHint = false; qMiss = false; qWrong = new Set(); qMakeOpts(); qDraw(); if (qMode === 'en') say([300, wd(W()[qC][0])]);
+  wCtrl([['qHear', (qMode === 'ko' ? '소리 힌트' : '다시 듣기') + ' <kbd>Space</kbd>', 'game'], ['qHintGo', qMode === 'ko' ? '첫 글자 힌트' : '그림 힌트', ''], ['qLater', '다음에 다시', '']]);
 }
 function qDraw() {
   const w = W()[qC]; let word = '';
+  const modes = `<div class="qmode" role="group" aria-label="퀴즈 방법"><button class="btn sm" data-qm="ko" aria-pressed="${qMode === 'ko'}">한국어 → 영어</button><button class="btn sm" data-qm="en" aria-pressed="${qMode === 'en'}">영어 → 한국어</button></div>`;
+  const opts = `<div class="qopts">${qOpts.map((i, k) => { const t = qMode === 'ko' ? W()[i][0] : W()[i][1]; return `<button class="copt${qMode === 'en' ? ' ko' : ''}${t.length > 7 ? ' long' : ''}${qOpen && i === qC ? ' ok' : ''}${qWrong.has(i) ? ' no' : ''}" data-qo="${i}"${qOpen || qWrong.has(i) ? ' disabled' : ''}><span class="n">${k + 1}</span>${esc(t)}</button>`; }).join('')}</div>`;
+  if (qMode === 'en') {
+    const ans = qOpen ? esc(w[1]) : (qHint ? '<span style="color:var(--ink3)">그림 힌트를 봐요!</span>' : '<span style="color:var(--ink3)">무슨 뜻일까요?</span>');
+    $('#wQz').innerHTML = `${modes}<div class="qz card"><span class="prog">${qOK} / 20</span>${qOpen || qHint ? pic(w[2], sesKey()) : `<span class="qq">?</span>`}<div><div class="ask2">이 영어 단어의 뜻은?</div><div class="w${w[0].length > 9 ? ' long' : ''}">${esc(w[0])}</div><div class="k">${ans}</div></div></div><div class="qbar"><i style="width:${qOK * 5}%"></i></div>${opts}`;
+    return;
+  }
   if (qOpen) word = esc(w[0]); else if (qHint) word = esc(w[0][0]) + ' ' + [...w[0].slice(1)].map(ch => /[a-z]/i.test(ch) ? '_' : ch).join(' ');
-  $('#wQz').innerHTML = `<div class="qz card"><span class="prog">${qOK} / 20</span>${pic(w[2], sesKey())}<div><div class="ask2">영어로 뭐라고 할까요?</div><div class="k">${esc(w[1])}</div><div class="w${w[0].length > 9 ? ' long' : ''}" style="${qOpen ? '' : 'letter-spacing:.06em;color:var(--ink3)'}">${word}</div></div></div><div class="qbar"><i style="width:${qOK * 5}%"></i></div><div class="qopts">${qOpts.map((i, k) => { const t = W()[i][0]; return `<button class="copt${t.length > 7 ? ' long' : ''}${qOpen && i === qC ? ' ok' : ''}" data-qo="${i}"${qOpen ? ' disabled' : ''}><span class="n">${k + 1}</span>${esc(t)}</button>`; }).join('')}</div>`;
+  $('#wQz').innerHTML = `${modes}<div class="qz card"><span class="prog">${qOK} / 20</span>${pic(w[2], sesKey())}<div><div class="ask2">영어로 뭐라고 할까요?</div><div class="k">${esc(w[1])}</div><div class="w${w[0].length > 9 ? ' long' : ''}" style="${qOpen ? '' : 'letter-spacing:.06em;color:var(--ink3)'}">${word}</div></div></div><div class="qbar"><i style="width:${qOK * 5}%"></i></div>${opts}`;
 }
 function qShow() {
   if (qC < 0) return;
@@ -2287,6 +2317,7 @@ document.addEventListener('click', e => {
   if (d.pre) return setSel(d.pre);
   if (d.pack != null) { xPack = +d.pack; return xInit(); }
   if (d.tab) return wTab(d.tab);
+  if (d.qm) return qSetMode(d.qm);
   if (d.qo != null) return qPick(+d.qo, b);
   if (d.xo != null) return xPick(+d.xo, b);
   const inside = id => b.closest('#' + id);
