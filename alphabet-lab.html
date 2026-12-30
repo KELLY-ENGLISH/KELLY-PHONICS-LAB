@@ -159,6 +159,16 @@ section.scr.on{display:flex;flex-direction:column}
 #top .tb.stime{background:var(--green);border-color:var(--green);color:#fff;font-variant-numeric:tabular-nums}
 #top .tb.stime.over{background:var(--coral);border-color:var(--coral)}
 .secard{text-align:center;max-width:640px}
+.chips button.past{background:#ececf1!important;color:#a2a2b0!important;border-color:#d8d8e0!important;position:relative}.chips button.past::after{content:'✓';position:absolute;right:3px;top:1px;font-size:11px;color:var(--green-i)}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;width:100%;margin-bottom:8px}
+.dday{border:2px solid var(--line2);background:#fff;border-radius:12px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink)}
+.dday b{font:700 max(15px,calc(var(--u)*1.15)) var(--en)}.dday i{font:600 max(10px,calc(var(--u)*.7)) var(--en);font-style:normal;color:var(--ink2)}
+.dday.past{background:#e9e9ee;border-color:#d4d4dc;color:#9a9aa8;filter:grayscale(1)}.dday.past b{color:var(--green-i);filter:none}
+.dday.now{background:var(--coral);border-color:var(--coral-i);color:#fff;box-shadow:0 3px 0 var(--coral-i)}.dday.now i{color:#fff}
+.days.mini{gap:4px;margin:2px 0 0}.days.mini .dday{padding:3px 1px;border-radius:9px}.days.mini .dday b{font-size:max(12px,calc(var(--u)*.85))}.days.mini .dday i{display:none}
+.today .dnow{font-style:normal;background:var(--coral);color:#fff;border-radius:999px;padding:.1em .6em;font-size:.8em;margin-left:.3em}
+.today .dnow:empty{display:none}
+@media (max-width:560px){.days{grid-template-columns:repeat(5,minmax(0,1fr))}.days.mini{grid-template-columns:repeat(10,minmax(0,1fr))}}
 /* 오늘의 순서 */
 .flowbar{margin:0 0 calc(var(--u)*.6);font-weight:700;font-size:max(14px,calc(var(--u)*1));color:var(--ink2);display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
 .flowbar b{color:var(--coral-i)}.flowbar .btn{margin-left:auto}
@@ -412,6 +422,9 @@ button,.car,.mc,.opt,.bub{touch-action:manipulation;-webkit-user-select:none;use
 #blend.none .ctrl,#blend.none #bNote{visibility:hidden}
 .bnone{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:calc(var(--u)*1.4);color:var(--ink2);padding:calc(var(--u)*2)}.bnone b{font-size:calc(var(--u)*2.2);color:var(--navy)}
 #blend.fin .train,#blend.fin .rail,#blend.fin .reveal{display:none}#blend.fin .ctrl{visibility:hidden}#blend.fin .dend{display:flex}
+#parade{position:relative}#parade .pend1{position:absolute;inset:0;z-index:6;background:rgba(255,248,234,.96);flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}#parade.fin .pend1{display:flex}
+#parade .pend1 b{font-size:max(22px,calc(var(--u)*2.2))}#parade .pel{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#parade .pel span{font:600 max(30px,calc(var(--u)*3)) var(--en);border:3px solid var(--navy);border-radius:16px;padding:.05em .4em;background:#fff}
+#parade .pend1 .stk{width:130px;height:130px}
 #sight .dend{position:absolute;inset:0;z-index:6;background:rgba(255,255,255,.9);padding:calc(var(--u)*2)}#sight.fin .dend{display:flex}#sight.fin .bub,#sight.fin .ask,#sight.fin .shelf,#sight.fin .popcard{display:none}#sight.fin .ctrl{visibility:hidden}
 #blend .stage{flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*1)}
 .train{display:flex;align-items:flex-end;gap:calc(var(--u)*.9);transition:gap .6s cubic-bezier(.5,1.6,.5,1)}
@@ -880,7 +893,7 @@ section.scr.on{height:100%}
       <p class="lead">글자의 이름이 아니라 <b>소리</b>를 듣고, 따라 말하고, 합쳐서 읽어요.</p>
       <div class="today">
         <p class="thint">오늘 배운 <b>글자</b>와 <b>단어</b>를 먼저 골라요. 집에서 숙제할 때도 여기서 바꿔요!</p>
-        <div class="tbox tl"><span class="lb"><i>1</i>오늘의 글자</span><span class="grp" id="todayL"></span><button class="chg" id="chgL">글자 바꾸기 ›</button></div>
+        <div class="tbox tl"><span class="lb"><i>1</i>오늘의 글자 <em class="dnow" id="todayD"></em></span><span class="grp" id="todayL"></span><div class="days mini" id="todayDays"></div><button class="chg" id="chgL">글자 바꾸기 ›</button></div>
         <div class="tbox ts"><span class="lb"><i>2</i>오늘의 단어</span><span class="tses" id="todayS"></span><button class="chg" id="chgS">단어 바꾸기 ›</button></div>
         <div class="tstudy"><button class="study" id="studyGo" aria-label="공부 시작"></button><span class="stxt" id="studyTxt"></span></div>
         <div class="grp tme"><span class="lb">내 아이디</span><span id="ffMe"></span><button class="btn sm pri" id="ffLoginBtn">아이디로 로그인</button></div>
@@ -895,6 +908,7 @@ section.scr.on{height:100%}
 
 <!-- 1 PARADE -->
 <section class="scr c1" id="parade">
+  <div class="dend pend1" id="pEnd"><img class="stk" data-k="best" alt=""><b id="pEndT"></b><div class="pel" id="pEndL"></div><p>소리를 하나씩 떠올리며 다시 말해 봐요!</p><div class="row"><button class="btn" id="pAgain">처음부터 다시 보기</button><button class="btn pri" data-go="detective">다음: 첫소리 탐정 →</button></div></div>
   <div class="head"><span class="no">1</span><h2>소리 퍼레이드</h2><p>글자를 보고 <b>소리</b>를 말해요. 이름 말고 소리!</p>
     <div class="right"><span class="pill" id="pCount"></span></div></div>
   <div class="stage">
@@ -1106,7 +1120,7 @@ section.scr.on{height:100%}
   <div class="card">
     <h3 id="setH">수업 설정</h3>
     <p>오늘 수업에 쓸 글자와 단어 묶음을 골라요. 이 컴퓨터에 저장돼요.</p>
-    <h4 id="setLH">오늘의 글자 <small>배운 글자를 눌러서 골라요</small></h4>
+    <h4 id="setLH">오늘의 글자 <small>몇 차시인지 누르면 글자와 단어 묶음이 같이 정해져요</small></h4>
     <div class="pre" id="setPre"></div>
     <div class="chips" id="setChips"></div>
     <h4 id="setSH">오늘의 단어 묶음 <span class="pill c6">20개씩 10번</span></h4>
@@ -1523,17 +1537,31 @@ const GAMES = [
   ['pop', '로켓 발사', '글자·단어 로켓을<br>우주로 쏘아 올려요', '🚀']
 ];
 function drawHome() {
+  { const dn = DAYS10.indexOf([...sel].sort().join('')) + 1; $('#todayD').textContent = dn ? `${dn}차시` : ''; $('#todayDays').innerHTML = dn ? dayDots(dn) : ''; }
   $('#todayL').innerHTML = sel.length > 12 ? '<span class="pill">A–Z 전체</span>' : [...sel].map(c => `<span class="tile ${vcl(c)}">${c}</span>`).join('');
   $('#todayS').innerHTML = `<span class="en">${ses + 1}회</span> ${esc(D.SES[ses][0])}<small>모은 카드 ${[...gotSet(ses)].filter(i => i < wN).length} / ${wN}</small>`;
 }
 enter.home = () => { drawHome(); drawGames(); };
 
 /* 1 PARADE */
-let pI = 0, pOpen = false; const pSeen = new Set();
+let pI = 0, pOpen = false; const pSeen = new Set(), pVis = new Set();
+/* 오늘 글자를 모두 보고 마지막 글자에서 '다음'을 누르면 끝 */
+function pLastNext() {
+  const ls = [...sel]; if ($('#parade').classList.contains('fin')) return true;
+  if (pI % ls.length === ls.length - 1 && ls.every(c => pVis.has(c))) { pFinish(); return true; }
+  return false;
+}
+function pFinish() {
+  const ls = [...new Set(sel)]; $('#parade').classList.add('fin');
+  $('#pEndL').innerHTML = ls.length > 12 ? '<span>A–Z</span>' : ls.map(c => `<span class="${vcl(c)}">${c.toUpperCase()}${c}</span>`).join('');
+  $('#pEndT').textContent = `오늘의 글자 ${ls.length}개, 소리를 모두 만났어요!`;
+  cheer(2); confetti(160); say([...ls.flatMap(c => [ph(c), 260])]); flowDone('parade');
+}
 function pRender() {
   const ls = [...sel]; pI = (pI % ls.length + ls.length) % ls.length; const c = ls[pI]; pOpen = false;
   $('#pUp').textContent = c.toUpperCase(); $('#pLo').textContent = c; $('#pUp').className = $('#pLo').className = vcl(c);
-  $('#pCount').textContent = `${pI + 1} / ${ls.length}`;
+  $('#pCount').textContent = `${pI + 1} / ${ls.length}`; pVis.add(c);
+  if ($('#pNext')) $('#pNext').firstChild.textContent = pI === ls.length - 1 ? '다 했어요! ✓' : '다음 →';
   $('#pWait').hidden = false; ['#pIpa', '#pTip'].forEach(s => { $(s).hidden = true; });
   /* 단어 그림 2개는 처음부터 보여요(소리 공개 전에도) */
   const L0 = LET[c]; $('#pKw').innerHTML = [[L0.w, L0.p], [L0.w2, L0.p2], [L0.w3, L0.p3]].filter(k => k[0]).map(k => `<button data-w="${esc(k[0])}">${pic(k[1])}<span class="w">${hi(k[0], c)}</span></button>`).join(''); $('#pKw').hidden = false;
@@ -1546,7 +1574,6 @@ function pOpenUp() {
   $('#pWait').hidden = true; ['#pIpa', '#pTip', '#pKw'].forEach(s => { $(s).hidden = false; });
   $('#pShow').firstChild.textContent = '소리 다시 듣기 ';
   const b = $('#pStrip').children[pI]; if (b) b.classList.add('done');
-  if ([...new Set(sel)].every(x => pSeen.has(x))) flowDone('parade'); /* 오늘 글자 소리를 다 들었으면 1번 끝 */
 }
 function ring() { const b = $('#pBig'); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
 function pSound() { const c = [...sel][pI]; pOpenUp(); ring(); note('#pNote', `<b>${c.toUpperCase()} ${c}</b> 의 소리는 <b>/${LET[c].ipa}/</b>. 다 같이 두 번 따라 해요!`); say([ph(c), 480, ph(c)]); }
@@ -1663,7 +1690,8 @@ const bSeen = new Set();
 function bPool() {
   const A = bAllWords(), V = 'aeiou', today = [...new Set(sel)];
   const key = x => [...x].sort().join(''), weeks = D.PRE.map(p => p[1]).filter(p => p.length < 26), wk = weeks.findIndex(p => key(p) === key(sel));
-  const known = new Set(wk >= 0 ? weeks.slice(0, wk + 1).join('') : today.join(''));
+  const dk = DAYS10.indexOf(key(sel));
+  const known = new Set(dk >= 0 ? DAYS10.slice(0, dk + 1).join('') : wk >= 0 ? weeks.slice(0, wk + 1).join('') : today.join('')); /* 차시를 고르면 앞 차시 글자도 배운 글자 */
   const vow = w => [...w].find((c, i) => V.includes(c) && !(c === 'u' && w[i - 1] === 'q')) || 'u';
   const info = new Map(A.map(w => { const ls = [...new Set(w[0].replace('qu', 'q').replace('ck', 'k'))];
     return [w, { full: ls.every(c => known.has(c)), cnt: ls.filter(c => known.has(c)).length, vk: known.has(vow(w[0])), vi: V.indexOf(vow(w[0])), book: BOOK_SET.has(w[0]), r: Math.random() }]; }));
@@ -2114,9 +2142,16 @@ function boardHit(c, b) {
   const L = LET[c]; $$('#abcGrid button').forEach(x => x.classList.toggle('on', x === b));
   say(bMode === 'nm' ? [nm(c)] : bMode === 'kw' ? [ph(c), 330, ph(c), 400, wd(L.w)] : [ph(c), 450, ph(c)]);
 }
+/* 1~10차시 (알파벳 연습북 진도표와 같아요): 지금 차시 앞의 차시는 '다 했어요'로 회색 */
+const DAYS10 = ['abc', 'de', 'fgh', 'ij', 'klm', 'no', 'pqr', 'st', 'uvw', 'xyz'];
+const dayNow = () => { const k = [...sel].sort().join(''); const i = DAYS10.indexOf(k); return i >= 0 ? i + 1 : (+store.get('day', 0) || 0); };
+function setDay(n) { store.set('day', n); if (n) { sel = DAYS10[n - 1]; store.set('sel', sel); if (n - 1 < D.SES.length) { ses = n - 1; store.set('ses', ses); } } drawSet(); }
+function dayDots(now) { return DAYS10.map((L, i) => { const n = i + 1, st = now && n < now ? 'past' : n === now ? 'now' : ''; return `<button class="dday ${st}" data-day="${n}" aria-pressed="${n === now}" title="${n}차시 ${L.toUpperCase()}"><b>${st === 'past' ? '✓' : n}</b><i>${[...L].map(c => c.toUpperCase()).join('')}</i></button>`; }).join(''); }
 function drawSet() {
-  $('#setPre').innerHTML = D.PRE.map(p => `<button class="btn sm" data-pre="${p[1]}" aria-pressed="${[...p[1]].sort().join('') === [...sel].sort().join('')}">${esc(p[0])}</button>`).join('');
-  $('#setChips').innerHTML = [...ABC].map(c => `<button class="${vcl(c)}${sel.includes(c) ? ' on' : ''}" data-c="${c}" aria-pressed="${sel.includes(c)}">${c}</button>`).join('');
+  const dn = DAYS10.indexOf([...sel].sort().join('')) + 1;
+  $('#setPre').innerHTML = `<div class="days">${dayDots(dn)}</div><button class="btn sm" data-pre="${ABC}" aria-pressed="${sel.length === 26}">A–Z 전체</button>`;
+  const pastL = dn > 1 ? DAYS10.slice(0, dn - 1).join('') : '';
+  $('#setChips').innerHTML = [...ABC].map(c => `<button class="${vcl(c)}${sel.includes(c) ? ' on' : ''}${pastL.includes(c) ? ' past' : ''}" data-c="${c}" aria-pressed="${sel.includes(c)}"${pastL.includes(c) ? ' title="앞 차시에 배운 글자"' : ''}>${c}</button>`).join('');
   $('#setSes').innerHTML = D.SES.map((s, i) => `<button class="${i === ses ? 'on' : ''}" data-s="${i}"><b>${i + 1}</b>${esc(s[0])}</button>`).join('');
   $('#goalIn').value = goal; $('#volIn').value = Math.round(vol * 100); $('#praiseBtn').setAttribute('aria-pressed', praiseOn);
   $('#resetVoc').textContent = '단어 카드 기록 지우기'; $('#resetVoc').dataset.arm = '';
@@ -2498,7 +2533,8 @@ document.addEventListener('click', e => {
   if (d.go) return show(d.go);
   if (d.act && ACT[d.act]) return ACT[d.act]();
   if (d.bm) { bMode = d.bm; $$('#abc [data-bm]').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
-  if (d.pre) return setSel(d.pre);
+  if (d.pre) { store.set('day', 0); return setSel(d.pre); }
+  if (d.day) { setDay(+d.day); drawHome(); return; }
   if (d.pack != null) { xPack = +d.pack; return xInit(); }
   if (d.tab) return wTab(d.tab);
   if (d.qm) return qSetMode(d.qm);
@@ -2546,7 +2582,8 @@ document.addEventListener('click', e => {
     case 'fsBtn': return fullscreen();
     case 'pBig': case 'pShow': return pSound();
     case 'pPrev': pI--; return pRender();
-    case 'pNext': pI++; return pRender();
+    case 'pNext': if (pLastNext()) return; pI++; return pRender();
+    case 'pAgain': $('#parade').classList.remove('fin'); pSeen.clear(); pVis.clear(); pI = 0; return pRender();
     case 'pChant': return pChant();
     case 'pName': return pNameSay();
     case 'dHear': return dHear();
@@ -2594,7 +2631,7 @@ function fullscreen() { try { const d = document; if (d.fullscreenElement) d.exi
 if (!document.fullscreenEnabled) $('#fsBtn').hidden = true;
 
 const MAIN = { pop: popHear, parade: pSound, detective: dHear, blend: bStep, sight: sSay, words: () => { if (!wInSes) return; if (wTabOn === 'meet') wSay(); else if (wTabOn === 'miss') xGo(); else ACT.qHear(); } };
-const NEXT = { parade: () => { pI++; pRender(); }, detective: () => dNew(true), blend: bNew, match: mNew, sight: () => { if (sCard) sCloseCard(); sNext(true); }, words: () => { if (!wInSes) return; if (wTabOn === 'meet') wStep(1); else if (wTabOn === 'miss') ACT.xNextPack(); else qLater(); } };
+const NEXT = { parade: () => { if (pLastNext()) return; pI++; pRender(); }, detective: () => dNew(true), blend: bNew, match: mNew, sight: () => { if (sCard) sCloseCard(); sNext(true); }, words: () => { if (!wInSes) return; if (wTabOn === 'meet') wStep(1); else if (wTabOn === 'miss') ACT.xNextPack(); else qLater(); } };
 const PREV = { parade: () => { pI--; pRender(); }, blend: bPrevW, words: () => { if (!wInSes) return; if (wTabOn === 'meet') wStep(-1); else if (wTabOn === 'quiz') qLater(); } };
 /* 손가락으로 옆으로 밀어서 넘기기: 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 (소리 퍼레이드, 첫소리 탐정, 소리 기차, 단어 만나기) */
 const SWIPE = {
