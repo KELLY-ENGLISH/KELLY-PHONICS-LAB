@@ -159,6 +159,29 @@ section.scr.on{display:flex;flex-direction:column}
 #top .tb.stime{background:var(--green);border-color:var(--green);color:#fff;font-variant-numeric:tabular-nums}
 #top .tb.stime.over{background:var(--coral);border-color:var(--coral)}
 .secard{text-align:center;max-width:640px}
+/* 오늘의 순서 */
+.flowbar{margin:0 0 calc(var(--u)*.6);font-weight:700;font-size:max(14px,calc(var(--u)*1));color:var(--ink2);display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.flowbar b{color:var(--coral-i)}.flowbar .btn{margin-left:auto}
+.g.gdone{filter:grayscale(1);opacity:.55}
+.g.gdone .no{background:var(--green-i)}
+.g.gnow{outline:4px solid var(--yel);outline-offset:3px;box-shadow:0 0 0 9px #fed61c55,0 10px 0 var(--navy);animation:gNow 1.6s ease-in-out infinite;z-index:1}
+.g .gtag{position:absolute;top:calc(var(--u)*.7);right:calc(var(--u)*.7);left:auto;transform:none;z-index:2;white-space:nowrap;background:var(--coral);color:#fff;font-weight:800;font-size:max(12px,calc(var(--u)*.85));border-radius:999px;padding:.25em .8em;border:2px solid #fff;box-shadow:0 2px 0 #0002}
+.g .gtag.ok{background:var(--green-i)}
+@keyframes gNow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.g.gnow{animation:none}}
+.fncard{text-align:center;max-width:620px}
+.fncard .stk{width:140px;height:140px;margin:0 auto 4px;display:block}
+.fncard h3{font-size:max(22px,calc(var(--u)*2));line-height:1.3}
+.fncard h3 b{color:var(--coral-i)}
+.fnsteps{display:flex;gap:8px;justify-content:center;margin:.7em 0 1em}
+.fnsteps span{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font:700 17px var(--en);color:var(--ink3);background:#fff}
+.fnsteps .ok{background:var(--green-i);border-color:var(--green-i);color:#fff}
+.fnsteps .nx{border-color:var(--coral);color:var(--coral-i);box-shadow:0 0 0 4px #f25c5433}
+.fngo{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;border:0;border-radius:24px;background:var(--coral);color:#fff;font:800 max(24px,calc(var(--u)*2.2)) var(--kr,inherit);padding:.6em 1em;box-shadow:0 6px 0 var(--coral-i);cursor:pointer;animation:gNow 1.4s ease-in-out infinite}
+.fngo span{font-size:.62em;font-weight:800;opacity:.95}
+.fngo:active{transform:translateY(4px);box-shadow:0 2px 0 var(--coral-i)}
+.fnall{font-size:max(18px,calc(var(--u)*1.4));line-height:1.5;background:var(--yel-l);border-radius:18px;padding:.8em}
+.fnsub{display:flex;gap:10px;justify-content:center;margin-top:1em;flex-wrap:wrap}
 .secard .stk{width:150px;height:150px;margin:0 auto 6px;display:block}
 .secard h3{font-size:max(24px,calc(var(--u)*2.2))}
 .secard .semsg{font-size:max(20px,calc(var(--u)*1.7));font-weight:800;line-height:1.45;color:var(--ink);margin:.4em 0}
@@ -683,6 +706,9 @@ section.scr.on{height:100%}
 /* 모바일: 응원하는 켈리콩을 더 크게 */
 /* 모든 게임 화면의 '처음으로' 버튼: 휴대폰·태블릿(터치)과 좁은 화면에서 왼쪽 아래에 늘 떠 있어요 */
 #mBack{display:none}
+/* 처음 화면 버튼: 모든 기기에서 위쪽 막대 왼쪽에 크게 */
+#mBack:not([hidden]){display:flex!important;align-items:center;gap:.35em;position:fixed!important;top:calc((var(--top) - 46px) / 2)!important;bottom:auto!important;left:max(10px,env(safe-area-inset-left))!important;z-index:30;height:46px!important;padding:0 1.2em!important;border:3px solid var(--yel)!important;border-radius:999px!important;background:#fff!important;color:var(--navy)!important;font:800 max(17px,calc(var(--u)*1.2)) var(--kr,inherit)!important;box-shadow:0 3px 0 #0003!important;cursor:pointer}
+#top:has(~ #mBack:not([hidden])) #goHome{visibility:hidden}
 @media (max-width:900px),(pointer:coarse){#mBack:not([hidden]){display:flex;align-items:center;gap:.3em;position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:9;border:0;border-radius:999px;padding:.7em 1.15em;background:var(--navy);color:#fff;font:700 15px 'Pretendard',sans-serif;box-shadow:0 6px 18px rgba(24,35,85,.35),0 0 0 3px rgba(255,255,255,.9);cursor:pointer;touch-action:manipulation}}
 @media (max-width:760px){#react.mini{padding:0 2vw 1.5vh 0}#react.mini img{width:min(34vh,46vw);height:min(34vh,46vw)}}
 @media (max-height:520px) and (orientation:landscape){#react.mini img{width:min(44vh,30vw);height:min(44vh,30vw)}}
@@ -842,7 +868,7 @@ section.scr.on{height:100%}
   <button class="tb opt2" id="fsBtn" title="전체 화면 (F)">전체 화면</button>
 </header>
 
-<button id="mBack" hidden aria-label="게임 목록으로 돌아가기">← 처음으로</button>
+<button id="mBack" hidden aria-label="처음 화면으로 돌아가기">🏠 처음으로</button>
 <main id="main">
 <!-- HOME -->
 <section class="scr on" id="home">
@@ -862,6 +888,7 @@ section.scr.on{height:100%}
       <p class="lgmsg" id="homeNote"></p>
     </div>
   </div>
+  <p class="flowbar" id="flowBar"></p>
   <div class="games" id="gameCards"></div>
   <p class="keys"><kbd>Space</kbd> 듣기·공개 &nbsp; <kbd>→</kbd> 다음 &nbsp; <kbd>←</kbd> 이전 &nbsp; <kbd>1</kbd>–<kbd>9</kbd> 번호 고르기 &nbsp; <kbd>S</kbd> 별 주기 &nbsp; <kbd>W</kbd> 다시 해 보자 &nbsp; <kbd>B</kbd> 소리판 &nbsp; <kbd>H</kbd> 처음 화면 &nbsp; <kbd>F</kbd> 전체 화면</p>
 </section>
@@ -1095,6 +1122,16 @@ section.scr.on{height:100%}
       <span class="end"><button class="btn pri" data-close>완료</button></span>
     </div>
     <p class="credit">그림 Microsoft Fluent Emoji (MIT) · 글꼴 Pretendard, Fredoka, Andika (OFL) · 목소리 Kokoro TTS (Apache 2.0) · 단어 2022 개정 영어과 교육과정 기본 어휘 중 초등 권장 낱말</p>
+  </div>
+</div>
+<div class="dlg" id="flowNext" role="dialog" aria-modal="true" aria-labelledby="fnT">
+  <div class="card fncard">
+    <img class="stk" data-k="best" alt="">
+    <h3 id="fnT"></h3>
+    <div class="fnsteps" id="fnSteps"></div>
+    <button class="fngo" id="fnGo"></button>
+    <div class="fnall" id="fnAll" hidden><b>오늘 7가지를 모두 끝냈어요! 🎉</b><br>이제 <b>알파벳 북</b>으로 오늘의 알파벳을 공부해 봐요!</div>
+    <div class="fnsub"><button class="btn" data-close>한 번 더 하기</button><button class="btn" id="fnHome">🏠 처음 화면</button></div>
   </div>
 </div>
 <div class="dlg" id="studyEnd" role="dialog" aria-modal="true" aria-labelledby="seH">
@@ -1489,7 +1526,7 @@ function drawHome() {
   $('#todayL').innerHTML = sel.length > 12 ? '<span class="pill">A–Z 전체</span>' : [...sel].map(c => `<span class="tile ${vcl(c)}">${c}</span>`).join('');
   $('#todayS').innerHTML = `<span class="en">${ses + 1}회</span> ${esc(D.SES[ses][0])}<small>모은 카드 ${[...gotSet(ses)].filter(i => i < wN).length} / ${wN}</small>`;
 }
-enter.home = drawHome;
+enter.home = () => { drawHome(); drawGames(); };
 
 /* 1 PARADE */
 let pI = 0, pOpen = false; const pSeen = new Set();
@@ -1509,6 +1546,7 @@ function pOpenUp() {
   $('#pWait').hidden = true; ['#pIpa', '#pTip', '#pKw'].forEach(s => { $(s).hidden = false; });
   $('#pShow').firstChild.textContent = '소리 다시 듣기 ';
   const b = $('#pStrip').children[pI]; if (b) b.classList.add('done');
+  if ([...new Set(sel)].every(x => pSeen.has(x))) flowDone('parade'); /* 오늘 글자 소리를 다 들었으면 1번 끝 */
 }
 function ring() { const b = $('#pBig'); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
 function pSound() { const c = [...sel][pI]; pOpenUp(); ring(); note('#pNote', `<b>${c.toUpperCase()} ${c}</b> 의 소리는 <b>/${LET[c].ipa}/</b>. 다 같이 두 번 따라 해요!`); say([ph(c), 480, ph(c)]); }
@@ -1550,7 +1588,7 @@ function dStart() {
   }
   dNew(true);
 }
-function dEnd() { ffRec('첫소리 탐정', dSound ? '소리만 듣고' : '그림 보고', { score: dRound.length, hits: dRound.length, miss: dMissN, seconds: Math.round((performance.now() - dT0) / 1000) }); $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); partyAfterRound(); }
+function dEnd() { ffRec('첫소리 탐정', dSound ? '소리만 듣고' : '그림 보고', { score: dRound.length, hits: dRound.length, miss: dMissN, seconds: Math.round((performance.now() - dT0) / 1000) }); $('#detective').classList.add('fin'); $('#dEndT').textContent = `${dRound.length}문제 끝! 첫소리 탐정 성공!`; $('#dCount').textContent = `${dRound.length} / ${dRound.length} 끝`; cheer(2); partyAfterRound();  flowDone('detective'); }
 function dNew(play = true) {
   if ($('#detective').classList.contains('fin')) return;
   if (!dRound.length) return dStart();
@@ -1655,7 +1693,7 @@ function bStart() {
   }
   bNew();
 }
-function bEnd() { ffRec('소리 기차', '', { score: bHist.length, hits: bHist.length, miss: 0, seconds: Math.round((performance.now() - bT0) / 1000) }); $('#blend').classList.add('fin'); $('#bEndT').textContent = `단어 ${bHist.length}개 끝! 소리 기차 성공!`; $('#bCount').textContent = `${bHist.length} / ${bRoundN} 끝`; cheer(2); partyAfterRound(); }
+function bEnd() { ffRec('소리 기차', '', { score: bHist.length, hits: bHist.length, miss: 0, seconds: Math.round((performance.now() - bT0) / 1000) }); $('#blend').classList.add('fin'); $('#bEndT').textContent = `단어 ${bHist.length}개 끝! 소리 기차 성공!`; $('#bCount').textContent = `${bHist.length} / ${bRoundN} 끝`; cheer(2); partyAfterRound(); flowDone('blend'); }
 function bNew() {
   if ($('#blend').classList.contains('fin')) return;
   if (bHi < bHist.length - 1) { bHi++; bShow(); return; }
@@ -1720,7 +1758,7 @@ function mFlip(i) {
   if (mCards[a].c === mCards[z].c) {
     [a, z].forEach(x => { els[x].classList.remove('up'); els[x].classList.add('done'); }); mDone++;
     $('#mCount').textContent = `짝 ${mDone} / 4`; const L = LET[k.c];
-    if (mDone === 4) { ffRec('짝꿍 찾기', '', { score: 4, hits: 4, miss: 0, seconds: 0 }); addStar(2); react('100', true, 2200); confetti(140); say([ph(k.c), 330, wd(L.w), 300, ...(praiseOn && IDX.x_perfect ? ['x_perfect'] : [])]); }
+    if (mDone === 4) { flowDone('match'); ffRec('짝꿍 찾기', '', { score: 4, hits: 4, miss: 0, seconds: 0 }); addStar(2); react('100', true, 2200); confetti(140); say([ph(k.c), 330, wd(L.w), 300, ...(praiseOn && IDX.x_perfect ? ['x_perfect'] : [])]); }
     else { addStar(1); say([ph(k.c), 330, ph(k.c), 400, wd(L.w)]); }
   } else {
     mLock = true; say([ph(k.c)]);
@@ -1754,7 +1792,7 @@ function sEnd() {
   ffRec('버블 팡', `${ses + 1}회 ${D.SES[ses][0]}`, { score: sRound.length, hits: sRound.length, miss: sMissN, seconds: Math.round((performance.now() - sT0) / 1000) });
   sCloseCard(); $('#sight').classList.add('fin');
   $('#sEndT').textContent = `버블 ${S_BOARDS}판 끝! 단어 ${sRound.length}개를 모두 찾았어요!`;
-  $('#sCount').textContent = `${S_BOARDS} / ${S_BOARDS}판 끝`; cheer(2); partyAfterRound();
+  $('#sCount').textContent = `${S_BOARDS} / ${S_BOARDS}판 끝`; cheer(2); partyAfterRound(); flowDone('sight');
 }
 function sNew(play = true) {
   if ($('#sight').classList.contains('fin')) return;
@@ -1895,7 +1933,7 @@ function wSay() {
     g.add(wI); voc[ses] = [...g].sort((a, b) => a - b); store.set('voc', voc);
     const b = $(`#wGrid .wc[data-i="${wI}"]`); if (b) b.classList.add('got'); const gotN = WB().filter(i => g.has(i)).length; $('#wGot').textContent = gotN;
     const f = $('#wFocus'); if (!$('.stamp', f)) { const s = document.createElement('span'); s.className = 'stamp'; s.textContent = '내 카드!'; f.appendChild(s); }
-    if (gotN === wN && !wHardOnly) { addStar(2); react('100', false, 2400); confetti(200); say([wd(w[0]), ...praise()]); note('#wNote', `${wN}장을 모두 모았어요! <b>사라진 카드</b>와 <b>도전 퀴즈</b>로 한 번 더 확인해요.`); return; }
+    if (gotN === wN && !wHardOnly) { flowDone('words'); addStar(2); react('100', false, 2400); confetti(200); say([wd(w[0]), ...praise()]); note('#wNote', `${wN}장을 모두 모았어요! <b>사라진 카드</b>와 <b>도전 퀴즈</b>로 한 번 더 확인해요.`); return; }
     if (g.size % 5 === 0) { cheer(1); say([wd(w[0]), ...praise()]); note('#wNote', `카드 ${g.size}장! 별 하나를 받았어요.`); return; }
     sfx.ding();
   }
@@ -1990,7 +2028,7 @@ function qPick(i, b) {
 function qNext() {
   if (!qQ.length) {
     $('#wQz').innerHTML = `<div class="done-box"><img class="stk" src="${asset('assets/kelly_touched.webp')}" alt=""><h3>${qN}개 모두 통과!</h3><p>${ses + 1}회 · ${esc(D.SES[ses][0])} 단어를 다 외웠어요.</p><button class="btn pri" data-go="sight" style="margin-top:.6em">버블 팡으로 연습하기 →</button></div>`;
-    wCtrl([['qAgain', '다시 도전', ''], ['wAlbumGo', '다른 묶음 고르기', 'pri']]); qC = -1; addStar(2); confetti(200); say(praise()); partyAfterRound(); return; /* 20문제를 다 푼 뒤에만 미션 성공 화면 */
+    wCtrl([['qAgain', '다시 도전', ''], ['wAlbumGo', '다른 묶음 고르기', 'pri']]); qC = -1; addStar(2); confetti(200); say(praise()); partyAfterRound(); flowDone('words'); return; /* 20문제를 다 푼 뒤에만 미션 성공 화면 */
   }
   qC = qQ.shift(); qOpen = false; qHint = false; qMiss = false; qWrong = new Set(); qMakeOpts(); qDraw(); if (qMode === 'en') say([300, wd(W()[qC][0])]);
   wCtrl([['qHear', (qMode === 'ko' ? '소리 힌트' : '다시 듣기') + ' <kbd>Space</kbd>', 'game'], ['qHintGo', qMode === 'ko' ? '첫 글자 힌트' : '그림 힌트', ''], ['qLater', '다음에 다시', '']]);
@@ -2016,6 +2054,31 @@ function qRight() { if (qC < 0 || !qOpen) return; qOK++; sfx.ding(); if (qOK % 5
 function qLater() { if (qC < 0) return; qQ.push(qC); qNext(); }
 enter.words = () => { if (wInSes) wTab(wTabOn); else wAlbum(); };
 
+/* ---------- 오늘의 순서: 1번부터 차례로. 끝난 게임은 회색 + ✓, 다음 할 게임은 반짝, 끝나면 화면 가운데 '다음 단계 시작!' ---------- */
+const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+let flow = store.get('flow', null); if (!flow || flow.d !== todayKey() || !Array.isArray(flow.done)) flow = { d: todayKey(), done: [] };
+const gIds = () => GAMES.map(g => g[0]);
+function flowNow() { return gIds().find(x => !flow.done.includes(x)) || null; }
+function flowDone(id) {
+  if (flow.d !== todayKey()) flow = { d: todayKey(), done: [] };
+  const first = !flow.done.includes(id); if (first) { flow.done.push(id); store.set('flow', flow); }
+  drawGames();
+  setTimeout(() => { if (cur !== id) return; if (dlg) { if (dlg === 'flowNext') return; closeDlg(); } flowShow(id); }, 1800);
+}
+function flowShow(id) {
+  const ids = gIds(), k = ids.indexOf(id), nx = ids.slice(k + 1).find(x => !flow.done.includes(x)) || ids.find(x => !flow.done.includes(x)), g = GAMES[k];
+  $('#fnT').innerHTML = `<b>${k + 1}. ${g[1]}</b> 끝! 정말 잘했어요!`;
+  $('#fnSteps').innerHTML = GAMES.map((x, i) => `<span class="${flow.done.includes(x[0]) ? 'ok' : ''}${x[0] === nx ? ' nx' : ''}">${flow.done.includes(x[0]) ? '✓' : i + 1}</span>`).join('');
+  if (nx) { const n = ids.indexOf(nx); $('#fnGo').hidden = false; $('#fnGo').dataset.to = nx; $('#fnGo').innerHTML = `다음 단계 시작! <span>${n + 1}. ${GAMES[n][1]} ▶</span>`; $('#fnAll').hidden = true; }
+  else { $('#fnGo').hidden = true; $('#fnAll').hidden = false; }
+  openDlg('flowNext'); sfx.chime();
+}
+function drawGames() {
+  const now = flowNow();
+  $('#gameCards').innerHTML = GAMES.map((g, i) => { const done = flow.done.includes(g[0]), isNow = g[0] === now;
+    return `<button class="g card c${g[4] || i + 1}${done ? ' gdone' : ''}${isNow ? ' gnow' : ''}" data-go="${g[0]}"><span class="no">${done ? '✓' : i + 1}</span>${isNow ? '<span class="gtag">지금 할 차례!</span>' : done ? '<span class="gtag ok">끝!</span>' : ''}${pic(g[3])}<span class="n">${g[1]}</span><span class="d">${g[2]}</span></button>`; }).join('');
+  const t = $('#flowBar'); if (t) { const n = flow.done.length; t.innerHTML = n >= GAMES.length ? '오늘 7가지 다 했어요! 🎉 이제 <b>알파벳 북</b>으로 공부해요' : `오늘 할 일 <b>${n} / ${GAMES.length}</b> · 반짝이는 게임부터 차례로 해요 <button class="btn sm" id="flowReset">처음부터 다시</button>`; }
+}
 /* ---------- 공부 시간: '공부 시작'을 누르고 30분이 지나면 알파벳 북으로 넘어가자는 알림 ---------- */
 const STUDY_MIN = 30;
 let studyT0 = +store.get('studyT0', 0) || 0, studyEndAt = +store.get('studyEnd', 0) || 0, studyShown = !!store.get('studyShown', 0);
@@ -2212,7 +2275,7 @@ function popEnd() {
   if (!$('#pop').classList.contains('play')) return;
   $('#pop').classList.remove('play'); $('#pop').classList.add('over'); popRaf = 0; $$('#popField .bal').forEach(e => e.remove()); popBals = [];
   const secs = Math.round((performance.now() - popT0) / 1000), mm = Math.floor(secs / 60), tt = mm ? `${mm}분 ${secs % 60}초` : `${secs}초`;
-  const won = popGoal && popScore >= popGoal;
+  const won = popGoal && popScore >= popGoal; if (won || (!popGoal && popHits >= 10)) flowDone('pop');
   $('#popEndT').textContent = won ? `🎯 목표 ${popGoal}점 달성!` : popGoal ? `목표까지 ${popGoal - popScore}점 남았어요!` : `로켓 ${popHits}대 발사!`;
   $('#popEndS').textContent = `${popScore}점`;
   let rec = '';
@@ -2473,6 +2536,9 @@ document.addEventListener('click', e => {
     case 'addStar': return good();
     case 'openBoard': return openDlg('abc');
     case 'openSet': drawSet(); return openDlg('set');
+    case 'fnGo': { const to = b.dataset.to; closeDlg(); return show(to); }
+    case 'fnHome': closeDlg(); return show('home');
+    case 'flowReset': flow = { d: todayKey(), done: [] }; store.set('flow', flow); return drawGames();
     case 'studyGo': return studyT0 ? studyStop() : studyStart();
     case 'studyMore': closeDlg(); studyT0 = Date.now(); studyEndAt = Date.now() + 5 * 60000; studyShown = false; store.set('studyT0', studyT0); store.set('studyEnd', studyEndAt); store.set('studyShown', 0); studyDraw(); return;
     case 'studyBadge': return show('home');
@@ -2590,7 +2656,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopA
 $$('[data-k]').forEach(i => { i.src = asset('assets/kelly_' + i.dataset.k + '.webp'); });
 $$('[data-ks]').forEach(i => { i.style.cssText += ';' + ks(i.dataset.ks); });
 $$('[data-icon]').forEach(i => { i.innerHTML = ICON[i.dataset.icon] || ''; });
-$('#gameCards').innerHTML = GAMES.map((g, i) => `<button class="g card c${g[4] || i + 1}" data-go="${g[0]}"><span class="no">${i + 1}</span>${pic(g[3])}<span class="n">${g[1]}</span><span class="d">${g[2]}</span></button>`).join('');
+drawGames();
 drawBoard(); drawMeter(); drawHome(); ffDraw(); ffRefresh(); ffFlush();
 loadSprite('core');
 setTimeout(() => PRAISE.concat(TRY).forEach(n => { const im = new Image(); im.src = asset('assets/kelly_' + n + '.webp'); }), 3000);
